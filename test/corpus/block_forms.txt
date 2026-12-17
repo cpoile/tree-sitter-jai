@@ -1,0 +1,75 @@
+================================================================================
+block declarations, here strings and assembly operands
+================================================================================
+
+text :: #string,cr DONE
+message
+DONE
+f :: () {
+    value := ifx ok { 1; } else { 2; }
+    #insert -> Code { return #code x = 2; }
+    #asm {
+        cvtps2dq v1:, [pointer]!;
+        cvtps2dq v5: &* mask, v4 !z;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (heredoc_declaration
+      (identifier)
+      (string_directive
+        (heredoc_start)
+        (heredoc_body)
+        (heredoc_end))))
+  (statement
+    (procedure_declaration
+      (identifier)
+      (procedure
+        (assignment_parameters))
+      (block
+        (statement
+          (ifx_declaration
+            (identifier)
+            (identifier)
+            (block
+              (statement
+                (integer)))
+            (block
+              (statement
+                (integer)))))
+        (statement
+          (insert_block
+            (compiler_directive)
+            (types
+              (identifier))
+            (block
+              (statement
+                (return_statement
+                  (code_expression
+                    (compiler_directive)
+                    (identifier)
+                    (integer)))))))
+        (statement
+          (asm_statement
+            (compiler_directive)
+            (asm_line
+              (asm_mnemonic
+                (identifier))
+              (asm_operand
+                (asm_register
+                  (identifier)))
+              (asm_operand
+                (array_literal
+                  (identifier))))
+            (asm_line
+              (asm_mnemonic
+                (identifier))
+              (asm_operand
+                (asm_register
+                  (identifier))
+                (identifier))
+              (asm_operand
+                (identifier)))))))))

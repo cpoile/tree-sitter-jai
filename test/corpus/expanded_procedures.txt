@@ -1,0 +1,201 @@
+================================================================================
+callbacks and conditional loop modifiers
+================================================================================
+
+run :: (a: [$N] $T) {
+    quick_sort(a, (value: u64) -> u64 { return value; });
+    for *=cast(bool)(flags & .POINTER), <=cast(bool)(flags & .REVERSE) it, index: a {
+        #scope_bind(iterators)(it, index);
+        #insert,scope() body;
+    }
+    for <=reversed a visit(it);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (procedure_declaration
+      (identifier)
+      (procedure
+        (named_parameters
+          (parameter
+            (identifier)
+            (types
+              (array_type
+                (identifier)
+                (types
+                  (polymorphic_type
+                    (types
+                      (identifier)))))))))
+      (block
+        (statement
+          (call_expression
+            (identifier)
+            (assignment_parameters
+              (identifier)
+              (procedure_literal
+                (procedure
+                  (named_parameters
+                    (parameter
+                      (identifier)
+                      (types
+                        (identifier))))
+                  (procedure_returns
+                    (returns
+                      (identifier_type
+                        (identifier)))))
+                (block
+                  (statement
+                    (return_statement
+                      (identifier))))))))
+        (statement
+          (for_statement
+            (for_modifier
+              (cast_expression
+                (types
+                  (identifier))
+                (parenthesized_expression
+                  (binary_expression
+                    (identifier)
+                    (member_expression
+                      (identifier))))))
+            (for_modifier
+              (cast_expression
+                (types
+                  (identifier))
+                (parenthesized_expression
+                  (binary_expression
+                    (identifier)
+                    (member_expression
+                      (identifier))))))
+            (identifier)
+            (identifier)
+            (identifier)
+            (statement
+              (block
+                (statement
+                  (scope_bind_statement
+                    (compiler_directive)
+                    (identifier)
+                    (identifier)
+                    (identifier)))
+                (statement
+                  (run_or_insert_expression
+                    (compiler_directive)
+                    (scope_modifier)
+                    (identifier)))))))
+        (statement
+          (for_statement
+            (for_modifier
+              (identifier))
+            (identifier)
+            (statement
+              (call_expression
+                (identifier)
+                (assignment_parameters
+                  (identifier))))))))))
+
+================================================================================
+directives and named returns
+================================================================================
+
+#scope_module
+#add_context lane: Lane;
+#no_reset counter: int;
+E :: enum { #if enabled { ITEM; } }
+lookup :: () -> value: *Item = null, status := SUCCESS {
+    proc :: #procedure_of_call lookup();
+    add :: #bake_arguments sum(y=42);
+    expr :: #code x := 3;
+    return status = MISSING;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (compiler_directive))
+  (statement
+    (directive_statement
+      (compiler_directive)
+      (statement
+        (declarations_that_require_a_semicolon
+          (variable_declaration
+            (identifier)
+            (types
+              (identifier)))))))
+  (statement
+    (directive_statement
+      (compiler_directive)
+      (statement
+        (declarations_that_require_a_semicolon
+          (variable_declaration
+            (identifier)
+            (types
+              (identifier)))))))
+  (statement
+    (enum_declaration
+      (identifier)
+      (enum_field
+        (static_if_statement
+          (compiler_directive)
+          (compiler_directive)
+          (if_statement_condition_and_consequence
+            (if_condition
+              (identifier))
+            (statement
+              (block
+                (statement
+                  (identifier)))))))))
+  (statement
+    (procedure_declaration
+      (identifier)
+      (procedure
+        (named_parameters)
+        (procedure_returns
+          (returns
+            (named_return
+              (identifier)
+              (types
+                (pointer_type
+                  (types
+                    (identifier))))
+              (null)))
+          (returns
+            (named_return
+              (identifier)
+              (identifier)))))
+      (block
+        (statement
+          (declarations_that_require_a_semicolon
+            (const_declaration
+              (identifier)
+              (directive_expression
+                (compiler_directive)
+                (call_expression
+                  (identifier)
+                  (assignment_parameters))))))
+        (statement
+          (declarations_that_require_a_semicolon
+            (const_declaration
+              (identifier)
+              (directive_expression
+                (compiler_directive)
+                (call_expression
+                  (identifier)
+                  (assignment_parameters
+                    (identifier)
+                    (integer)))))))
+        (statement
+          (declarations_that_require_a_semicolon
+            (const_declaration
+              (identifier)
+              (code_expression
+                (compiler_directive)
+                (identifier)
+                (integer)))))
+        (statement
+          (return_statement
+            (identifier)
+            (identifier)))))))

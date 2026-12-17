@@ -50,6 +50,8 @@ module.exports = grammar({
     name: "jai",
 
     conflicts: $ => [
+        [$.ifx_declaration, $.if_expression],
+        [$.heredoc_declaration, $.literal],
         [$.all_statements, $.statements_that_dont_require_a_semicolon],
         [$.call_expression, $.parameterized_struct_type],
         [$.named_parameters, $.assignment_parameters],
@@ -194,6 +196,30 @@ module.exports = grammar({
             $.push_context_statement,
             $.defer_statement,
             $.no_semicolon_declaration,
+            alias(choice('#scope_file', '#scope_module', '#scope_export'), $.compiler_directive),
+            $.directive_statement,
+            $.heredoc_declaration,
+            $.insert_block,
+            $.ifx_declaration,
+        ),
+
+        heredoc_declaration: $ => seq(
+            $.identifier, ':', choice(':', '='), $.string_directive,
+        ),
+
+        ifx_declaration: $ => seq(
+            $.identifier, ':', choice(':', '='),
+            choice('ifx', alias(seq('#', 'ifx'), $.compiler_directive)),
+            $.expressions, $.block, 'else', $.block,
+        ),
+
+        insert_block: $ => seq(
+            alias('#insert', $.compiler_directive), '->', $.types, $.block,
+        ),
+
+        directive_statement: $ => seq(
+            alias(choice('#add_context', '#no_reset', '#no_aoc'), $.compiler_directive),
+            $.statement,
         ),
 
         // Inside statements or as arguments
@@ -223,6 +249,7 @@ module.exports = grammar({
             $.type_of_expression,
             $.run_or_insert_expression,
             $.code_expression,
+            $.directive_expression,
             $.library_expression,
             $.compiler_directive,
         )),
@@ -438,6 +465,7 @@ module.exports = grammar({
                 ";"
             ),
             $.run_or_insert_expression,
+            $.static_if_statement,
             $.using_statement,
             ";",
         ),
@@ -482,6 +510,8 @@ module.exports = grammar({
             field('name', $.identifier),
         ),
 
+        procedure_literal: $ => seq($.procedure, $.block),
+
         quick_procedure: $ => seq(
             choice($.identifier, $.assignment_parameters),
             '=>',
@@ -504,9 +534,14 @@ module.exports = grammar({
             $.statement,
         ),
 
+        directive_expression: $ => prec(PREC.RUN, seq(
+            alias(choice('#procedure_of_call', '#bake_arguments', '#bake_constants'), $.compiler_directive),
+            $.call_expression,
+        )),
+
         code_expression: $ => prec.left(seq(
             alias(field('directive', '#code'), $.compiler_directive),
-            choice($.expressions, $.block),
+            choice($.expressions, $.block, seq($.identifier, optional(':'), '=', $.expressions)),
         )),
 
         library_expression: $ => prec.right(seq(
@@ -568,11 +603,11 @@ module.exports = grammar({
             ))
         )),
 
-        asm_operand: $ => choice(
+        asm_operand: $ => seq(choice(
             seq('[', $.expressions, ']'), // dereference
             $.expressions,
             $.asm_register,
-        ),
+        ), optional(choice('!', '!z', seq('&*', $.identifier)))),
 
         asm_size: $ => prec(999, seq(
             $.asm_size_or_register
@@ -588,7 +623,7 @@ module.exports = grammar({
                     seq('except', $.assignment_parameters)
                 )
             )))),
-            $.statement,
+            choice($.statement, $.anonymous_enum_type),
         )),
 
         assignment_statement: $ => prec.left(PREC.ASSIGNMENT, seq(
@@ -679,7 +714,10 @@ module.exports = grammar({
         for_statement: $ => prec.right(3, seq(
             'for',
             optional(field('modifier', '#v2')), // I guess this is temporary
-            optional('<'),
+            choice(
+                optional('<'),
+                comma_sep1($.for_modifier),
+            ),
             optional(seq(':', $.identifier)),
             optional(field('value', seq(
                 comma_sep1(seq(optional('*'), $.identifier)),
@@ -690,6 +728,11 @@ module.exports = grammar({
                 field('iterator', $._for_iterator),
             ),
             field('body', $.statement),
+        )),
+
+        for_modifier: $ => prec.right(seq(
+            field('operator', choice('*=', '<=')),
+            field('condition', $.expressions),
         )),
 
         _for_iterator: $ => prec.right(-1, seq(
@@ -719,7 +762,7 @@ module.exports = grammar({
         ),
 
         scope_modifier: $ => seq(
-            'scope', '(', field('target', $.expressions), ')',
+            'scope', '(', optional(field('target', $.expressions)), ')',
         ),
 
         defer_statement: $ => seq(
@@ -737,7 +780,10 @@ module.exports = grammar({
         return_statement: $ => seq(
             'return',
             optional(seq(',', field('modifier', choice('invoker', 'macro_constant')))),
-            optional(comma_sep1($.expressions)),
+            optional(comma_sep1(seq(
+                optional(seq(field('name', $.identifier), '=')),
+                $.expressions,
+            ))),
         ),
 
 
@@ -806,6 +852,7 @@ module.exports = grammar({
             field('function', choice(
                 $.identifier,
                 $.compiler_directive,
+                $.procedure_literal,
                 $.parenthesized_expression,
                 $.member_expression,
             )),
@@ -957,13 +1004,11 @@ module.exports = grammar({
         identifier_type: $ => field('type', $.identifier),
 
         named_return: $ => seq(
-            // This here should be a regular variable declaration (where "name := value" is valid too),
-            // but it seems to work without having the 'types' be optional. I don't want to change it
-            // because 'variable_declaration' is also a compound declaration, which would not work here.
-            $.identifier,
-            ':',
-            $.types,
-            optional(seq('=', $.literal))
+            $.identifier, ':',
+            choice(
+                seq($.types, optional(seq('=', $.expressions))),
+                seq('=', $.expressions),
+            ),
         ),
 
         // Procedure and Struct
@@ -1023,6 +1068,7 @@ module.exports = grammar({
                     ),
                     optional('..'),
                     field('argument', choice(
+                        $.procedure_literal,
                         $.expressions,
                         $.identifier,
                         $.procedure,
@@ -1040,7 +1086,7 @@ module.exports = grammar({
         // If case
         switch_case: $ => seq(
             'case',
-            optional(field('value', $.expressions)),
+            optional(field('value', choice($.expressions, $.types))),
             ';',
             repeat($.statement),
             optional(seq($.through_statement, ';')),
@@ -1117,9 +1163,9 @@ module.exports = grammar({
         // TODO : Differentiate between taking the address of a variable and pointer types
         pointer_type: $ => prec.left(PREC.CAST, seq('*', choice($.types, $.compiler_directive))),
 
-        array_type: $ => prec.left(seq(
+        array_type: $ => prec.right(seq(
             '[',
-            optional(seq(choice('..', $.expressions))),
+            optional(choice('..', $.expressions, seq('$', $.identifier))),
             ']',
             optional(choice(
                 field('type', $.types),
@@ -1210,7 +1256,7 @@ module.exports = grammar({
 
         string_directive: $ => seq(
             field('directive', '#string'),
-            optional(seq(',', field('modifier', '\\%'))),
+            optional(seq(',', field('modifier', choice('cr', '\\%')))),
             $.heredoc_start,
             repeat($.heredoc_body),
             $.heredoc_end,
@@ -1236,7 +1282,7 @@ module.exports = grammar({
             optional(token('//')), // This is so we can't have a comment right after an escape... dumb as fuck but whatever
         ))),
 
-        identifier: _ => /[_\p{XID_Start}][_\p{XID_Continue}]*/,
+        identifier: _ => /[_\p{XID_Start}]([_\p{XID_Continue}]|\\\s*[_\p{XID_Continue}])*/,
 
         integer: _ =>
             choice(

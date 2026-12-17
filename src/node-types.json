@@ -134,6 +134,10 @@
         "named": true
       },
       {
+        "type": "directive_expression",
+        "named": true
+      },
+      {
         "type": "identifier",
         "named": true
       },
@@ -250,7 +254,15 @@
         "named": true
       },
       {
+        "type": "compiler_directive",
+        "named": true
+      },
+      {
         "type": "defer_statement",
+        "named": true
+      },
+      {
+        "type": "directive_statement",
         "named": true
       },
       {
@@ -262,7 +274,19 @@
         "named": true
       },
       {
+        "type": "heredoc_declaration",
+        "named": true
+      },
+      {
         "type": "if_statement",
+        "named": true
+      },
+      {
+        "type": "ifx_declaration",
+        "named": true
+      },
+      {
+        "type": "insert_block",
         "named": true
       },
       {
@@ -542,7 +566,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -687,6 +711,10 @@
           },
           {
             "type": "procedure",
+            "named": true
+          },
+          {
+            "type": "procedure_literal",
             "named": true
           },
           {
@@ -993,6 +1021,10 @@
           {
             "type": "parenthesized_expression",
             "named": true
+          },
+          {
+            "type": "procedure_literal",
+            "named": true
           }
         ]
       },
@@ -1128,7 +1160,7 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -1301,6 +1333,44 @@
     }
   },
   {
+    "type": "directive_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "compiler_directive",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "directive_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "else_clause",
     "named": true,
     "fields": {
@@ -1373,6 +1443,10 @@
           "named": true
         },
         {
+          "type": "static_if_statement",
+          "named": true
+        },
+        {
           "type": "using_statement",
           "named": true
         }
@@ -1388,6 +1462,36 @@
     "type": "float",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "for_modifier",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expressions",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "*=",
+            "named": false
+          },
+          {
+            "type": "<=",
+            "named": false
+          }
+        ]
+      }
+    }
   },
   {
     "type": "for_statement",
@@ -1485,9 +1589,13 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "for_modifier",
+          "named": true
+        },
         {
           "type": "identifier",
           "named": true
@@ -1499,6 +1607,25 @@
     "type": "heredoc_body",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "heredoc_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "string_directive",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "identifier_type",
@@ -1675,6 +1802,25 @@
     }
   },
   {
+    "type": "ifx_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "expressions",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "import",
     "named": true,
     "fields": {
@@ -1761,6 +1907,29 @@
       "types": [
         {
           "type": "expressions",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "insert_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "types",
           "named": true
         }
       ]
@@ -2069,11 +2238,7 @@
       "required": true,
       "types": [
         {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "literal",
+          "type": "expressions",
           "named": true
         },
         {
@@ -2691,6 +2856,25 @@
     }
   },
   {
+    "type": "procedure_literal",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "procedure",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "procedure_returns",
     "named": true,
     "fields": {},
@@ -2792,6 +2976,16 @@
           {
             "type": "macro_constant",
             "named": false
+          }
+        ]
+      },
+      "name": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
           }
         ]
       }
@@ -2992,7 +3186,7 @@
     "fields": {
       "target": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "expressions",
@@ -3141,6 +3335,10 @@
         "types": [
           {
             "type": "\\%",
+            "named": false
+          },
+          {
+            "type": "cr",
             "named": false
           }
         ]
@@ -3391,6 +3589,10 @@
         "types": [
           {
             "type": "expressions",
+            "named": true
+          },
+          {
+            "type": "types",
             "named": true
           }
         ]
@@ -3692,6 +3894,10 @@
       "required": true,
       "types": [
         {
+          "type": "anonymous_enum_type",
+          "named": true
+        },
+        {
           "type": "statement",
           "named": true
         }
@@ -3815,6 +4021,10 @@
     "named": false
   },
   {
+    "type": "!z",
+    "named": false
+  },
+  {
     "type": "\"",
     "named": false
   },
@@ -3864,6 +4074,10 @@
   },
   {
     "type": "&&=",
+    "named": false
+  },
+  {
+    "type": "&*",
     "named": false
   },
   {
@@ -4084,6 +4298,10 @@
   },
   {
     "type": "continue",
+    "named": false
+  },
+  {
+    "type": "cr",
     "named": false
   },
   {
