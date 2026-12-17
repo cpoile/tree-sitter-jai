@@ -6303,15 +6303,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_primary_expression"
-        }
-      ]
-    },
-    "_primary_expression": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
           "name": "identifier"
         },
         {
@@ -9109,7 +9100,7 @@
       "_unary_or_postfix"
     ],
     [
-      "_primary_expression",
+      "_postfix_expression",
       "const_declaration",
       "variable_declaration"
     ],
@@ -9229,7 +9220,10 @@
       "name": "compiler_directive"
     }
   ],
-  "inline": [],
+  "inline": [
+    "_call_arg",
+    "_struct_element"
+  ],
   "supertypes": [],
   "reserved": {}
 }

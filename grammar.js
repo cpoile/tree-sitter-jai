@@ -83,9 +83,14 @@ module.exports = grammar({
     $.compiler_directive,
   ],
 
+  inline: $ => [
+    $._call_arg,
+    $._struct_element,
+  ],
+
   conflicts: $ => [
     [$._lvalue, $._unary_or_postfix],
-    [$._primary_expression, $.const_declaration, $.variable_declaration],
+    [$._postfix_expression, $.const_declaration, $.variable_declaration],
     [$.parameter, $.parenthesized_type],
     [$.push_context_statement, $.parenthesized_expression],
   ],
@@ -764,10 +769,6 @@ module.exports = grammar({
       $.struct_literal,
       $.array_literal,
       alias($._cast_call, $.cast_expression),
-      $._primary_expression,
-    ),
-
-    _primary_expression: $ => choice(
       $.identifier,
       $.integer,
       $.float,
