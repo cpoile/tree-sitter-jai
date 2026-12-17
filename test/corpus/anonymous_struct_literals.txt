@@ -72,3 +72,45 @@ typed_two := TestStruct2(69).{};
 							(identifier)
 							(assignment_parameters
 								(integer)))))))))
+
+================================================================================
+named fields with calls in an anonymous struct assignment
+================================================================================
+
+setup :: () {
+    system_storage = {
+        separate  = register(separate_enemies),
+        integrate = register(integrate_enemies),
+        tick      = register(tick_game, false),
+    };
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (procedure_declaration
+      (identifier)
+      (procedure
+        (assignment_parameters))
+      (block
+        (statement
+          (assignment_statement
+            (identifier)
+            (anonymous_struct_literal
+              (identifier)
+              (call_expression
+                (identifier)
+                (assignment_parameters
+                  (identifier)))
+              (identifier)
+              (call_expression
+                (identifier)
+                (assignment_parameters
+                  (identifier)))
+              (identifier)
+              (call_expression
+                (identifier)
+                (assignment_parameters
+                  (identifier)
+                  (boolean))))))))))

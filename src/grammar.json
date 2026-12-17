@@ -7899,8 +7899,51 @@
                         "type": "FIELD",
                         "name": "parameter",
                         "content": {
-                          "type": "SYMBOL",
-                          "name": "expressions"
+                          "type": "SEQ",
+                          "members": [
+                            {
+                              "type": "CHOICE",
+                              "members": [
+                                {
+                                  "type": "SEQ",
+                                  "members": [
+                                    {
+                                      "type": "FIELD",
+                                      "name": "name",
+                                      "content": {
+                                        "type": "CHOICE",
+                                        "members": [
+                                          {
+                                            "type": "SYMBOL",
+                                            "name": "identifier"
+                                          },
+                                          {
+                                            "type": "SYMBOL",
+                                            "name": "index_expression"
+                                          },
+                                          {
+                                            "type": "SYMBOL",
+                                            "name": "member_expression"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "type": "STRING",
+                                      "value": "="
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "BLANK"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "SYMBOL",
+                              "name": "expressions"
+                            }
+                          ]
                         }
                       },
                       {
@@ -7916,8 +7959,51 @@
                               "type": "FIELD",
                               "name": "parameter",
                               "content": {
-                                "type": "SYMBOL",
-                                "name": "expressions"
+                                "type": "SEQ",
+                                "members": [
+                                  {
+                                    "type": "CHOICE",
+                                    "members": [
+                                      {
+                                        "type": "SEQ",
+                                        "members": [
+                                          {
+                                            "type": "FIELD",
+                                            "name": "name",
+                                            "content": {
+                                              "type": "CHOICE",
+                                              "members": [
+                                                {
+                                                  "type": "SYMBOL",
+                                                  "name": "identifier"
+                                                },
+                                                {
+                                                  "type": "SYMBOL",
+                                                  "name": "index_expression"
+                                                },
+                                                {
+                                                  "type": "SYMBOL",
+                                                  "name": "member_expression"
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "type": "STRING",
+                                            "value": "="
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "BLANK"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "SYMBOL",
+                                    "name": "expressions"
+                                  }
+                                ]
                               }
                             }
                           ]
@@ -8048,6 +8134,16 @@
       "assignment_parameters"
     ],
     [
+      "assignment_statement",
+      "update_statement",
+      "anonymous_struct_literal"
+    ],
+    [
+      "assignment_statement",
+      "anonymous_struct_literal"
+    ],
+    [
+      "expressions",
       "assignment_statement",
       "update_statement",
       "anonymous_struct_literal"

@@ -374,10 +374,32 @@
     "type": "anonymous_struct_literal",
     "named": true,
     "fields": {
+      "name": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "index_expression",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          }
+        ]
+      },
       "parameter": {
         "multiple": true,
         "required": false,
         "types": [
+          {
+            "type": "=",
+            "named": false
+          },
           {
             "type": "expressions",
             "named": true

@@ -73,6 +73,8 @@ module.exports = grammar({
 
         [$.parenthesized_expression, $.assignment_parameters],
         [$.assignment_statement, $.update_statement, $.anonymous_struct_literal],
+        [$.assignment_statement, $.anonymous_struct_literal],
+        [$.expressions, $.assignment_statement, $.update_statement, $.anonymous_struct_literal],
     ],
 
     externals: $ => [
@@ -1120,19 +1122,7 @@ module.exports = grammar({
 
             '.',
             '{',
-            optional(seq(
-                comma_sep1(field('parameter', seq(
-                    optional(seq(field('name',
-                        choice(
-                            $.identifier,
-                            $.index_expression, // maybe there are more cases like this
-                            $.member_expression // support cases like foo.bar = ...
-                        )
-                    ), '=')), // named
-                    $.expressions,
-                ))),
-                optional(','),
-            )),
+            structFields($),
             '}',
         ))),
 
@@ -1272,14 +1262,25 @@ module.exports = grammar({
         // Used in contexts like array literals or function arguments
         anonymous_struct_literal: $ => prec.left(PREC.CALL - 1, seq(
             '{',
-            optional(seq(
-                comma_sep1(field('parameter', $.expressions)),
-                optional(','),
-            )),
+            structFields($),
             '}',
         )),
 }
 });
+
+function structFields($) {
+    return optional(seq(
+        comma_sep1(field('parameter', seq(
+            optional(seq(field('name', choice(
+                $.identifier,
+                $.index_expression,
+                $.member_expression,
+            )), '=')),
+            $.expressions,
+        ))),
+        optional(','),
+    ));
+}
 
 function regexOr(regex) {
     if (arguments.length > 1) {
