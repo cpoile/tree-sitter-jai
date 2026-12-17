@@ -1127,14 +1127,14 @@ module.exports = grammar({
         ))),
 
         array_literal: $ => prec.left(PREC.CALL, seq(
-            optional(
-                choice(
+            optional(seq(
+                optional(choice(
                     seq('(', field('type', $.types), ')'),
                     field('type', $.types),
                     field('type', $.identifier),
-                ),
-            ),
-            '.',
+                )),
+                '.',
+            )),
             '[',
             optional(seq(
                 comma_sep1($.expressions),
