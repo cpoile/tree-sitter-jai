@@ -64,5 +64,5 @@ files; 671 comparable across all three revisions, `cc -O2` on macOS arm64):
 | Structural rewrite | 4.1 MB | 0 / 726 | **0.223 / 2.020 / 389.9 ms** | **0.031 / 0.260 / 58.7 ms** |
 
 \*`b5bd675` flattened expressions and silently accepted invalid syntax.
-`structural-rewrite` passes 726/726 files with 0 errors, 0 `VERIFY=1`
+`master` passes 726/726 files with 0 errors, 0 `VERIFY=1`
 mismatches, and 32/32 corpus tests.
