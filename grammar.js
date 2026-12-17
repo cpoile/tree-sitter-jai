@@ -275,6 +275,7 @@ module.exports = grammar({
       $.anonymous_struct_literal,
       $.directive_type,
       $.code_expression,
+      alias($._code_statement, $.code_expression),
       $.run_block,
     ),
 
@@ -445,7 +446,7 @@ module.exports = grammar({
       optional(seq(',', $.identifier)),
       choice(
         seq(optional(commaSep1Trail(choice($.field_initializer, val($)))), ';'),
-        prec(-1, $.code_expression),
+        prec(-1, choice($.code_expression, alias($._code_statement, $.code_expression))),
       ),
     ),
 
@@ -950,15 +951,19 @@ module.exports = grammar({
       alias($._dir_code, $.compiler_directive),
       choice(
         seq(',', $.null),
-        seq(optional(seq(',', $.identifier)), choice(
-          $.block,
-          $.using_statement,
-          $.const_declaration,
-          $.variable_declaration,
-          $.assignment_statement,
-          $.return_statement,
-          $._expression,
-        )),
+        seq(optional(seq(',', $.identifier)), choice($.block, $._expression)),
+      ),
+    )),
+
+    _code_statement: $ => prec.right(seq(
+      alias($._dir_code, $.compiler_directive),
+      optional(seq(',', $.identifier)),
+      choice(
+        $.using_statement,
+        $.const_declaration,
+        $.variable_declaration,
+        $.assignment_statement,
+        $.return_statement,
       ),
     )),
 

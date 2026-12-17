@@ -1601,6 +1601,15 @@
           "name": "code_expression"
         },
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_code_statement"
+          },
+          "named": true,
+          "value": "code_expression"
+        },
+        {
           "type": "SYMBOL",
           "name": "run_block"
         }
@@ -3571,8 +3580,22 @@
               "type": "PREC",
               "value": -1,
               "content": {
-                "type": "SYMBOL",
-                "name": "code_expression"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "code_expression"
+                  },
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_code_statement"
+                    },
+                    "named": true,
+                    "value": "code_expression"
+                  }
+                ]
               }
             }
           ]
@@ -8395,31 +8418,75 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "using_statement"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "const_declaration"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "variable_declaration"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "assignment_statement"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "return_statement"
-                      },
-                      {
-                        "type": "SYMBOL",
                         "name": "_expression"
                       }
                     ]
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "_code_statement": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_dir_code"
+            },
+            "named": true,
+            "value": "compiler_directive"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": ","
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "identifier"
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "using_statement"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "const_declaration"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "variable_declaration"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "assignment_statement"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "return_statement"
               }
             ]
           }
