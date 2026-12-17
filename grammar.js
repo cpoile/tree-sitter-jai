@@ -202,6 +202,7 @@ module.exports = grammar({
             $.directive_statement,
             $.heredoc_declaration,
             $.insert_block,
+            $.run_declaration,
             $.ifx_declaration,
         ),
 
@@ -213,6 +214,13 @@ module.exports = grammar({
             $.identifier, ':', choice(':', '='),
             choice('ifx', alias(seq('#', 'ifx'), $.compiler_directive)),
             $.expressions, $.block, 'else', $.block,
+        ),
+
+        run_declaration: $ => seq(
+            $.identifier, ':', choice(':', '='),
+            alias('#run', $.compiler_directive),
+            optional(seq(',', comma_sep1($.identifier))),
+            '->', $.types, $.block,
         ),
 
         insert_block: $ => seq(
@@ -319,8 +327,11 @@ module.exports = grammar({
                 ',dir',
                 ',string',
             ))),
-            field('name', $.string),
-            optional(field('module_parameters', $.assignment_parameters)),
+            field('name', choice($.string, $.string_directive)),
+            optional(seq(
+                field('module_parameters', $.assignment_parameters),
+                optional(field('options', $.assignment_parameters)),
+            )),
         )),
 
         load: $ => seq(
@@ -533,7 +544,7 @@ module.exports = grammar({
 
         code_expression: $ => prec.left(seq(
             alias(field('directive', '#code'), $.compiler_directive),
-            choice($.expressions, $.block, seq($.identifier, optional(':'), '=', $.expressions)),
+            choice($.expressions, $.block, seq($.identifier, choice('=', seq(':', choice(':', '='))), $.expressions)),
         )),
 
         library_expression: $ => prec.right(seq(
@@ -607,14 +618,19 @@ module.exports = grammar({
 
         backtick_statement: $ => seq('`', $.statement),
 
-        using_statement: $ => prec.left(PREC.CAST, seq(
+        _using: $ => seq(
             field('keyword', 'using'),
-            field('modifier', optional(seq(',', comma_sep1(
-                choice(
-                    $.identifier,
-                    seq('except', $.assignment_parameters)
-                )
-            )))),
+            optional(seq(',', comma_sep1(field('modifier', choice(
+                $.identifier,
+                seq(choice('only', 'except', 'map'), choice(
+                    $.assignment_parameters, $.expressions,
+                )),
+            ))))),
+            optional(alias('#as', $.compiler_directive)),
+        ),
+
+        using_statement: $ => prec.left(PREC.CAST, seq(
+            $._using,
             choice($.statement, $.anonymous_enum_type),
         )),
 
@@ -841,14 +857,22 @@ module.exports = grammar({
 
         call_expression: $ => prec.dynamic(PREC.CALL, seq(
             optional(field('modifier', 'inline')),
-            field('function', choice(
-                $.identifier,
-                $.compiler_directive,
-                $.procedure_literal,
-                $.parenthesized_expression,
-                $.member_expression,
-            )),
-            $.assignment_parameters,
+            choice(
+                // Keep the argument list attached in conditions like if obj.test(x) { ... }.
+                prec(PREC.MEMBER, seq(
+                    field('function', $.member_expression),
+                    $.assignment_parameters,
+                )),
+                seq(
+                    field('function', choice(
+                        $.identifier,
+                        $.compiler_directive,
+                        $.procedure_literal,
+                        $.parenthesized_expression,
+                    )),
+                    $.assignment_parameters,
+                ),
+            ),
         )),
 
         // TODO: fix member issues
@@ -1015,7 +1039,7 @@ module.exports = grammar({
 
         parameter: $ => seq(
             optional($.compiler_directive),
-            field('keyword', optional('using')),
+            optional($._using),
             field('name', seq(
                 optional('$'),
                 optional('$'),

@@ -302,6 +302,10 @@
         "named": true
       },
       {
+        "type": "run_declaration",
+        "named": true
+      },
+      {
         "type": "run_statement",
         "named": true
       },
@@ -1877,6 +1881,20 @@
           {
             "type": "string",
             "named": true
+          },
+          {
+            "type": "string_directive",
+            "named": true
+          }
+        ]
+      },
+      "options": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "assignment_parameters",
+            "named": true
           }
         ]
       }
@@ -2378,6 +2396,32 @@
           }
         ]
       },
+      "modifier": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "assignment_parameters",
+            "named": true
+          },
+          {
+            "type": "except",
+            "named": false
+          },
+          {
+            "type": "expressions",
+            "named": true
+          },
+          {
+            "type": "map",
+            "named": false
+          },
+          {
+            "type": "only",
+            "named": false
+          }
+        ]
+      },
       "name": {
         "multiple": true,
         "required": true,
@@ -2408,7 +2452,7 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
@@ -3031,6 +3075,33 @@
         },
         {
           "type": "parameterized_struct_type",
+          "named": true
+        },
+        {
+          "type": "types",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "run_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "identifier",
           "named": true
         },
         {
@@ -3875,10 +3946,6 @@
         "required": false,
         "types": [
           {
-            "type": ",",
-            "named": false
-          },
-          {
             "type": "assignment_parameters",
             "named": true
           },
@@ -3887,18 +3954,30 @@
             "named": false
           },
           {
-            "type": "identifier",
+            "type": "expressions",
             "named": true
+          },
+          {
+            "type": "map",
+            "named": false
+          },
+          {
+            "type": "only",
+            "named": false
           }
         ]
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
           "type": "anonymous_enum_type",
+          "named": true
+        },
+        {
+          "type": "compiler_directive",
           "named": true
         },
         {
@@ -4373,6 +4452,10 @@
     "named": false
   },
   {
+    "type": "map",
+    "named": false
+  },
+  {
     "type": "no_inline",
     "named": false
   },
@@ -4383,6 +4466,10 @@
   },
   {
     "type": "null",
+    "named": false
+  },
+  {
+    "type": "only",
     "named": false
   },
   {
