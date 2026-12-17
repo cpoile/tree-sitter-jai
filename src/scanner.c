@@ -1,296 +1,95 @@
-#include "tree_sitter/alloc.h"
-#include "tree_sitter/array.h"
 #include "tree_sitter/parser.h"
-
-#include <string.h>
-#include <wchar.h>
+#include "tree_sitter/alloc.h"
 #include <wctype.h>
 
-typedef enum {
-    TRAILING_FLOAT,
-    HEREDOC_START,
-    HEREDOC_END,
-    ERROR_SENTINEL,
-} TokenType;
+enum Token { BLOCK_COMMENT, HERE_STRING, TRAILING_FLOAT, RECOVERY };
 
-// typedef Array(char)    String;
-typedef Array(int32_t) String32;
+static void next(TSLexer *lexer) { lexer->advance(lexer, false); }
 
-static inline bool string_eq(String32 *self, String32 *other) {
-    if (self->size != other->size)
-        return false;
-    if (self->size == 0)
-        return self->size == other->size;
-    return memcmp(self->contents, other->contents, self->size * sizeof(self->contents[0])) == 0;
-}
-
-typedef struct {
-     Array(String32) heredocs;
-} Scanner;
-
-typedef enum { ERROR, END } ScanContentResult;
-
-static inline void advance(TSLexer *lexer) { if (!lexer->eof(lexer)) lexer->advance(lexer, false); }
-static inline void    skip(TSLexer *lexer) { if (!lexer->eof(lexer)) lexer->advance(lexer, true);  }
-
-static inline bool starts_identifier(int32_t c)    { return iswalpha(c) || c == '_' || c >= 0x80; }
-static inline bool continues_identifier(int32_t c) { return iswalnum(c) || c == '_' || c >= 0x80; }
-
-static String32 scan_heredoc_word(TSLexer *lexer) {
-    String32 result = (String32)array_new();
-
-    while (continues_identifier(lexer->lookahead)) {
-        array_push(&result, lexer->lookahead);
-        advance(lexer);
-    }
-
-    return result;
-}
-
-/*
-static int check_for_keyword(String ident) {
-    switch (ident.size) {
-    case 2:
-        if (strncmp(ident.contents, "if", 2) == 0) return 1;
-        if (strncmp(ident.contents, "xx", 2) == 0) return 1;
-        return 0;
-    case 3:
-        if (strncmp(ident.contents, "ifx", 3) == 0) return 1;
-        if (strncmp(ident.contents, "for", 3) == 0) return 1;
-        return 0;
-    case 4:
-        if (strncmp(ident.contents, "then", 4) == 0) return 1;
-        if (strncmp(ident.contents, "else", 4) == 0) return 1;
-        if (strncmp(ident.contents, "null", 4) == 0) return 1;
-        if (strncmp(ident.contents, "case", 4) == 0) return 1;
-        if (strncmp(ident.contents, "enum", 4) == 0) return 1;
-        if (strncmp(ident.contents, "true", 4) == 0) return 1;
-        if (strncmp(ident.contents, "cast", 4) == 0) return 1;
-        return 0;
-    case 5:
-        if (strncmp(ident.contents, "while", 5) == 0) return 1;
-        if (strncmp(ident.contents, "break", 5) == 0) return 1;
-        if (strncmp(ident.contents, "using", 5) == 0) return 1;
-        if (strncmp(ident.contents, "defer", 5) == 0) return 1;
-        if (strncmp(ident.contents, "false", 5) == 0) return 1;
-        if (strncmp(ident.contents, "union", 5) == 0) return 1;
-        return 0;
-    case 6:
-        if (strncmp(ident.contents, "return", 6) == 0) return 1;
-        if (strncmp(ident.contents, "struct", 6) == 0) return 1;
-        if (strncmp(ident.contents, "remove", 6) == 0) return 1;
-        if (strncmp(ident.contents, "inline", 6) == 0) return 1;
-        return 0;
-    case 7:
-        if (strncmp(ident.contents, "size_of", 7) == 0) return 1;
-        if (strncmp(ident.contents, "type_of", 7) == 0) return 1;
-        if (strncmp(ident.contents, "code_of", 7) == 0) return 1;
-        if (strncmp(ident.contents, "context", 7) == 0) return 1;
-        return 0;
-    case 8:
-        if (strncmp(ident.contents, "continue", 8) == 0) return 1;
-        if (strncmp(ident.contents, "operator", 8) == 0) return 1;
-        return 0;
-    case 9:
-        if (strncmp(ident.contents, "type_info", 9) == 0) return 1;
-        if (strncmp(ident.contents, "no_inline", 9) == 0) return 1;
-        if (strncmp(ident.contents, "interface", 9) == 0) return 1;
-        return 0;
-    case 10:
-        if (strncmp(ident.contents, "enum_flags", 10) == 0) return 1;
-        return 0;
-    case 11:
-        if (strncmp(ident.contents, "is_constant", 11) == 0) return 1;
-        return 0;
-    case 12:
-        if (strncmp(ident.contents, "push_context", 12) == 0) return 1;
-        return 0;
-    case 14:
-        if (strncmp(ident.contents, "initializer_of", 14) == 0) return 1;
-        return 0;
-    default:
-        return 0;
-    }
-    return 0;
-}
-*/
-
-bool tree_sitter_jai_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
-    const bool is_error_recovery = valid_symbols[ERROR_SENTINEL];
-    if (is_error_recovery)
-        return false;
-
-    lexer->mark_end(lexer);
-/* 
-    if (valid_symbols[IDENTIFIER]) {
-
-        lexer->result_symbol = IDENTIFIER;
-        while (iswspace(lexer->lookahead))
-            skip(lexer);
-
-        if (starts_identifier(lexer->lookahead)) {
-            String ident = (String)array_new();
-            array_push(&ident, lexer->lookahead);
-
-            advance(lexer);
-            while (1) {
-                if (continues_identifier(lexer->lookahead)) {
-                    array_push(&ident, lexer->lookahead);
-                    advance(lexer);
-                    continue;
-                } else if (lexer->lookahead == '\\') {
-                    advance(lexer);
-                    while (iswspace(lexer->lookahead)) {
-                        advance(lexer);
-                    }
-                    continue;
-                }
-                break;
-            }
-            bool keyword = check_for_keyword(ident);
-            array_delete(&ident);
-
-            lexer->mark_end(lexer);
-            return !keyword;
-        }
-        return false;
-    }
-*/
-
-    Scanner *scanner = (Scanner *)payload;
-
-    // A bare decimal point ends a float, but two dots begin a range.
-    if (valid_symbols[TRAILING_FLOAT]) {
-        while (iswspace(lexer->lookahead)) skip(lexer);
-        if (lexer->lookahead >= '0' && lexer->lookahead <= '9') {
-            do {
-                advance(lexer);
-            } while (iswdigit(lexer->lookahead) || lexer->lookahead == '_');
-            if (lexer->lookahead != '.') return false;
-            advance(lexer);
-            if (lexer->lookahead == '.' || continues_identifier(lexer->lookahead)) return false;
-            lexer->result_symbol = TRAILING_FLOAT;
-            lexer->mark_end(lexer);
-            return true;
+// Keep comments opaque. Delimiters inside them have no other meaning.
+static bool comment(TSLexer *lexer) {
+    next(lexer);
+    if (lexer->lookahead != '*') return false;
+    next(lexer);
+    unsigned depth = 1;
+    while (!lexer->eof(lexer)) {
+        int32_t c = lexer->lookahead;
+        next(lexer);
+        if (c == '/' && lexer->lookahead == '*') {
+            next(lexer);
+            depth++;
+        } else if (c == '*' && lexer->lookahead == '/') {
+            next(lexer);
+            if (--depth == 0) return true;
         }
     }
-
-    if (valid_symbols[HEREDOC_END]) {
-        lexer->result_symbol = HEREDOC_END;
-        if (scanner->heredocs.size <= 0)
-            return false;
-
-        String32 heredoc = *array_back(&scanner->heredocs);
-        while (iswspace(lexer->lookahead))
-            skip(lexer);
-
-        String32 word = scan_heredoc_word(lexer);
-        if (!string_eq(&word, &heredoc)) {
-            array_delete(&word);
-            return false;
-        }
-        array_delete(&word);
-
-        lexer->mark_end(lexer);
-        // array_delete(&array_pop(&scanner->heredocs));
-        String32 *to_delete = &array_pop(&scanner->heredocs);
-        array_delete(to_delete);
-        return true;
-    }
-
-    if (valid_symbols[HEREDOC_START]) {
-        lexer->result_symbol = HEREDOC_START;
-        String32 heredoc = array_new();
-
-        while (iswspace(lexer->lookahead))
-            skip(lexer);
-
-        heredoc = scan_heredoc_word(lexer);
-        if (heredoc.size == 0) {
-            array_delete(&heredoc);
-            return false;
-        }
-        lexer->mark_end(lexer);
-
-        array_push(&scanner->heredocs, heredoc);
-        return true;
-    }
-
     return false;
 }
 
+static bool word(int32_t c) { return c == '_' || c >= 128 || iswalnum(c); }
 
-void *tree_sitter_jai_external_scanner_create() {
-    Scanner *scanner = ts_calloc(1, sizeof(Scanner));
-    array_init(&scanner->heredocs);
-    return scanner;
-}
-
-unsigned tree_sitter_jai_external_scanner_serialize(void *payload, char *buffer) {
-    Scanner *scanner = (Scanner *)payload;
-    unsigned size = 0;
-
-    buffer[size++] = (char)scanner->heredocs.size;
-    for (unsigned j = 0; j < scanner->heredocs.size; j++) {
-        String32 *heredoc = &scanner->heredocs.contents[j];
-        unsigned word_size = heredoc->size * sizeof(heredoc->contents[0]);
-
-        if (size + 5 + word_size >= TREE_SITTER_SERIALIZATION_BUFFER_SIZE)
-            return 0;
-
-        memcpy(&buffer[size], &heredoc->size, sizeof(int32_t));
-        size += sizeof(int32_t);
-        if (heredoc->size > 0) {
-            memcpy(&buffer[size], heredoc->contents, word_size);
-            size += word_size;
+// Read the delimiter and body together. No per-parser or serialized state.
+// Only a complete word at the start of a possibly indented line closes it.
+static bool here_string(TSLexer *lexer) {
+    if (!word(lexer->lookahead)) return false;
+    size_t length = 0, capacity = 32;
+    int32_t *tag = ts_malloc(capacity * sizeof(*tag));
+    while (word(lexer->lookahead)) {
+        if (length == capacity) {
+            capacity *= 2;
+            tag = ts_realloc(tag, capacity * sizeof(*tag));
+        }
+        tag[length++] = lexer->lookahead;
+        next(lexer);
+    }
+    bool found = false;
+    while (!lexer->eof(lexer)) {
+        int32_t c = lexer->lookahead;
+        next(lexer);
+        if (c != '\n' && c != '\r') continue;
+        while (lexer->lookahead == ' ' || lexer->lookahead == '\t') next(lexer);
+        size_t i = 0;
+        while (i < length && lexer->lookahead == tag[i]) {
+            next(lexer);
+            i++;
+        }
+        if (i == length && !word(lexer->lookahead)) {
+            found = true;
+            break;
         }
     }
-
-    return size;
+    ts_free(tag);
+    return found;
 }
 
-
-void tree_sitter_jai_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
-    Scanner *scanner = (Scanner *)payload;
-    unsigned size = 0;
-    for (uint32_t i = 0; i < scanner->heredocs.size; i++) {
-        String32 *heredoc = array_get(&scanner->heredocs, i);
-        array_delete(heredoc);
+bool tree_sitter_jai_external_scanner_scan(void *state, TSLexer *lexer, const bool *valid) {
+    (void)state;
+    if (valid[RECOVERY]) return false;
+    while (iswspace(lexer->lookahead)) lexer->advance(lexer, true);
+    if (valid[BLOCK_COMMENT] && lexer->lookahead == '/') {
+        lexer->result_symbol = BLOCK_COMMENT;
+        return comment(lexer);
     }
-    memset(&scanner->heredocs, 0, sizeof(scanner->heredocs));
-
-    if (length == 0)
-        return;
-
-    uint8_t open_heredoc_count = buffer[size++];
-    for (unsigned i = 0; i < open_heredoc_count; i++) {
-        String32 *heredoc = NULL;
-        if (i < scanner->heredocs.size) {
-            heredoc = array_get(&scanner->heredocs, i);
-        } else {
-            String32 new_heredoc = array_new();
-            array_push(&scanner->heredocs, new_heredoc);
-            heredoc = array_back(&scanner->heredocs);
-        }
-
-        memcpy(&heredoc->size, &buffer[size], sizeof(int32_t));
-        size += sizeof(int32_t);
-        unsigned word_size = heredoc->size * sizeof(heredoc->contents[0]);
-        if (word_size > 0) {
-            array_reserve(heredoc, heredoc->size);
-            memcpy(heredoc->contents, &buffer[size], word_size);
-            size += word_size;
-        }
+    if (valid[HERE_STRING]) {
+        lexer->result_symbol = HERE_STRING;
+        return here_string(lexer);
     }
-
-    assert(size == length);
+    // Distinguish 1. from 1..5 without consuming the next token.
+    if (valid[TRAILING_FLOAT] && iswdigit(lexer->lookahead)) {
+        do next(lexer); while (iswdigit(lexer->lookahead) || lexer->lookahead == '_');
+        if (lexer->lookahead != '.') return false;
+        next(lexer);
+        lexer->result_symbol = TRAILING_FLOAT;
+        return lexer->lookahead != '.' && !word(lexer->lookahead);
+    }
+    return false;
 }
 
-void tree_sitter_jai_external_scanner_destroy(void *payload) {
-    Scanner *scanner = (Scanner *)payload;
-    for (size_t i = 0; i < scanner->heredocs.size; i++) {
-        array_delete(&scanner->heredocs.contents[i]);
-    }
-    array_delete(&scanner->heredocs);
-    ts_free(scanner);
+void *tree_sitter_jai_external_scanner_create(void) { return NULL; }
+void tree_sitter_jai_external_scanner_destroy(void *state) { (void)state; }
+unsigned tree_sitter_jai_external_scanner_serialize(void *state, char *buffer) {
+    (void)state; (void)buffer; return 0;
+}
+void tree_sitter_jai_external_scanner_deserialize(void *state, const char *buffer, unsigned length) {
+    (void)state; (void)buffer; (void)length;
 }

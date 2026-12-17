@@ -8,14 +8,12 @@ foo :: () {}
 --------------------------------------------------------------------------------
 
 (source_file
-  (block_comment
-    (block_comment_text))
-  (statement
-    (procedure_declaration
-      name: (identifier)
-      (procedure
-        (assignment_parameters))
-      (block))))
+  (block_comment)
+  (procedure_declaration
+    name: (identifier)
+    (procedure
+      (named_parameters))
+    (block)))
 
 ================================================================================
 nested block comments
@@ -30,15 +28,9 @@ foo :: () {}
 --------------------------------------------------------------------------------
 
 (source_file
-  (block_comment
-    (block_comment_text)
-    (block_comment
-      (block_comment_text))
-    (block_comment
-      (block_comment_text)))
-  (statement
-    (procedure_declaration
-      name: (identifier)
-      (procedure
-        (assignment_parameters))
-      (block))))
+  (block_comment)
+  (procedure_declaration
+    name: (identifier)
+    (procedure
+      (named_parameters))
+    (block)))

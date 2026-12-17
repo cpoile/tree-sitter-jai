@@ -13,65 +13,57 @@ typed_two := TestStruct2(69).{};
 --------------------------------------------------------------------------------
 
 (source_file
-	(statement
-		(declarations_that_require_a_semicolon
-			(variable_declaration
-				(identifier)
-				(anonymous_struct_literal
-					(integer)
-					(integer)))))
-	(statement
-		(declarations_that_require_a_semicolon
-			(variable_declaration
-				(identifier)
-				(anonymous_struct_literal))))
-	(statement
-		(declarations_that_require_a_semicolon
-			(variable_declaration
-				(identifier)
-				(anonymous_struct_literal
-					(integer)
-					(integer)))))
-	(statement
-		(declarations_that_require_a_semicolon
-			(variable_declaration
-				(identifier)
-				(call_expression
-					(identifier)
-					(assignment_parameters
-						(anonymous_struct_literal
-							(integer)
-							(integer)))))))
-	(statement
-		(declarations_that_require_a_semicolon
-			(variable_declaration
-				(identifier)
-				(array_literal
-					(types
-						(array_type
-							(identifier)))
-					(anonymous_struct_literal
-						(integer)
-						(integer))
-					(anonymous_struct_literal
-						(integer)
-						(integer))))))
-	(statement
-		(declarations_that_require_a_semicolon
-			(variable_declaration
-				(identifier)
-				(struct_literal
-					(identifier)))))
-	(statement
-		(declarations_that_require_a_semicolon
-			(variable_declaration
-				(identifier)
-				(struct_literal
-					(types
-						(parameterized_struct_type
-							(identifier)
-							(assignment_parameters
-								(integer)))))))))
+  (variable_declaration
+    (identifier)
+    (assignment
+      (anonymous_struct_literal
+        (integer)
+        (integer))))
+  (variable_declaration
+    (identifier)
+    (assignment
+      (anonymous_struct_literal)))
+  (variable_declaration
+    (identifier)
+    (assignment
+      (anonymous_struct_literal
+        (integer)
+        (integer))))
+  (variable_declaration
+    (identifier)
+    (assignment
+      (call_expression
+        (identifier)
+        (assignment_parameters
+          (anonymous_struct_literal
+            (integer)
+            (integer))))))
+  (variable_declaration
+    (identifier)
+    (assignment
+      (array_type
+        (types
+          (identifier)))))
+  (array_literal
+    (anonymous_struct_literal
+      (integer)
+      (integer))
+    (anonymous_struct_literal
+      (integer)
+      (integer)))
+  (variable_declaration
+    (identifier)
+    (assignment
+      (struct_literal
+        (identifier))))
+  (variable_declaration
+    (identifier)
+    (assignment
+      (struct_literal
+        (call_expression
+          (identifier)
+          (assignment_parameters
+            (integer)))))))
 
 ================================================================================
 named fields with calls in an anonymous struct assignment
@@ -88,29 +80,30 @@ setup :: () {
 --------------------------------------------------------------------------------
 
 (source_file
-  (statement
-    (procedure_declaration
+  (procedure_declaration
+    name: (identifier)
+    (procedure
+      (named_parameters))
+    (block
       (identifier)
-      (procedure
-        (assignment_parameters))
-      (block
-        (statement
-          (assignment_statement
-            (identifier)
-            (anonymous_struct_literal
-              (identifier)
-              (call_expression
+      (assignment
+        (anonymous_struct_literal
+          (field_initializer
+            name: (identifier)
+            (call_expression
+              function: (identifier)
+              (assignment_parameters
+                (identifier))))
+          (field_initializer
+            name: (identifier)
+            (call_expression
+              function: (identifier)
+              (assignment_parameters
+                (identifier))))
+          (field_initializer
+            name: (identifier)
+            (call_expression
+              function: (identifier)
+              (assignment_parameters
                 (identifier)
-                (assignment_parameters
-                  (identifier)))
-              (identifier)
-              (call_expression
-                (identifier)
-                (assignment_parameters
-                  (identifier)))
-              (identifier)
-              (call_expression
-                (identifier)
-                (assignment_parameters
-                  (identifier)
-                  (boolean))))))))))
+                (boolean)))))))))
