@@ -502,6 +502,10 @@
             "named": true
           },
           {
+            "type": "member_type_in_procedure_returns",
+            "named": true
+          },
+          {
             "type": "types",
             "named": true
           }
@@ -1941,7 +1945,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": false,
+      "required": true,
       "types": [
         {
           "type": "block",

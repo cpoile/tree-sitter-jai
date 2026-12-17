@@ -62,8 +62,7 @@ f :: () {
                 (asm_register
                   (identifier)))
               (asm_operand
-                (array_literal
-                  (identifier))))
+                (identifier)))
             (asm_line
               (asm_mnemonic
                 (identifier))

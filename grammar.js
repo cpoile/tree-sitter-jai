@@ -50,6 +50,8 @@ module.exports = grammar({
     name: "jai",
 
     conflicts: $ => [
+        [$.array_type, $.array_literal],
+        [$.member_type_in_procedure_returns, $.types, $.member_type, $.array_type],
         [$.ifx_declaration, $.if_expression],
         [$.heredoc_declaration, $.literal],
         [$.all_statements, $.statements_that_dont_require_a_semicolon],
@@ -284,21 +286,11 @@ module.exports = grammar({
 
         insert_parameters: $ => prec(1, seq(
             '(',
-            // TODO: this can surely be simplified
-            optional(
-                sep1(
-                    seq(
-                        $.identifier,
-                        '=',
-                        choice(
-                            $.block,
-                            $.remove_statement,
-                            $.break_statement,
-                            $.continue_statement,
-                        )
-                    )
-                , ',')
-            ),
+            comma_sep1(seq(
+                $.identifier,
+                '=',
+                choice($.block, $.remove_statement, $.break_statement, $.continue_statement),
+            )),
             ')',
         )),
 
@@ -603,11 +595,11 @@ module.exports = grammar({
             ))
         )),
 
-        asm_operand: $ => seq(choice(
+        asm_operand: $ => prec(1, seq(choice(
             seq('[', $.expressions, ']'), // dereference
             $.expressions,
             $.asm_register,
-        ), optional(choice('!', '!z', seq('&*', $.identifier)))),
+        ), optional(choice('!', '!z', seq('&*', $.identifier))))),
 
         asm_size: $ => prec(999, seq(
             $.asm_size_or_register
@@ -1169,7 +1161,8 @@ module.exports = grammar({
             ']',
             optional(choice(
                 field('type', $.types),
-                field('type', $.identifier)
+                field('type', $.identifier),
+                field('type', $.member_type_in_procedure_returns),
             )),
         )),
 
@@ -1209,20 +1202,17 @@ module.exports = grammar({
             '}',
         ))),
 
-        array_literal: $ => prec.left(PREC.CALL, seq(
-            optional(seq(
+        array_literal: $ => prec.dynamic(1, seq(
+            optional(prec.left(PREC.CALL, seq(
                 optional(choice(
                     seq('(', field('type', $.types), ')'),
                     field('type', $.types),
                     field('type', $.identifier),
                 )),
                 '.',
-            )),
+            ))),
             '[',
-            optional(seq(
-                comma_sep1($.expressions),
-                optional(','),
-            )),
+            optional(seq(comma_sep1($.expressions), optional(','))),
             ']',
         )),
 
