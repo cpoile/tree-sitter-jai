@@ -561,9 +561,10 @@ module.exports = grammar({
         asm_mnemonic: $ => prec.right(seq(
             $.identifier,
             optional(seq(
-                // TODO: e.g. mov.64 does not parse correctly
-                choice('.', '?'),
-                $.asm_size_or_register
+                choice(
+                    alias(token.immediate(/\.[0-9]+/), $.asm_size_or_register),
+                    seq(choice('.', '?'), $.asm_size_or_register),
+                )
             ))
         )),
 
@@ -730,8 +731,7 @@ module.exports = grammar({
         push_context_statement: $ => seq(
             'push_context',
             field('modifier', optional(seq(',', comma_sep1($.identifier)))),
-            $.expressions,
-            choice($.block, ';'),
+            choice($.block, seq($.expressions, choice($.block, ';'))),
         ),
 
         return_statement: $ => seq(
@@ -768,6 +768,7 @@ module.exports = grammar({
                 ['==',  PREC.EQUALITY],
                 ['!=',  PREC.EQUALITY],
                 ['|',   PREC.BITWISE_OR],
+                ['~',   PREC.BITWISE_OR],
                 ['^',   PREC.BITWISE_XOR],
                 ['&',   PREC.BITWISE_AND],
                 ['&~',  PREC.BITWISE_AND_NOT],
@@ -1051,6 +1052,7 @@ module.exports = grammar({
         //
 
         types: $ => prec(2, choice(
+            alias('#Context', $.compiler_directive),
             $.pointer_type,
             $.anonymous_struct_type,
             $.anonymous_enum_type,
@@ -1208,6 +1210,7 @@ module.exports = grammar({
 
         string_directive: $ => seq(
             field('directive', '#string'),
+            optional(seq(',', field('modifier', '\\%'))),
             $.heredoc_start,
             repeat($.heredoc_body),
             $.heredoc_end,

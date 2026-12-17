@@ -1,0 +1,123 @@
+================================================================================
+here strings, operators, assembly sizes and contexts
+================================================================================
+
+msg :: #string,\% DONE
+Hello \%
+DONE
+;
+foo :: () { x := cast(u8, y); z := a ~ b + c; q := a.*; }
+#asm {
+    mov.64 result, value;
+    popcnt?T result, value;
+}
+work :: (ctx: *#Context) -> #Context {
+    next: #Context;
+    push_context { run(); }
+    push_context .{allocator=temp} { run(); }
+    return next;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (declarations_that_require_a_semicolon
+      (const_declaration
+        (identifier)
+        (string_directive
+          (heredoc_start)
+          (heredoc_body)
+          (heredoc_body)
+          (heredoc_end)))))
+  (statement
+    (procedure_declaration
+      (identifier)
+      (procedure
+        (assignment_parameters))
+      (block
+        (statement
+          (declarations_that_require_a_semicolon
+            (variable_declaration
+              (identifier)
+              (cast_v2_expression
+                (types
+                  (identifier))
+                (identifier)))))
+        (statement
+          (declarations_that_require_a_semicolon
+            (variable_declaration
+              (identifier)
+              (binary_expression
+                (identifier)
+                (binary_expression
+                  (identifier)
+                  (identifier))))))
+        (statement
+          (declarations_that_require_a_semicolon
+            (variable_declaration
+              (identifier)
+              (member_expression
+                (identifier)
+                (postfix_dereference))))))))
+  (statement
+    (asm_statement
+      (compiler_directive)
+      (asm_line
+        (asm_mnemonic
+          (identifier)
+          (asm_size_or_register))
+        (asm_operand
+          (identifier))
+        (asm_operand
+          (identifier)))
+      (asm_line
+        (asm_mnemonic
+          (identifier)
+          (asm_size_or_register))
+        (asm_operand
+          (identifier))
+        (asm_operand
+          (identifier)))))
+  (statement
+    (procedure_declaration
+      (identifier)
+      (procedure
+        (named_parameters
+          (parameter
+            (identifier)
+            (types
+              (pointer_type
+                (types
+                  (compiler_directive))))))
+        (procedure_returns
+          (returns
+            (types
+              (compiler_directive)))))
+      (block
+        (statement
+          (declarations_that_require_a_semicolon
+            (variable_declaration
+              (identifier)
+              (types
+                (compiler_directive)))))
+        (statement
+          (push_context_statement
+            (block
+              (statement
+                (call_expression
+                  (identifier)
+                  (assignment_parameters))))))
+        (statement
+          (push_context_statement
+            (struct_literal
+              (identifier)
+              (identifier))
+            (block
+              (statement
+                (call_expression
+                  (identifier)
+                  (assignment_parameters))))))
+        (statement
+          (return_statement
+            (identifier)))))))

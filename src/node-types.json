@@ -880,6 +880,10 @@
           {
             "type": "||",
             "named": false
+          },
+          {
+            "type": "~",
+            "named": false
           }
         ]
       },
@@ -3130,6 +3134,16 @@
             "named": false
           }
         ]
+      },
+      "modifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "\\%",
+            "named": false
+          }
+        ]
       }
     },
     "children": {
@@ -3538,6 +3552,10 @@
         },
         {
           "type": "array_type",
+          "named": true
+        },
+        {
+          "type": "compiler_directive",
           "named": true
         },
         {
@@ -4030,6 +4048,10 @@
   },
   {
     "type": "[]=",
+    "named": false
+  },
+  {
+    "type": "\\%",
     "named": false
   },
   {
