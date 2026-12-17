@@ -50,6 +50,7 @@ module.exports = grammar({
     name: "jai",
 
     conflicts: $ => [
+        [$.variable_declaration, $.const_declaration, $.mixed_assignment, $.assignment_statement, $.update_statement],
         [$.array_type, $.array_literal],
         [$.member_type_in_procedure_returns, $.types, $.member_type, $.array_type],
         [$.ifx_declaration, $.if_expression],
@@ -85,6 +86,7 @@ module.exports = grammar({
 
     externals: $ => [
         // $.identifier,
+        $._trailing_float,
         $.heredoc_start,
         $.heredoc_end,
         $.error_sentinel,
@@ -125,11 +127,15 @@ module.exports = grammar({
         ), */
 
         declarations_that_require_a_semicolon: $ => choice(
+            $.mixed_assignment,
             $.module_parameters,
             $.assert_statement,
             $.placeholder_declaration,
             $.const_declaration,
-            $.variable_declaration,
+            seq($.variable_declaration, optional(choice(
+                $.align_directive,
+                seq(alias('#elsewhere', $.compiler_directive), optional($.identifier), optional($.string)),
+            ))),
             $.import,
             $.load,
             $.call_expression, // this could be a macro call in global scope.
@@ -200,6 +206,8 @@ module.exports = grammar({
             $.no_semicolon_declaration,
             alias(choice('#scope_file', '#scope_module', '#scope_export'), $.compiler_directive),
             $.directive_statement,
+            $.procedure_assignment,
+            $.module_parameters_block,
             $.heredoc_declaration,
             $.insert_block,
             $.run_declaration,
@@ -227,8 +235,14 @@ module.exports = grammar({
             alias('#insert', $.compiler_directive), '->', $.types, $.block,
         ),
 
+        procedure_assignment: $ => prec.right(seq($.expressions, '=', $.procedure_literal)),
+        module_parameters_block: $ => seq(
+            alias('#module_parameters', $.compiler_directive),
+            $.named_parameters, optional($.named_parameters), $.block,
+        ),
+
         directive_statement: $ => seq(
-            alias(choice('#add_context', '#no_reset', '#no_aoc'), $.compiler_directive),
+            alias(choice('#add_context', '#no_reset', '#no_aoc', '#no_abc', '#program_export'), $.compiler_directive),
             $.statement,
         ),
 
@@ -297,7 +311,7 @@ module.exports = grammar({
             comma_sep1(seq(
                 $.identifier,
                 '=',
-                choice($.block, $.remove_statement, $.break_statement, $.continue_statement),
+                choice($.block, $.remove_statement, $.break_statement, $.continue_statement, $.assert_statement),
             )),
             ')',
         )),
@@ -343,7 +357,6 @@ module.exports = grammar({
             alias(field('directive', '#module_parameters'), $.compiler_directive),
             $.named_parameters,
             optional($.named_parameters),
-            optional($.block),
         ),
 
         procedure_declaration: $ => prec(1, seq(
@@ -377,7 +390,7 @@ module.exports = grammar({
 
         struct_or_union: $ => seq(
             choice('struct', 'union'),
-            optional($.compiler_directive),
+            repeat($.compiler_directive),
             optional($.tagged_union_kind),
             // Parameterized structs
             field('modifier', optional($.named_parameters)),
@@ -438,6 +451,7 @@ module.exports = grammar({
         overlay_directive: $ => seq(
             alias('#overlay', $.compiler_directive),
             '(', field('target', choice($.identifier, $.member_expression)), ')',
+            optional(alias('#as', $.compiler_directive)),
             optional(field('keyword', 'using')),
             choice(
                 $.no_semicolon_declaration,
@@ -544,7 +558,13 @@ module.exports = grammar({
 
         code_expression: $ => prec.left(seq(
             alias(field('directive', '#code'), $.compiler_directive),
-            choice($.expressions, $.block, seq($.identifier, choice('=', seq(':', choice(':', '='))), $.expressions)),
+            choice(
+                seq(',', 'null'),
+                seq(optional(seq(',', 'typed')), choice(
+                    $.expressions, $.block,
+                    seq($.identifier, choice('=', seq(':', choice(':', '='))), $.expressions),
+                )),
+            ),
         )),
 
         library_expression: $ => prec.right(seq(
@@ -555,7 +575,8 @@ module.exports = grammar({
 
         assert_statement: $ => seq(
             alias(field('directive', '#assert'), $.compiler_directive),
-            $.expressions, optional(field('message', $.string))
+            optional(seq(',', $.identifier)),
+            choice($.assignment_parameters, seq($.expressions, optional(field('message', $.string))))
         ),
 
         // TODO: this is still not right...
@@ -633,6 +654,19 @@ module.exports = grammar({
             $._using,
             choice($.statement, $.anonymous_enum_type),
         )),
+
+        // An existing name can be assigned alongside a newly declared one.
+        mixed_assignment: $ => seq(
+            repeat(seq($.identifier, ',')),
+            choice(
+                seq($.identifier, choice('=,', ':,'), comma_sep1(choice(
+                    $.identifier, $.member_expression, $.index_expression,
+                    seq($.identifier, choice('=', ':')),
+                )), optional(':')),
+                seq($.identifier, '=', ':'),
+            ),
+            '=', comma_sep1($.expressions),
+        ),
 
         assignment_statement: $ => prec.left(PREC.ASSIGNMENT, seq(
             comma_sep1(choice(
@@ -724,7 +758,8 @@ module.exports = grammar({
             optional(field('modifier', '#v2')), // I guess this is temporary
             choice(
                 optional('<'),
-                comma_sep1($.for_modifier),
+                seq('*', '<'),
+                seq($.for_modifier, repeat(seq(optional(','), $.for_modifier))),
             ),
             optional(seq(':', $.identifier)),
             optional(field('value', seq(
@@ -781,7 +816,10 @@ module.exports = grammar({
 
         push_context_statement: $ => seq(
             'push_context',
-            field('modifier', optional(seq(',', comma_sep1($.identifier)))),
+            optional(seq(',', field('modifier', choice(
+                $.identifier,
+                seq('defer_pop', optional($.assignment_parameters)),
+            )))),
             choice($.block, seq($.expressions, choice($.block, ';'))),
         ),
 
@@ -887,12 +925,15 @@ module.exports = grammar({
                 $.type_of_expression,
                 $.identifier,
                 $.cast_v2_expression,
+                $.array_literal,
+                $.struct_literal,
                 $.string,
             )),
             '.',
             prec.left(choice(
                 $.identifier,
                 $.postfix_dereference,
+                seq('(', $.types, ')'),
             )),
         )),
 
@@ -975,7 +1016,7 @@ module.exports = grammar({
             field('modifier', repeat(
                 prec.right(2, seq(
                     $.compiler_directive,
-                    optional(choice($.identifier, $.string))
+                    optional($.identifier), optional($.string)
                 ))
             )),
         )),
@@ -1306,8 +1347,9 @@ module.exports = grammar({
                 token(DEC_INT),
             ),
 
-        float: _ =>
+        float: $ =>
             choice(
+                $._trailing_float,
                 // Floats in hex
                 token(seq(choice("0h", "0H"), HEX_INT)),
                 token(seq(

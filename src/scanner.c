@@ -7,7 +7,7 @@
 #include <wctype.h>
 
 typedef enum {
-    // IDENTIFIER,
+    TRAILING_FLOAT,
     HEREDOC_START,
     HEREDOC_END,
     ERROR_SENTINEL,
@@ -158,6 +158,22 @@ bool tree_sitter_jai_external_scanner_scan(void *payload, TSLexer *lexer, const 
 */
 
     Scanner *scanner = (Scanner *)payload;
+
+    // A bare decimal point ends a float, but two dots begin a range.
+    if (valid_symbols[TRAILING_FLOAT]) {
+        while (iswspace(lexer->lookahead)) skip(lexer);
+        if (lexer->lookahead >= '0' && lexer->lookahead <= '9') {
+            do {
+                advance(lexer);
+            } while (iswdigit(lexer->lookahead) || lexer->lookahead == '_');
+            if (lexer->lookahead != '.') return false;
+            advance(lexer);
+            if (lexer->lookahead == '.' || continues_identifier(lexer->lookahead)) return false;
+            lexer->result_symbol = TRAILING_FLOAT;
+            lexer->mark_end(lexer);
+            return true;
+        }
+    }
 
     if (valid_symbols[HEREDOC_END]) {
         lexer->result_symbol = HEREDOC_END;

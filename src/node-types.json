@@ -290,7 +290,15 @@
         "named": true
       },
       {
+        "type": "module_parameters_block",
+        "named": true
+      },
+      {
         "type": "no_semicolon_declaration",
+        "named": true
+      },
+      {
+        "type": "procedure_assignment",
         "named": true
       },
       {
@@ -695,9 +703,13 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "assignment_parameters",
+          "named": true
+        },
         {
           "type": "expressions",
           "named": true
@@ -1169,7 +1181,7 @@
     },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "block",
@@ -1276,9 +1288,13 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "align_directive",
+          "named": true
+        },
         {
           "type": "assert_statement",
           "named": true
@@ -1288,7 +1304,15 @@
           "named": true
         },
         {
+          "type": "compiler_directive",
+          "named": true
+        },
+        {
           "type": "const_declaration",
+          "named": true
+        },
+        {
+          "type": "identifier",
           "named": true
         },
         {
@@ -1300,11 +1324,19 @@
           "named": true
         },
         {
+          "type": "mixed_assignment",
+          "named": true
+        },
+        {
           "type": "module_parameters",
           "named": true
         },
         {
           "type": "placeholder_declaration",
+          "named": true
+        },
+        {
+          "type": "string",
           "named": true
         },
         {
@@ -1966,6 +1998,10 @@
       "required": true,
       "types": [
         {
+          "type": "assert_statement",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
@@ -2094,6 +2130,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -2126,7 +2166,15 @@
           "named": true
         },
         {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
           "type": "type_of_expression",
+          "named": true
+        },
+        {
+          "type": "types",
           "named": true
         }
       ]
@@ -2169,6 +2217,21 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "mixed_assignment",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "expressions",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2217,7 +2280,26 @@
       "required": true,
       "types": [
         {
+          "type": "named_parameters",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "module_parameters_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
           "type": "block",
+          "named": true
+        },
+        {
+          "type": "compiler_directive",
           "named": true
         },
         {
@@ -2692,6 +2774,25 @@
     }
   },
   {
+    "type": "procedure_assignment",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "expressions",
+          "named": true
+        },
+        {
+          "type": "procedure_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "procedure_declaration",
     "named": true,
     "fields": {
@@ -2946,7 +3047,11 @@
         "required": false,
         "types": [
           {
-            "type": ",",
+            "type": "assignment_parameters",
+            "named": true
+          },
+          {
+            "type": "defer_pop",
             "named": false
           },
           {
@@ -4264,6 +4369,10 @@
     "named": false
   },
   {
+    "type": ":,",
+    "named": false
+  },
+  {
     "type": ";",
     "named": false
   },
@@ -4293,6 +4402,10 @@
   },
   {
     "type": "=",
+    "named": false
+  },
+  {
+    "type": "=,",
     "named": false
   },
   {
@@ -4389,6 +4502,10 @@
   },
   {
     "type": "defer",
+    "named": false
+  },
+  {
+    "type": "defer_pop",
     "named": false
   },
   {
@@ -4506,6 +4623,10 @@
   },
   {
     "type": "type_of",
+    "named": false
+  },
+  {
+    "type": "typed",
     "named": false
   },
   {

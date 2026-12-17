@@ -1,0 +1,212 @@
+================================================================================
+context scope, foreign names and mixed assignments
+================================================================================
+
+#program_export
+main :: (caller := #scope_caller) #expand {
+    push_context,defer_pop(caller) remap_context();
+    success=, value := fetch();
+    data:, ok = read();
+    x := 1.;
+    for 1..5 visit(it);
+}
+puts :: (s: *u8) -> s32 #foreign libc "puts";
+stdin: *FILE #elsewhere libc;
+scratch: [64] u8 #align 16;
+V :: struct #packed #no_padding {
+    x: float;
+    #overlay (x) #as v: Vec;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (directive_statement
+      (compiler_directive)
+      (statement
+        (procedure_declaration
+          (identifier)
+          (procedure
+            (named_parameters
+              (parameter
+                (identifier)
+                (compiler_directive
+                  (identifier))))
+            (compiler_directive
+              (identifier)))
+          (block
+            (statement
+              (push_context_statement
+                (assignment_parameters
+                  (identifier))
+                (call_expression
+                  (identifier)
+                  (assignment_parameters))))
+            (statement
+              (declarations_that_require_a_semicolon
+                (mixed_assignment
+                  (identifier)
+                  (identifier)
+                  (call_expression
+                    (identifier)
+                    (assignment_parameters)))))
+            (statement
+              (declarations_that_require_a_semicolon
+                (mixed_assignment
+                  (identifier)
+                  (identifier)
+                  (call_expression
+                    (identifier)
+                    (assignment_parameters)))))
+            (statement
+              (declarations_that_require_a_semicolon
+                (variable_declaration
+                  (identifier)
+                  (float))))
+            (statement
+              (for_statement
+                (integer)
+                (integer)
+                (statement
+                  (call_expression
+                    (identifier)
+                    (assignment_parameters
+                      (identifier)))))))))))
+  (statement
+    (declarations_that_require_a_semicolon
+      (const_declaration
+        (identifier)
+        (types
+          (procedure
+            (named_parameters
+              (parameter
+                (identifier)
+                (types
+                  (pointer_type
+                    (types
+                      (identifier))))))
+            (procedure_returns
+              (returns
+                (identifier_type
+                  (identifier))))
+            (compiler_directive
+              (identifier))
+            (identifier)
+            (string
+              (string_contents
+                (string_content))))))))
+  (statement
+    (declarations_that_require_a_semicolon
+      (variable_declaration
+        (identifier)
+        (types
+          (pointer_type
+            (types
+              (identifier)))))
+      (compiler_directive)
+      (identifier)))
+  (statement
+    (declarations_that_require_a_semicolon
+      (variable_declaration
+        (identifier)
+        (types
+          (array_type
+            (integer)
+            (identifier))))
+      (align_directive
+        (compiler_directive)
+        (integer))))
+  (statement
+    (struct_declaration
+      (identifier)
+      (struct_or_union
+        (compiler_directive
+          (identifier))
+        (compiler_directive
+          (identifier))
+        (struct_or_union_block
+          (variable_declaration
+            (identifier)
+            (types
+              (identifier)))
+          (overlay_directive
+            (compiler_directive)
+            (identifier)
+            (compiler_directive)
+            (variable_declaration
+              (identifier)
+              (types
+                (identifier)))))))))
+
+================================================================================
+member casts and code modifiers
+================================================================================
+
+f :: (body: Code = #code,null) {
+    #assert,stallable(size_of(X) >= 1);
+    x := address.(*u8).*.(u64);
+    y := Vec.{}.x;
+    h(#code,typed f(3));
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (procedure_declaration
+      (identifier)
+      (procedure
+        (named_parameters
+          (parameter
+            (identifier)
+            (types
+              (identifier))
+            (code_expression
+              (compiler_directive)))))
+      (block
+        (statement
+          (declarations_that_require_a_semicolon
+            (assert_statement
+              (compiler_directive)
+              (identifier)
+              (assignment_parameters
+                (binary_expression
+                  (call_expression
+                    (identifier)
+                    (assignment_parameters
+                      (identifier)))
+                  (integer))))))
+        (statement
+          (declarations_that_require_a_semicolon
+            (variable_declaration
+              (identifier)
+              (member_expression
+                (member_expression
+                  (member_expression
+                    (identifier)
+                    (types
+                      (pointer_type
+                        (types
+                          (identifier)))))
+                  (postfix_dereference))
+                (types
+                  (identifier))))))
+        (statement
+          (declarations_that_require_a_semicolon
+            (variable_declaration
+              (identifier)
+              (member_expression
+                (struct_literal
+                  (identifier))
+                (identifier)))))
+        (statement
+          (call_expression
+            (identifier)
+            (assignment_parameters
+              (code_expression
+                (compiler_directive)
+                (call_expression
+                  (identifier)
+                  (assignment_parameters
+                    (integer)))))))))))
