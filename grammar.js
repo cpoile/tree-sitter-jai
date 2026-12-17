@@ -158,7 +158,7 @@ module.exports = grammar({
             $.while_statement,
             $.for_statement,
 
-            $.defer_statement,
+            $.scope_bind_statement,
             $.return_statement,
             $.break_statement,
             $.continue_statement,
@@ -190,6 +190,7 @@ module.exports = grammar({
             $.for_statement,
             $.using_statement,
             $.push_context_statement,
+            $.defer_statement,
             $.no_semicolon_declaration,
         ),
 
@@ -225,8 +226,13 @@ module.exports = grammar({
         )),
 
         run_or_insert_expression: $ => prec(PREC.RUN, seq(
-            alias(choice('#run', '#insert'), $.compiler_directive),
-            field('modifier', optional(seq(',', comma_sep1($.identifier)))),
+            choice(
+                seq(alias('#insert', $.compiler_directive), ',', field('modifier', $.scope_modifier)),
+                seq(
+                    alias(choice('#run', '#insert'), $.compiler_directive),
+                    field('modifier', optional(seq(',', comma_sep1($.identifier)))),
+                ),
+            ),
             optional($.insert_parameters), // e.g.: #insert(remove=remove it)
             choice(
                 seq( // return value
@@ -691,7 +697,22 @@ module.exports = grammar({
 
         remove_statement: $ => seq('remove', optional($.identifier)),
 
-        defer_statement: $ => seq('defer', $.statement),
+        scope_bind_statement: $ => seq(
+            alias('#scope_bind', $.compiler_directive),
+            '(', field('scope', $.expressions),
+            choice(seq(')', '('), ','),
+            comma_sep1(field('binding', $.identifier)), ')',
+        ),
+
+        scope_modifier: $ => seq(
+            'scope', '(', field('target', $.expressions), ')',
+        ),
+
+        defer_statement: $ => seq(
+            'defer',
+            optional(seq(',', field('modifier', $.scope_modifier))),
+            $.statement,
+        ),
 
         push_context_statement: $ => seq(
             'push_context',
@@ -702,6 +723,7 @@ module.exports = grammar({
 
         return_statement: $ => seq(
             'return',
+            optional(seq(',', field('modifier', choice('invoker', 'macro_constant')))),
             optional(comma_sep1($.expressions)),
         ),
 

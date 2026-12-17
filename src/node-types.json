@@ -36,10 +36,6 @@
         "named": true
       },
       {
-        "type": "defer_statement",
-        "named": true
-      },
-      {
         "type": "enum_declaration",
         "named": true
       },
@@ -77,6 +73,10 @@
       },
       {
         "type": "run_statement",
+        "named": true
+      },
+      {
+        "type": "scope_bind_statement",
         "named": true
       },
       {
@@ -247,6 +247,10 @@
       },
       {
         "type": "block",
+        "named": true
+      },
+      {
+        "type": "defer_statement",
         "named": true
       },
       {
@@ -1269,7 +1273,18 @@
   {
     "type": "defer_statement",
     "named": true,
-    "fields": {},
+    "fields": {
+      "modifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "scope_modifier",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": false,
       "required": true,
@@ -2705,7 +2720,22 @@
   {
     "type": "return_statement",
     "named": true,
-    "fields": {},
+    "fields": {
+      "modifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "invoker",
+            "named": false
+          },
+          {
+            "type": "macro_constant",
+            "named": false
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
@@ -2766,6 +2796,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "scope_modifier",
             "named": true
           }
         ]
@@ -2854,6 +2888,58 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "scope_bind_statement",
+    "named": true,
+    "fields": {
+      "binding": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "scope": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expressions",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "compiler_directive",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "scope_modifier",
+    "named": true,
+    "fields": {
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expressions",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -3975,6 +4061,14 @@
     "named": false
   },
   {
+    "type": "invoker",
+    "named": false
+  },
+  {
+    "type": "macro_constant",
+    "named": false
+  },
+  {
     "type": "no_inline",
     "named": false
   },
@@ -4001,6 +4095,10 @@
   },
   {
     "type": "return",
+    "named": false
+  },
+  {
+    "type": "scope",
     "named": false
   },
   {

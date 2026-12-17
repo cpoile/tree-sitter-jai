@@ -1,0 +1,168 @@
+================================================================================
+macro scopes and targeted defer
+================================================================================
+
+Macro :: (body: Code, caller := #scope_caller) -> Scope #expand {
+    iterator :: #scope_make(#scope_parent(body));
+    user :: #scope_make(iterator);
+    #scope_bind(user, x);
+    #scope_bind(iterator)(index, value);
+    #insert,scope(user) body;
+    #insert,scope(user) (remove={count -= 1;}) body;
+    defer,scope(caller) cleanup();
+    defer,scope(#scope_ident(value)) { cleanup(); }
+    defer cleanup();
+    return,macro_constant user;
+}
+
+main :: () {
+    using Macro();
+    here :: #scope_current;
+    parent :: #scope_parent();
+    if done return,invoker;
+    return,invoker false, {};
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (procedure_declaration
+      (identifier)
+      (procedure
+        (named_parameters
+          (parameter
+            (identifier)
+            (types
+              (identifier)))
+          (parameter
+            (identifier)
+            (compiler_directive
+              (identifier))))
+        (procedure_returns
+          (returns
+            (identifier_type
+              (identifier))))
+        (compiler_directive
+          (identifier)))
+      (block
+        (statement
+          (declarations_that_require_a_semicolon
+            (const_declaration
+              (identifier)
+              (call_expression
+                (compiler_directive
+                  (identifier))
+                (assignment_parameters
+                  (call_expression
+                    (compiler_directive
+                      (identifier))
+                    (assignment_parameters
+                      (identifier))))))))
+        (statement
+          (declarations_that_require_a_semicolon
+            (const_declaration
+              (identifier)
+              (call_expression
+                (compiler_directive
+                  (identifier))
+                (assignment_parameters
+                  (identifier))))))
+        (statement
+          (scope_bind_statement
+            (compiler_directive)
+            (identifier)
+            (identifier)))
+        (statement
+          (scope_bind_statement
+            (compiler_directive)
+            (identifier)
+            (identifier)
+            (identifier)))
+        (statement
+          (run_or_insert_expression
+            (compiler_directive)
+            (scope_modifier
+              (identifier))
+            (identifier)))
+        (statement
+          (run_or_insert_expression
+            (compiler_directive)
+            (scope_modifier
+              (identifier))
+            (insert_parameters
+              (identifier)
+              (block
+                (statement
+                  (update_statement
+                    (identifier)
+                    (integer)))))
+            (identifier)))
+        (statement
+          (defer_statement
+            (scope_modifier
+              (identifier))
+            (statement
+              (call_expression
+                (identifier)
+                (assignment_parameters)))))
+        (statement
+          (defer_statement
+            (scope_modifier
+              (call_expression
+                (compiler_directive
+                  (identifier))
+                (assignment_parameters
+                  (identifier))))
+            (statement
+              (block
+                (statement
+                  (call_expression
+                    (identifier)
+                    (assignment_parameters)))))))
+        (statement
+          (defer_statement
+            (statement
+              (call_expression
+                (identifier)
+                (assignment_parameters)))))
+        (statement
+          (return_statement
+            (identifier))))))
+  (statement
+    (procedure_declaration
+      (identifier)
+      (procedure
+        (assignment_parameters))
+      (block
+        (statement
+          (using_statement
+            (statement
+              (call_expression
+                (identifier)
+                (assignment_parameters)))))
+        (statement
+          (declarations_that_require_a_semicolon
+            (const_declaration
+              (identifier)
+              (compiler_directive
+                (identifier)))))
+        (statement
+          (declarations_that_require_a_semicolon
+            (const_declaration
+              (identifier)
+              (call_expression
+                (compiler_directive
+                  (identifier))
+                (assignment_parameters)))))
+        (statement
+          (if_statement
+            (if_statement_condition_and_consequence
+              (if_condition
+                (identifier))
+              (statement
+                (return_statement)))))
+        (statement
+          (return_statement
+            (boolean)
+            (anonymous_struct_literal)))))))
