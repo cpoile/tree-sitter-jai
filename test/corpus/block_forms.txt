@@ -1,0 +1,61 @@
+================================================================================
+block declarations, here strings and assembly operands
+================================================================================
+
+text :: #string,cr DONE
+message
+DONE
+f :: () {
+    value := ifx ok { 1; } else { 2; }
+    #insert -> Code { return #code x = 2; }
+    #asm {
+        cvtps2dq v1:, [pointer]!;
+        cvtps2dq v5: &* mask, v4 !z;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    (identifier)
+    (string_directive
+      (identifier)
+      (heredoc_body)))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters))
+    (block
+      (variable_declaration
+        (identifier)
+        (ifx_expression
+          (identifier)
+          (block
+            (expression_statement
+              (integer)))
+          (block
+            (expression_statement
+              (integer)))))
+      (insert_directive
+        (compiler_directive)
+        (types
+          (identifier))
+        (block
+          (return_statement
+            (code_expression
+              (compiler_directive)
+              (assignment_statement
+                (identifier)
+                (integer))))))
+      (asm_statement
+        (compiler_directive)
+        (asm_body
+          (identifier)
+          (identifier)
+          (identifier)
+          (identifier)
+          (identifier)
+          (identifier)
+          (identifier)
+          (identifier))))))

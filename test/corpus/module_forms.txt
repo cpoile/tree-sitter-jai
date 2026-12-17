@@ -1,0 +1,163 @@
+================================================================================
+module imports and using filters
+================================================================================
+
+#import,string #string DONE
+x :: 1;
+DONE
+;
+#import "Basic"()(ENABLE_ASSERT=false);
+S :: struct {
+    using #as entity: Entity;
+    using,except .["x", "y"] orientation: Quaternion;
+    using,only(w) q: Quaternion;
+    using,map(rename) procs: Procedures;
+    using,except #run conflicting_names(A, B) value: B;
+}
+f :: (using,except(x,y) q: Quaternion) {
+    using,except SKIP values;
+    return #code Banana :: 5;
+}
+result :: #run,host -> string { return "hi"; }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (import
+      (compiler_directive)
+      (identifier)
+      (string_directive
+        (heredoc_body))))
+  (expression_statement
+    (import
+      (compiler_directive)
+      (string)
+      (assignment_parameters)
+      (assignment_parameters
+        (field_initializer
+          (identifier)
+          (boolean)))))
+  (struct_declaration
+    (identifier)
+    (block
+      (using_statement
+        (using_prefix)
+        (variable_declaration
+          (compiler_directive)
+          (identifier)
+          (types
+            (identifier))))
+      (using_statement
+        (using_prefix
+          (identifier)
+          (string)
+          (string))
+        (variable_declaration
+          (identifier)
+          (types
+            (identifier))))
+      (using_statement
+        (using_prefix
+          (identifier)
+          (identifier))
+        (variable_declaration
+          (identifier)
+          (types
+            (identifier))))
+      (using_statement
+        (using_prefix
+          (identifier)
+          (identifier))
+        (variable_declaration
+          (identifier)
+          (types
+            (identifier))))
+      (using_statement
+        (using_prefix
+          (identifier)
+          (run_expression
+            (compiler_directive)
+            (call_expression
+              (identifier)
+              (assignment_parameters
+                (identifier)
+                (identifier)))))
+        (variable_declaration
+          (identifier)
+          (types
+            (identifier))))))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          (using_prefix
+            (identifier)
+            (identifier)
+            (identifier))
+          (identifier)
+          (types
+            (identifier)))))
+    (block
+      (using_statement
+        (using_prefix
+          (identifier)
+          (identifier))
+        (identifier))
+      (return_statement
+        (code_expression
+          (compiler_directive)
+          (const_declaration
+            (identifier)
+            (integer))))))
+  (const_declaration
+    (identifier)
+    (run_block
+      (compiler_directive)
+      (identifier)
+      (procedure_returns
+        (types
+          (identifier)))
+      (block
+        (return_statement
+          (string))))))
+
+================================================================================
+member calls in conditions followed by using filters
+================================================================================
+
+f :: () {
+    if String.contains(old, "revenue") { skip(); }
+    using,map(rename) business: Business;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters))
+    (block
+      (if_statement
+        (call_expression
+          (member_expression
+            (identifier)
+            (identifier))
+          (assignment_parameters
+            (identifier)
+            (string)))
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters)))))
+      (using_statement
+        (using_prefix
+          (identifier)
+          (identifier))
+        (variable_declaration
+          (identifier)
+          (types
+            (identifier)))))))

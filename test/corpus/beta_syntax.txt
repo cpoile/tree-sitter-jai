@@ -1,0 +1,97 @@
+================================================================================
+here strings, operators, assembly sizes and contexts
+================================================================================
+
+msg :: #string,\% DONE
+Hello \%
+DONE
+;
+foo :: () { x := cast(u8, y); z := a ~ b + c; q := a.*; }
+#asm {
+    mov.64 result, value;
+    popcnt?T result, value;
+}
+work :: (ctx: *#Context) -> #Context {
+    next: #Context;
+    push_context { run(); }
+    push_context .{allocator=temp} { run(); }
+    return next;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    (identifier)
+    (string_directive
+      (heredoc_body)))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters))
+    (block
+      (variable_declaration
+        (identifier)
+        (cast_expression
+          (types
+            (identifier))
+          (identifier)))
+      (variable_declaration
+        (identifier)
+        (binary_expression
+          (identifier)
+          (binary_expression
+            (identifier)
+            (identifier))))
+      (variable_declaration
+        (identifier)
+        (member_expression
+          (identifier)
+          (postfix_dereference)))))
+  (asm_statement
+    (compiler_directive)
+    (asm_body
+      (identifier)
+      (float)
+      (identifier)
+      (identifier)
+      (identifier)
+      (identifier)
+      (identifier)
+      (identifier)))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          (identifier)
+          (types
+            (pointer_type
+              (types
+                (compiler_directive))))))
+      (procedure_returns
+        (types
+          (compiler_directive))))
+    (block
+      (variable_declaration
+        (identifier)
+        (types
+          (compiler_directive)))
+      (push_context_statement
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters)))))
+      (push_context_statement
+        (struct_literal
+          (field_initializer
+            (identifier)
+            (identifier)))
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters)))))
+      (return_statement
+        (identifier)))))

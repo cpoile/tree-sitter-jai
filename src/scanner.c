@@ -1,216 +1,250 @@
-#include "tree_sitter/alloc.h"
-#include "tree_sitter/array.h"
 #include "tree_sitter/parser.h"
-
+#include "tree_sitter/alloc.h"
 #include <string.h>
+#include <wctype.h>
 
-typedef enum {
-    SPLIT_IDENTIFIER,
-    HEREDOC_START,
-    HEREDOC_END,
-    ERROR_SENTINEL,
-} TokenType;
-
-typedef Array(int32_t) String32;
-
-typedef struct {
-    Array(String32) heredocs;
-} Scanner;
-
-static const char *const keywords[] = {
-    "if", "xx", "for", "ifx", "case", "cast", "else", "enum", "null", "then", "true",
-    "break", "defer", "false", "union", "using", "while", "except", "inline", "remove",
-    "return", "struct", "type_of", "continue", "operator", "interface", "no_inline",
-    "enum_flags", "push_context",
+enum Token {
+    BLOCK_COMMENT,
+    HERE_STRING,
+    TRAILING_FLOAT,
+    RECOVERY,
+    DIR_STRING,
+    DIR_IF,
+    DIR_IFX,
+    DIR_RUN,
+    DIR_INSERT,
+    DIR_CODE,
+    DIR_TYPE,
+    DIR_ASM,
+    DIR_OVERLAY,
+    DIR_ASSERT,
+    DIR_MODIFY,
+    DIR_COMPLETE,
+    DIR_PROGRAM_EXPORT,
+    DIR_DECL_PREFIX,
+    DIR_BLOCK_MOD,
+    DIR_MOD_PARAMS,
+    DIR_STMT_SEMI,
+    DIR_STMT_EXPR,
+    DIR_POKE_NAME,
+    DIR_PREFIX_EXPR,
+    DIR_STRING_DIR,
+    COMPILER_DIRECTIVE,
 };
-#define KEYWORD_COUNT      (sizeof(keywords) / sizeof(keywords[0]))
-#define KEYWORD_MAX_LENGTH 12 // push_context
 
-static inline void advance(TSLexer *lexer) { if (!lexer->eof(lexer)) lexer->advance(lexer, false); }
-static inline void    skip(TSLexer *lexer) { if (!lexer->eof(lexer)) lexer->advance(lexer, true);  }
+static inline void next(TSLexer *lexer) { lexer->advance(lexer, false); }
 
-static inline bool is_space(int32_t c)             { return c == ' ' || c == '\t' || c == '\r' || c == '\n' || c == '\v' || c == '\f'; }
-static inline bool starts_identifier(int32_t c)    { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || c >= 0x80; }
-static inline bool continues_identifier(int32_t c) { return starts_identifier(c) || (c >= '0' && c <= '9'); }
-
-static inline bool string_eq(String32 *self, String32 *other) {
-    if (self->size != other->size)  return false;
-    return self->size == 0 || memcmp(self->contents, other->contents, self->size * sizeof(self->contents[0])) == 0;
+static inline bool is_space(int32_t c) {
+    return c == ' ' || (c >= '\t' && c <= '\r') || (c >= 128 && iswspace(c));
 }
 
-static String32 scan_heredoc_word(TSLexer *lexer) {
-    String32 result = (String32)array_new();
-
-    while (continues_identifier(lexer->lookahead)) {
-        array_push(&result, lexer->lookahead);
-        advance(lexer);
-    }
-
-    return result;
+static inline bool is_digit(int32_t c) {
+    return c >= '0' && c <= '9';
 }
 
-bool tree_sitter_jai_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
-    if (valid_symbols[ERROR_SENTINEL])  return false; // error recovery
+static inline bool is_ident_start_ascii(int32_t c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_';
+}
 
-    Scanner *scanner = (Scanner *)payload;
+static inline bool is_ident_cont_ascii(int32_t c) {
+    return is_ident_start_ascii(c) || is_digit(c);
+}
 
-    if (valid_symbols[HEREDOC_END] && scanner->heredocs.size > 0) {
-        lexer->result_symbol = HEREDOC_END;
+static inline bool word(int32_t c) {
+    return is_ident_cont_ascii(c) || c >= 128;
+}
 
-        String32 *heredoc = array_back(&scanner->heredocs);
-        while (is_space(lexer->lookahead))  skip(lexer);
-
-        String32 word = scan_heredoc_word(lexer);
-        bool matches = string_eq(&word, heredoc);
-        array_delete(&word);
-        if (!matches)  return false;
-
-        lexer->mark_end(lexer);
-        array_delete(heredoc);
-        (void) array_pop(&scanner->heredocs);
-        return true;
-    }
-
-    if (valid_symbols[HEREDOC_START]) {
-        lexer->result_symbol = HEREDOC_START;
-
-        while (is_space(lexer->lookahead))  skip(lexer);
-
-        String32 heredoc = scan_heredoc_word(lexer);
-        if (heredoc.size == 0) {
-            array_delete(&heredoc);
-            return false;
+// Keep comments opaque. Delimiters inside them have no other meaning.
+static bool comment(TSLexer *lexer) {
+    next(lexer);
+    if (lexer->lookahead != '*') return false;
+    next(lexer);
+    unsigned depth = 1;
+    while (lexer->lookahead != 0 || !lexer->eof(lexer)) {
+        int32_t c = lexer->lookahead;
+        next(lexer);
+        if (c == '/' && lexer->lookahead == '*') {
+            next(lexer);
+            depth++;
+        } else if (c == '*' && lexer->lookahead == '/') {
+            next(lexer);
+            if (--depth == 0) return true;
         }
-
-        lexer->mark_end(lexer);
-        array_push(&scanner->heredocs, heredoc);
-        return true;
     }
-
-    // Split identifiers, e.g. `this_is_split_for\   _alignment`.
-    // A backslash right after an identifier character, followed by whitespace (newlines included),
-    // continues the identifier with the next character. Plain identifiers are NOT handled here: we
-    // return false and the regular lexer matches them (that keeps keyword extraction working).
-    if (valid_symbols[SPLIT_IDENTIFIER]) {
-        while (is_space(lexer->lookahead))  skip(lexer);
-
-        if (!starts_identifier(lexer->lookahead))  return false;
-
-        // The joined text, only kept to check for keywords. Anything longer than the longest
-        // keyword can't be one, so we stop storing.
-        char word[KEYWORD_MAX_LENGTH + 1];
-        int  length        = 0;
-        bool is_split      = false;
-        bool ended_at_mark = false;
-
-        for (;;) {
-            int32_t c = lexer->lookahead;
-
-            if (continues_identifier(c)) {
-                if (length < KEYWORD_MAX_LENGTH)  word[length] = (char)c;
-                length += 1;
-                advance(lexer);
-                continue;
-            }
-
-            if (c != '\\')  break;
-
-            // Maybe a continuation. If it isn't, the token ends right before the backslash.
-            lexer->mark_end(lexer);
-            advance(lexer);
-
-            int whitespace = 0;
-            while (is_space(lexer->lookahead)) {
-                advance(lexer);
-                whitespace += 1;
-            }
-
-            if (whitespace > 0 && continues_identifier(lexer->lookahead)) {
-                is_split = true;
-                continue;
-            }
-
-            ended_at_mark = true;
-            break;
-        }
-
-        if (!is_split)  return false;
-
-        if (length <= KEYWORD_MAX_LENGTH) {
-            word[length] = 0;
-            for (unsigned i = 0; i < KEYWORD_COUNT; i += 1) {
-                if (strcmp(word, keywords[i]) == 0)  return false;
-            }
-        }
-
-        if (!ended_at_mark)  lexer->mark_end(lexer);
-        lexer->result_symbol = SPLIT_IDENTIFIER;
-        return true;
-    }
-
     return false;
 }
 
-void *tree_sitter_jai_external_scanner_create() {
-    Scanner *scanner = ts_calloc(1, sizeof(Scanner));
-    array_init(&scanner->heredocs);
-    return scanner;
-}
-
-unsigned tree_sitter_jai_external_scanner_serialize(void *payload, char *buffer) {
-    Scanner *scanner = (Scanner *)payload;
-    unsigned size = 0;
-
-    buffer[size++] = (char)scanner->heredocs.size;
-    for (unsigned j = 0; j < scanner->heredocs.size; j += 1) {
-        String32 *heredoc = &scanner->heredocs.contents[j];
-        unsigned word_size = heredoc->size * sizeof(heredoc->contents[0]);
-
-        if (size + sizeof(int32_t) + word_size >= TREE_SITTER_SERIALIZATION_BUFFER_SIZE)  return 0;
-
-        memcpy(&buffer[size], &heredoc->size, sizeof(int32_t));
-        size += sizeof(int32_t);
-        if (word_size > 0) {
-            memcpy(&buffer[size], heredoc->contents, word_size);
-            size += word_size;
+// Read the delimiter and body together. No per-parser or serialized state.
+// Only a complete word at the start of a possibly indented line closes it.
+static bool here_string(TSLexer *lexer) {
+    if (!word(lexer->lookahead)) return false;
+    int32_t stack_tag[64];
+    int32_t *tag = stack_tag;
+    size_t length = 0, capacity = 64;
+    while (word(lexer->lookahead)) {
+        if (length == capacity) {
+            size_t new_cap = capacity * 2;
+            if (tag == stack_tag) {
+                tag = ts_malloc(new_cap * sizeof(*tag));
+                memcpy(tag, stack_tag, length * sizeof(*tag));
+            } else {
+                tag = ts_realloc(tag, new_cap * sizeof(*tag));
+            }
+            capacity = new_cap;
+        }
+        tag[length++] = lexer->lookahead;
+        next(lexer);
+    }
+    bool found = false;
+    int32_t first = tag[0];
+    while (lexer->lookahead != 0 || !lexer->eof(lexer)) {
+        int32_t c = lexer->lookahead;
+        next(lexer);
+        if (c != '\n' && c != '\r') continue;
+        while (lexer->lookahead == ' ' || lexer->lookahead == '\t') next(lexer);
+        if (lexer->lookahead != first) continue;
+        size_t i = 0;
+        while (i < length && lexer->lookahead == tag[i]) {
+            next(lexer);
+            i++;
+        }
+        if (i == length && !word(lexer->lookahead)) {
+            found = true;
+            break;
         }
     }
-
-    return size;
+    if (tag != stack_tag) ts_free(tag);
+    return found;
 }
 
-void tree_sitter_jai_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
-    Scanner *scanner = (Scanner *)payload;
-
-    for (unsigned i = 0; i < scanner->heredocs.size; i += 1)  array_delete(&scanner->heredocs.contents[i]);
-    array_clear(&scanner->heredocs);
-
-    if (length == 0)  return;
-
-    unsigned size = 0;
-    uint8_t open_heredoc_count = (uint8_t)buffer[size++];
-    for (unsigned i = 0; i < open_heredoc_count; i += 1) {
-        String32 heredoc = array_new();
-
-        int32_t word_count;
-        memcpy(&word_count, &buffer[size], sizeof(int32_t));
-        size += sizeof(int32_t);
-
-        if (word_count > 0) {
-            unsigned word_size = (unsigned)word_count * sizeof(int32_t);
-            array_reserve(&heredoc, (uint32_t)word_count);
-            memcpy(heredoc.contents, &buffer[size], word_size);
-            heredoc.size = (uint32_t)word_count;
-            size += word_size;
-        }
-
-        array_push(&scanner->heredocs, heredoc);
+static int classify_directive(const char *s, size_t len) {
+    switch (len) {
+        case 2:
+            if (memcmp(s, "if", 2) == 0) return DIR_IF;
+            if (memcmp(s, "as", 2) == 0) return DIR_DECL_PREFIX;
+            return COMPILER_DIRECTIVE;
+        case 3:
+            if (memcmp(s, "ifx", 3) == 0) return DIR_IFX;
+            if (memcmp(s, "run", 3) == 0) return DIR_RUN;
+            if (memcmp(s, "asm", 3) == 0) return DIR_ASM;
+            return COMPILER_DIRECTIVE;
+        case 4:
+            if (memcmp(s, "code", 4) == 0) return DIR_CODE;
+            if (memcmp(s, "type", 4) == 0) return DIR_TYPE;
+            if (memcmp(s, "must", 4) == 0) return DIR_DECL_PREFIX;
+            if (memcmp(s, "load", 4) == 0) return DIR_STRING_DIR;
+            if (memcmp(s, "char", 4) == 0) return DIR_STRING_DIR;
+            return COMPILER_DIRECTIVE;
+        case 5:
+            if (memcmp(s, "place", 5) == 0) return DIR_STMT_EXPR;
+            return COMPILER_DIRECTIVE;
+        case 6:
+            if (memcmp(s, "string", 6) == 0) return DIR_STRING;
+            if (memcmp(s, "insert", 6) == 0) return DIR_INSERT;
+            if (memcmp(s, "assert", 6) == 0) return DIR_ASSERT;
+            if (memcmp(s, "modify", 6) == 0) return DIR_MODIFY;
+            if (memcmp(s, "import", 6) == 0) return DIR_STRING_DIR;
+            if (memcmp(s, "no_abc", 6) == 0) return DIR_BLOCK_MOD;
+            if (memcmp(s, "no_aoc", 6) == 0) return DIR_BLOCK_MOD;
+            return COMPILER_DIRECTIVE;
+        case 7:
+            if (memcmp(s, "overlay", 7) == 0) return DIR_OVERLAY;
+            if (memcmp(s, "through", 7) == 0) return DIR_STMT_SEMI;
+            if (memcmp(s, "library", 7) == 0) return DIR_STRING_DIR;
+            return COMPILER_DIRECTIVE;
+        case 8:
+            if (memcmp(s, "complete", 8) == 0) return DIR_COMPLETE;
+            if (memcmp(s, "no_reset", 8) == 0) return DIR_DECL_PREFIX;
+            return COMPILER_DIRECTIVE;
+        case 9:
+            if (memcmp(s, "poke_name", 9) == 0) return DIR_POKE_NAME;
+            return COMPILER_DIRECTIVE;
+        case 10:
+            if (memcmp(s, "scope_file", 10) == 0) return DIR_STMT_SEMI;
+            return COMPILER_DIRECTIVE;
+        case 11:
+            if (memcmp(s, "add_context", 11) == 0) return DIR_DECL_PREFIX;
+            if (memcmp(s, "placeholder", 11) == 0) return DIR_STMT_EXPR;
+            return COMPILER_DIRECTIVE;
+        case 12:
+            if (memcmp(s, "scope_module", 12) == 0) return DIR_STMT_SEMI;
+            if (memcmp(s, "scope_export", 12) == 0) return DIR_STMT_SEMI;
+            return COMPILER_DIRECTIVE;
+        case 14:
+            if (memcmp(s, "program_export", 14) == 0) return DIR_PROGRAM_EXPORT;
+            if (memcmp(s, "bake_arguments", 14) == 0) return DIR_PREFIX_EXPR;
+            if (memcmp(s, "bake_constants", 14) == 0) return DIR_PREFIX_EXPR;
+            if (memcmp(s, "system_library", 14) == 0) return DIR_STRING_DIR;
+            return COMPILER_DIRECTIVE;
+        case 17:
+            if (memcmp(s, "procedure_of_call", 17) == 0) return DIR_PREFIX_EXPR;
+            if (memcmp(s, "module_parameters", 17) == 0) return DIR_MOD_PARAMS;
+            return COMPILER_DIRECTIVE;
+        case 18:
+            if (memcmp(s, "program_parameters", 18) == 0) return DIR_MOD_PARAMS;
+            return COMPILER_DIRECTIVE;
+        default:
+            return COMPILER_DIRECTIVE;
     }
 }
 
-void tree_sitter_jai_external_scanner_destroy(void *payload) {
-    Scanner *scanner = (Scanner *)payload;
-    for (size_t i = 0; i < scanner->heredocs.size; i += 1)  array_delete(&scanner->heredocs.contents[i]);
-    array_delete(&scanner->heredocs);
-    ts_free(scanner);
+static bool scan_directive(TSLexer *lexer, const bool *valid) {
+    bool any_valid = false;
+    for (int i = DIR_STRING; i <= COMPILER_DIRECTIVE; i++) {
+        if (valid[i]) { any_valid = true; break; }
+    }
+    if (!any_valid) return false;
+    next(lexer); // consume '#'
+    if (!is_ident_start_ascii(lexer->lookahead)) return false;
+    char buf[24];
+    size_t len = 0;
+    while (is_ident_cont_ascii(lexer->lookahead)) {
+        if (len < sizeof(buf)) buf[len] = (char)lexer->lookahead;
+        len++;
+        next(lexer);
+    }
+    int tok = len <= sizeof(buf) ? classify_directive(buf, len) : COMPILER_DIRECTIVE;
+    if (valid[tok]) {
+        lexer->result_symbol = tok;
+        return true;
+    }
+    if (tok != COMPILER_DIRECTIVE && valid[COMPILER_DIRECTIVE]) {
+        lexer->result_symbol = COMPILER_DIRECTIVE;
+        return true;
+    }
+    return false;
+}
+
+bool tree_sitter_jai_external_scanner_scan(void *state, TSLexer *lexer, const bool *valid) {
+    (void)state;
+    if (valid[RECOVERY]) return false;
+    while (is_space(lexer->lookahead)) lexer->advance(lexer, true);
+    int32_t c = lexer->lookahead;
+    if (valid[HERE_STRING]) {
+        lexer->result_symbol = HERE_STRING;
+        return here_string(lexer);
+    }
+    if (c == '#') return scan_directive(lexer, valid);
+    if (c == '/' && valid[BLOCK_COMMENT]) {
+        lexer->result_symbol = BLOCK_COMMENT;
+        return comment(lexer);
+    }
+    // Distinguish 1. from 1..5 without consuming the next token.
+    if (is_digit(c) && valid[TRAILING_FLOAT]) {
+        do next(lexer); while (is_digit(lexer->lookahead) || lexer->lookahead == '_');
+        if (lexer->lookahead != '.') return false;
+        next(lexer);
+        lexer->result_symbol = TRAILING_FLOAT;
+        return lexer->lookahead != '.' && !word(lexer->lookahead);
+    }
+    return false;
+}
+
+void *tree_sitter_jai_external_scanner_create(void) { return NULL; }
+void tree_sitter_jai_external_scanner_destroy(void *state) { (void)state; }
+unsigned tree_sitter_jai_external_scanner_serialize(void *state, char *buffer) {
+    (void)state; (void)buffer; return 0;
+}
+void tree_sitter_jai_external_scanner_deserialize(void *state, const char *buffer, unsigned length) {
+    (void)state; (void)buffer; (void)length;
 }

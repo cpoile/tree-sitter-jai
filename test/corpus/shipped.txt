@@ -1,0 +1,182 @@
+================================================================================
+context scope, foreign names and mixed assignments
+================================================================================
+
+#program_export
+main :: (caller := #scope_caller) #expand {
+    push_context,defer_pop(caller) remap_context();
+    success=, value := fetch();
+    data:, ok = read();
+    x := 1.;
+    for 1..5 visit(it);
+}
+puts :: (s: *u8) -> s32 #foreign libc "puts";
+stdin: *FILE #elsewhere libc;
+scratch: [64] u8 #align 16;
+V :: struct #packed #no_padding {
+    x: float;
+    #overlay (x) #as v: Vec;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (compiler_directive)
+    (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          (identifier)
+          (compiler_directive)))
+      (procedure_modifier
+        (compiler_directive)))
+    (block
+      (push_context_statement
+        (identifier)
+        (identifier)
+        (call_expression
+          (identifier)
+          (assignment_parameters)))
+      (mixed_assignment
+        (identifier)
+        (identifier)
+        (call_expression
+          (identifier)
+          (assignment_parameters)))
+      (mixed_assignment
+        (identifier)
+        (identifier)
+        (call_expression
+          (identifier)
+          (assignment_parameters)))
+      (variable_declaration
+        (identifier)
+        (float))
+      (for_statement
+        (range_expression
+          (integer)
+          (integer))
+        (expression_statement
+          (call_expression
+            (identifier)
+            (assignment_parameters
+              (identifier)))))))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          (identifier)
+          (types
+            (pointer_type
+              (types
+                (identifier))))))
+      (procedure_returns
+        (types
+          (identifier)))
+      (procedure_modifier
+        (compiler_directive)
+        (identifier)
+        (string))))
+  (variable_declaration
+    (identifier)
+    (types
+      (pointer_type
+        (types
+          (identifier))))
+    (compiler_directive)
+    (identifier))
+  (variable_declaration
+    (identifier)
+    (types
+      (array_type
+        (integer)
+        (types
+          (identifier))))
+    (compiler_directive)
+    (integer))
+  (struct_declaration
+    (identifier)
+    (compiler_directive)
+    (compiler_directive)
+    (block
+      (variable_declaration
+        (identifier)
+        (types
+          (identifier)))
+      (overlay_statement
+        (compiler_directive)
+        (identifier)
+        (variable_declaration
+          (compiler_directive)
+          (identifier)
+          (types
+            (identifier)))))))
+
+================================================================================
+member casts and code modifiers
+================================================================================
+
+f :: (body: Code = #code,null) {
+    #assert,stallable(size_of(X) >= 1);
+    x := address.(*u8).*.(u64);
+    y := Vec.{}.x;
+    h(#code,typed f(3));
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          (identifier)
+          (types
+            (identifier))
+          (code_expression
+            (compiler_directive)
+            (null)))))
+    (block
+      (assert_directive
+        (compiler_directive)
+        (identifier)
+        (parenthesized_expression
+          (binary_expression
+            (call_expression
+              (identifier)
+              (assignment_parameters
+                (identifier)))
+            (integer))))
+      (variable_declaration
+        (identifier)
+        (member_expression
+          (member_expression
+            (member_expression
+              (identifier)
+              (types
+                (pointer_type
+                  (types
+                    (identifier)))))
+            (postfix_dereference))
+          (types
+            (identifier))))
+      (variable_declaration
+        (identifier)
+        (member_expression
+          (struct_literal
+            (identifier))
+          (identifier)))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (assignment_parameters
+            (code_expression
+              (compiler_directive)
+              (identifier)
+              (call_expression
+                (identifier)
+                (assignment_parameters
+                  (integer))))))))))

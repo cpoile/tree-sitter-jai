@@ -1,0 +1,148 @@
+================================================================================
+split identifiers, nested comments and opaque strings
+================================================================================
+
+split_for\   _alignment :: (arg: int) {
+    /* a /** doc **/ /* nested */ z */
+    log("// example /* not a comment */", arg);
+    x := 1.;
+    for i: 1..5 visit(i);
+}
+msg :: #string,\% END
+  this END is not a terminator
+  ENDING
+  /* not a comment
+  END
+after :: () {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          (identifier)
+          (types
+            (identifier)))))
+    (block
+      (block_comment)
+      (expression_statement
+        (call_expression
+          (identifier)
+          (assignment_parameters
+            (string)
+            (identifier))))
+      (variable_declaration
+        (identifier)
+        (float))
+      (for_statement
+        (iterator_binding
+          (identifier))
+        (range_expression
+          (integer)
+          (integer))
+        (expression_statement
+          (call_expression
+            (identifier)
+            (assignment_parameters
+              (identifier)))))))
+  (const_declaration
+    (identifier)
+    (string_directive
+      (heredoc_body)))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters))
+    (block)))
+
+================================================================================
+call inside an iterator, conditional body, multiple switch cases
+================================================================================
+
+iterate :: () {
+    for b: grid_query(*grid, p, reach) {
+        if b.ready() { run(b); }
+    }
+    if x == {
+        case .ONE; log(1);
+        case .TWO; log(2);
+    }
+    #if false { disabled(); } else { enabled(); }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters))
+    (block
+      (for_statement
+        (iterator_binding
+          (identifier))
+        (call_expression
+          (identifier)
+          (assignment_parameters
+            (unary_expression
+              (identifier))
+            (identifier)
+            (identifier)))
+        (block
+          (if_statement
+            (call_expression
+              (member_expression
+                (identifier)
+                (identifier))
+              (assignment_parameters))
+            (block
+              (expression_statement
+                (call_expression
+                  (identifier)
+                  (assignment_parameters
+                    (identifier))))))))
+      (if_case_statement
+        (identifier)
+        (switch_case
+          (member_expression
+            (identifier))
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters
+                (integer)))))
+        (switch_case
+          (member_expression
+            (identifier))
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters
+                (integer))))))
+      (static_if_statement
+        (compiler_directive)
+        (boolean)
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters))))
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters))))))))
+
+================================================================================
+missing closing parenthesis
+:error
+================================================================================
+
+f :: () { visit(42; }
+
+--------------------------------------------------------------------------------
+
+(source_file)

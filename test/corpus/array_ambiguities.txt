@@ -1,0 +1,115 @@
+================================================================================
+array types and array expressions in the same positions
+================================================================================
+
+f :: () -> [] table.Value_Type { return []; }
+check :: (t: Type) {
+    if t == {
+        case [10] *(**void, [3] [5] Code) -> ([..] #Context);
+    }
+    print("%", [5] *#type,distinct string);
+    consume([5], [], [1, 2][0]);
+    #insert #run () -> string { return "hi"; }();
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters)
+      (procedure_returns
+        (types
+          (array_type
+            (types
+              (member_type
+                (identifier)
+                (identifier)))))))
+    (block
+      (return_statement
+        (array_literal))))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          (identifier)
+          (types
+            (identifier)))))
+    (block
+      (if_case_statement
+        (identifier)
+        (switch_case
+          (array_type
+            (integer)
+            (types
+              (pointer_type
+                (types
+                  (procedure_type
+                    (procedure
+                      (named_parameters
+                        (parameter
+                          (types
+                            (pointer_type
+                              (types
+                                (pointer_type
+                                  (types
+                                    (identifier)))))))
+                        (parameter
+                          (types
+                            (array_type
+                              (integer)
+                              (types
+                                (array_type
+                                  (integer)
+                                  (types
+                                    (identifier))))))))
+                      (types
+                        (parenthesized_type
+                          (types
+                            (array_type
+                              (types
+                                (compiler_directive))))))))))))))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (assignment_parameters
+            (string)
+            (array_type
+              (integer)
+              (types
+                (pointer_type
+                  (types
+                    (directive_type
+                      (compiler_directive)
+                      (identifier)
+                      (types
+                        (identifier))))))))))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (assignment_parameters
+            (array_literal
+              (integer))
+            (array_literal)
+            (index_expression
+              (array_literal
+                (integer)
+                (integer))
+              (integer)))))
+      (insert_directive
+        (compiler_directive)
+        (run_expression
+          (compiler_directive)
+          (call_expression
+            (procedure_literal
+              (procedure
+                (named_parameters)
+                (procedure_returns
+                  (types
+                    (identifier))))
+              (block
+                (return_statement
+                  (string))))
+            (assignment_parameters)))))))

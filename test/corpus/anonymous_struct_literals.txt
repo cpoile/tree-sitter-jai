@@ -1,0 +1,102 @@
+================================================================================
+anonymous struct literals
+================================================================================
+
+anonymous := {1, 2};
+empty := {};
+trailing := {9, 10,};
+argument := make({3, 4});
+array := []Thing.[{5, 6}, {7, 8}];
+typed_one := TestStruct1.{};
+typed_two := TestStruct2(69).{};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (anonymous_struct_literal
+      (integer)
+      (integer)))
+  (variable_declaration
+    (identifier)
+    (anonymous_struct_literal))
+  (variable_declaration
+    (identifier)
+    (anonymous_struct_literal
+      (integer)
+      (integer)))
+  (variable_declaration
+    (identifier)
+    (call_expression
+      (identifier)
+      (assignment_parameters
+        (anonymous_struct_literal
+          (integer)
+          (integer)))))
+  (variable_declaration
+    (identifier)
+    (array_literal
+      (array_type
+        (types
+          (identifier)))
+      (anonymous_struct_literal
+        (integer)
+        (integer))
+      (anonymous_struct_literal
+        (integer)
+        (integer))))
+  (variable_declaration
+    (identifier)
+    (struct_literal
+      (identifier)))
+  (variable_declaration
+    (identifier)
+    (struct_literal
+      (call_expression
+        (identifier)
+        (assignment_parameters
+          (integer))))))
+
+================================================================================
+named fields with calls in an anonymous struct assignment
+================================================================================
+
+setup :: () {
+    system_storage = {
+        separate  = register(separate_enemies),
+        integrate = register(integrate_enemies),
+        tick      = register(tick_game, false),
+    };
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    name: (identifier)
+    (procedure
+      (named_parameters))
+    (block
+      (assignment_statement
+        (identifier)
+        (anonymous_struct_literal
+          (field_initializer
+            name: (identifier)
+            value: (call_expression
+              function: (identifier)
+              (assignment_parameters
+                (identifier))))
+          (field_initializer
+            name: (identifier)
+            value: (call_expression
+              function: (identifier)
+              (assignment_parameters
+                (identifier))))
+          (field_initializer
+            name: (identifier)
+            value: (call_expression
+              function: (identifier)
+              (assignment_parameters
+                (identifier)
+                (boolean)))))))))

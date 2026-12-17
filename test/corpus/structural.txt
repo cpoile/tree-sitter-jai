@@ -1,0 +1,230 @@
+================================================================================
+operator precedence in declarations and returns
+================================================================================
+
+x := a + b * 2;
+f :: () -> int { return x + 1; }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (binary_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (integer))))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters)
+      (procedure_returns
+        (types
+          (identifier))))
+    (block
+      (return_statement
+        (binary_expression
+          (identifier)
+          (integer))))))
+
+================================================================================
+control flow, ranges, defer, and struct literals
+================================================================================
+
+main :: () {
+    if a + b > 0 { visit(); }
+    for i: 0..10 { visit(i); }
+    defer cleanup();
+    data = { item = register(x) };
+    return true, {x = 1};
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters))
+    (block
+      (if_statement
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (identifier))
+          (integer))
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters)))))
+      (for_statement
+        (iterator_binding
+          (identifier))
+        (range_expression
+          (integer)
+          (integer))
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters
+                (identifier))))))
+      (defer_statement
+        (expression_statement
+          (call_expression
+            (identifier)
+            (assignment_parameters))))
+      (assignment_statement
+        (identifier)
+        (anonymous_struct_literal
+          (field_initializer
+            (identifier)
+            (call_expression
+              (identifier)
+              (assignment_parameters
+                (identifier))))))
+      (return_statement
+        (boolean)
+        (anonymous_struct_literal
+          (field_initializer
+            (identifier)
+            (integer)))))))
+
+================================================================================
+directive procedure type alias
+================================================================================
+
+PFN :: #type () -> void;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    (identifier)
+    (directive_type
+      (compiler_directive)
+      (types
+        (procedure_type
+          (procedure
+            (named_parameters)
+            (types
+              (identifier))))))))
+
+================================================================================
+modern beta 0.3 syntax
+================================================================================
+
+using Flags :: enum_flags u32 {
+    A :: 1;
+}
+
+operator ! :: inline (a: Foo) -> bool {
+    return a.x == 0;
+}
+
+modern :: (s: Scope) {
+    defer,scope(s) cleanup();
+    push_context,defer_pop(s) new_ctx;
+    #no_aoc {
+        (.*)cast(*u64)dst = cast(u64) ifx ok then 1 else 0;
+    }
+    name := ifx ready {
+        "yes";
+    } else {
+        "no";
+    }
+    return,invoker;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (using_statement
+    (using_prefix)
+    (enum_declaration
+      (identifier)
+      (types
+        (identifier))
+      (block
+        (const_declaration
+          (identifier)
+          (integer)))))
+  (procedure_declaration
+    (operator_name)
+    (procedure
+      (named_parameters
+        (parameter
+          (identifier)
+          (types
+            (identifier))))
+      (procedure_returns
+        (types
+          (identifier))))
+    (block
+      (return_statement
+        (binary_expression
+          (member_expression
+            (identifier)
+            (identifier))
+          (integer)))))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          (identifier)
+          (types
+            (identifier)))))
+    (block
+      (defer_statement
+        (scope_modifier
+          (identifier)
+          (identifier))
+        (expression_statement
+          (call_expression
+            (identifier)
+            (assignment_parameters))))
+      (push_context_statement
+        (identifier)
+        (identifier)
+        (identifier))
+      (compiler_directive)
+      (block
+        (assignment_statement
+          (cast_expression
+            (types
+              (pointer_type
+                (types
+                  (identifier))))
+            (identifier))
+          (cast_expression
+            (types
+              (identifier))
+            (ifx_expression
+              (identifier)
+              (integer)
+              (integer)))))
+      (variable_declaration
+        (identifier)
+        (ifx_expression
+          (identifier)
+          (block
+            (expression_statement
+              (string)))
+          (block
+            (expression_statement
+              (string)))))
+      (return_statement
+        (identifier)))))
+
+================================================================================
+invalid unary expression produces local error
+:error
+================================================================================
+
+bad := + ;
+ok :: 1;
+
+--------------------------------------------------------------------------------

@@ -1,0 +1,145 @@
+================================================================================
+macro scopes and targeted defer
+================================================================================
+
+Macro :: (body: Code, caller := #scope_caller) -> Scope #expand {
+    iterator :: #scope_make(#scope_parent(body));
+    user :: #scope_make(iterator);
+    #scope_bind(user, x);
+    #scope_bind(iterator)(index, value);
+    #insert,scope(user) body;
+    #insert,scope(user) (remove={count -= 1;}) body;
+    defer,scope(caller) cleanup();
+    defer,scope(#scope_ident(value)) { cleanup(); }
+    defer cleanup();
+    return,macro_constant user;
+}
+
+main :: () {
+    using Macro();
+    here :: #scope_current;
+    parent :: #scope_parent();
+    if done return,invoker;
+    return,invoker false, {};
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          (identifier)
+          (types
+            (identifier)))
+        (parameter
+          (identifier)
+          (compiler_directive)))
+      (procedure_returns
+        (types
+          (identifier)))
+      (procedure_modifier
+        (compiler_directive)))
+    (block
+      (const_declaration
+        (identifier)
+        (call_expression
+          (compiler_directive)
+          (assignment_parameters
+            (call_expression
+              (compiler_directive)
+              (assignment_parameters
+                (identifier))))))
+      (const_declaration
+        (identifier)
+        (call_expression
+          (compiler_directive)
+          (assignment_parameters
+            (identifier))))
+      (expression_statement
+        (call_expression
+          (compiler_directive)
+          (assignment_parameters
+            (identifier)
+            (identifier))))
+      (expression_statement
+        (call_expression
+          (call_expression
+            (compiler_directive)
+            (assignment_parameters
+              (identifier)))
+          (assignment_parameters
+            (identifier)
+            (identifier))))
+      (insert_directive
+        (compiler_directive)
+        (scope_modifier
+          (identifier)
+          (identifier))
+        (identifier))
+      (insert_directive
+        (compiler_directive)
+        (scope_modifier
+          (identifier)
+          (identifier))
+        (block
+          (assignment_statement
+            (identifier)
+            (integer)))
+        (identifier))
+      (defer_statement
+        (scope_modifier
+          (identifier)
+          (identifier))
+        (expression_statement
+          (call_expression
+            (identifier)
+            (assignment_parameters))))
+      (defer_statement
+        (scope_modifier
+          (identifier)
+          (call_expression
+            (compiler_directive)
+            (assignment_parameters
+              (identifier))))
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters)))))
+      (defer_statement
+        (expression_statement
+          (call_expression
+            (identifier)
+            (assignment_parameters))))
+      (return_statement
+        (identifier)
+        (identifier))))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters))
+    (block
+      (using_statement
+        (using_prefix)
+        (call_expression
+          (identifier)
+          (assignment_parameters)))
+      (const_declaration
+        (identifier)
+        (compiler_directive))
+      (const_declaration
+        (identifier)
+        (call_expression
+          (compiler_directive)
+          (assignment_parameters)))
+      (if_statement
+        (identifier)
+        (return_statement
+          (identifier)))
+      (return_statement
+        (identifier)
+        (boolean)
+        (anonymous_struct_literal)))))

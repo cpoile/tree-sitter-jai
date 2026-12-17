@@ -1,0 +1,52 @@
+================================================================================
+dotless arrays and array types
+================================================================================
+
+values: [] int = [1, 4, 9];
+nested := [{items = [1, 2,]}, {items = []}];
+single := [values[0]];
+fixed: [3]int = .[1, 2, 3];
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (types
+      (array_type
+        (types
+          (identifier))))
+    (array_literal
+      (integer)
+      (integer)
+      (integer)))
+  (variable_declaration
+    (identifier)
+    (array_literal
+      (anonymous_struct_literal
+        (field_initializer
+          (identifier)
+          (array_literal
+            (integer)
+            (integer))))
+      (anonymous_struct_literal
+        (field_initializer
+          (identifier)
+          (array_literal)))))
+  (variable_declaration
+    (identifier)
+    (array_literal
+      (index_expression
+        (identifier)
+        (integer))))
+  (variable_declaration
+    (identifier)
+    (types
+      (array_type
+        (integer)
+        (types
+          (identifier))))
+    (array_literal
+      (integer)
+      (integer)
+      (integer))))

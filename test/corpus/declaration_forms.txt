@@ -1,0 +1,114 @@
+================================================================================
+overlays, tagged unions and restricted parameters
+================================================================================
+
+Thing :: union fruit: Fruit {
+    .APPLE  ,, x: int;
+    .BANANA ,, y: float;
+    .ORANGE ,, z := "You're ruining Hamlet!";
+}
+f :: (x: int, y: int,) { if x == {} return; }
+v :: struct {
+    x: float;
+    #overlay (x) component: [2] float;
+    #overlay (x) using xy: Vector2;
+}
+f2 :: (x: $T/.[string, u8]) {}
+#run,host foo();
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (identifier)
+    (tagged_union_kind
+      (identifier)
+      (types
+        (identifier)))
+    (block
+      (tagged_union_binding
+        (member_expression
+          (identifier))
+        (variable_declaration
+          (identifier)
+          (types
+            (identifier))))
+      (tagged_union_binding
+        (member_expression
+          (identifier))
+        (variable_declaration
+          (identifier)
+          (types
+            (identifier))))
+      (tagged_union_binding
+        (member_expression
+          (identifier))
+        (variable_declaration
+          (identifier)
+          (string)))))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          (identifier)
+          (types
+            (identifier)))
+        (parameter
+          (identifier)
+          (types
+            (identifier)))))
+    (block
+      (if_case_statement
+        (identifier))
+      (return_statement)))
+  (struct_declaration
+    (identifier)
+    (block
+      (variable_declaration
+        (identifier)
+        (types
+          (identifier)))
+      (overlay_statement
+        (compiler_directive)
+        (identifier)
+        (variable_declaration
+          (identifier)
+          (types
+            (array_type
+              (integer)
+              (types
+                (identifier))))))
+      (overlay_statement
+        (compiler_directive)
+        (identifier)
+        (using_statement
+          (using_prefix)
+          (variable_declaration
+            (identifier)
+            (types
+              (identifier)))))))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          (identifier)
+          (types
+            (polymorphic_type
+              (identifier)
+              (array_literal)
+              (array_literal
+                (identifier))
+              (array_literal
+                (types
+                  (identifier)))
+              (array_literal))))))
+    (block))
+  (expression_statement
+    (run_expression
+      (compiler_directive)
+      (identifier)
+      (call_expression
+        (identifier)
+        (assignment_parameters)))))

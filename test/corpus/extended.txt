@@ -1,0 +1,85 @@
+================================================================================
+procedure values and qualified literals
+================================================================================
+
+configure :: () {
+    options.callback = (x: int) -> int { return x; };
+    handler = () { cleanup(); };
+    data = Renderer.Swapchain.{format = lookup()};
+    initializer_of(#Context)(*ctx);
+    return true, data,;
+}
+S :: struct {
+    #assert size_of(int) == 8;
+} #no_padding
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters))
+    (block
+      (assignment_statement
+        (member_expression
+          (identifier)
+          (identifier))
+        (procedure_literal
+          (procedure
+            (named_parameters
+              (parameter
+                (identifier)
+                (types
+                  (identifier))))
+            (procedure_returns
+              (types
+                (identifier))))
+          (block
+            (return_statement
+              (identifier)))))
+      (assignment_statement
+        (identifier)
+        (procedure_literal
+          (procedure
+            (named_parameters))
+          (block
+            (expression_statement
+              (call_expression
+                (identifier)
+                (assignment_parameters))))))
+      (assignment_statement
+        (identifier)
+        (struct_literal
+          (member_expression
+            (identifier)
+            (identifier))
+          (field_initializer
+            (identifier)
+            (call_expression
+              (identifier)
+              (assignment_parameters)))))
+      (expression_statement
+        (call_expression
+          (call_expression
+            (identifier)
+            (assignment_parameters
+              (compiler_directive)))
+          (assignment_parameters
+            (unary_expression
+              (identifier)))))
+      (return_statement
+        (boolean)
+        (identifier))))
+  (struct_declaration
+    (identifier)
+    (block
+      (assert_directive
+        (compiler_directive)
+        (binary_expression
+          (call_expression
+            (identifier)
+            (assignment_parameters
+              (identifier)))
+          (integer))))
+    (compiler_directive)))
