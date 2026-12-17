@@ -8747,7 +8747,7 @@
     },
     "identifier": {
       "type": "PATTERN",
-      "value": "[_\\p{XID_Start}]([_\\p{XID_Continue}]|\\\\\\s*[_\\p{XID_Continue}])*",
+      "value": "[_a-zA-Z\\u00A0-\\u{10FFFF}]([_a-zA-Z0-9\\u00A0-\\u{10FFFF}]|\\\\\\s*[_a-zA-Z0-9\\u00A0-\\u{10FFFF}])*",
       "flags": "u"
     },
     "boolean": {

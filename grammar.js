@@ -1002,7 +1002,7 @@ module.exports = grammar({
     // Lexical Tokens
     // -------------------------------------------------------------------------
 
-    identifier: _ => /[_\p{XID_Start}]([_\p{XID_Continue}]|\\\s*[_\p{XID_Continue}])*/u,
+    identifier: _ => /[_a-zA-Z\u00A0-\u{10FFFF}]([_a-zA-Z0-9\u00A0-\u{10FFFF}]|\\\s*[_a-zA-Z0-9\u00A0-\u{10FFFF}])*/u,
     boolean: _ => choice('true', 'false'),
     null: _ => 'null',
     uninitialized: _ => '---',
