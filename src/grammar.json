@@ -43,11 +43,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "TOKEN",
-              "content": {
-                "type": "PATTERN",
-                "value": "#(?:no_abc|no_aoc)"
-              }
+              "type": "SYMBOL",
+              "name": "_dir_block_mod"
             },
             "named": true,
             "value": "compiler_directive"
@@ -180,10 +177,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "scope_bind_statement"
-        },
-        {
-          "type": "SYMBOL",
           "name": "insert_directive"
         },
         {
@@ -192,19 +185,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "placeholder_directive"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "poke_name_directive"
-        },
-        {
-          "type": "SYMBOL",
           "name": "place_directive"
         },
         {
           "type": "SYMBOL",
-          "name": "through_directive"
+          "name": "poke_name_directive"
         },
         {
           "type": "SYMBOL",
@@ -225,8 +210,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "STRING",
-                "value": "#program_export"
+                "type": "SYMBOL",
+                "name": "_dir_program_export"
               },
               "named": true,
               "value": "compiler_directive"
@@ -248,11 +233,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PATTERN",
-              "value": "#(?:add_context|no_reset|as|must)"
-            }
+            "type": "SYMBOL",
+            "name": "_dir_decl_prefix"
           },
           "named": true,
           "value": "compiler_directive"
@@ -1279,8 +1261,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "STRING",
-            "value": "#modify"
+            "type": "SYMBOL",
+            "name": "_dir_modify"
           },
           "named": true,
           "value": "compiler_directive"
@@ -2786,8 +2768,8 @@
               {
                 "type": "ALIAS",
                 "content": {
-                  "type": "STRING",
-                  "value": "#run"
+                  "type": "SYMBOL",
+                  "name": "_dir_run"
                 },
                 "named": true,
                 "value": "compiler_directive"
@@ -2910,8 +2892,8 @@
                 {
                   "type": "ALIAS",
                   "content": {
-                    "type": "STRING",
-                    "value": "#complete"
+                    "type": "SYMBOL",
+                    "name": "_dir_complete"
                   },
                   "named": true,
                   "value": "compiler_directive"
@@ -2974,8 +2956,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "STRING",
-              "value": "#if"
+              "type": "SYMBOL",
+              "name": "_dir_if"
             },
             "named": true,
             "value": "compiler_directive"
@@ -3048,8 +3030,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "STRING",
-                "value": "#if"
+                "type": "SYMBOL",
+                "name": "_dir_if"
               },
               "named": true,
               "value": "compiler_directive"
@@ -3060,8 +3042,8 @@
                 {
                   "type": "ALIAS",
                   "content": {
-                    "type": "STRING",
-                    "value": "#complete"
+                    "type": "SYMBOL",
+                    "name": "_dir_complete"
                   },
                   "named": true,
                   "value": "compiler_directive"
@@ -4173,11 +4155,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "TOKEN",
-              "content": {
-                "type": "PATTERN",
-                "value": "#scope_(?:file|module|export)"
-              }
+              "type": "SYMBOL",
+              "name": "_dir_stmt_semi"
             },
             "named": true,
             "value": "compiler_directive"
@@ -4206,11 +4185,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "TOKEN",
-              "content": {
-                "type": "PATTERN",
-                "value": "#(?:module|program)_parameters"
-              }
+              "type": "SYMBOL",
+              "name": "_dir_mod_params"
             },
             "named": true,
             "value": "compiler_directive"
@@ -4245,40 +4221,6 @@
           }
         ]
       }
-    },
-    "scope_bind_statement": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "#scope_bind"
-          },
-          "named": true,
-          "value": "compiler_directive"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "assignment_parameters"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "assignment_parameters"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "STRING",
-          "value": ";"
-        }
-      ]
     },
     "_insert_override_val": {
       "type": "CHOICE",
@@ -4327,8 +4269,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "STRING",
-                "value": "#assert"
+                "type": "SYMBOL",
+                "name": "_dir_assert"
               },
               "named": true,
               "value": "compiler_directive"
@@ -4401,8 +4343,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "STRING",
-              "value": "#insert"
+              "type": "SYMBOL",
+              "name": "_dir_insert"
             },
             "named": true,
             "value": "compiler_directive"
@@ -4619,8 +4561,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "STRING",
-            "value": "#assert"
+            "type": "SYMBOL",
+            "name": "_dir_assert"
           },
           "named": true,
           "value": "compiler_directive"
@@ -4703,36 +4645,14 @@
         }
       ]
     },
-    "placeholder_directive": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "#placeholder"
-          },
-          "named": true,
-          "value": "compiler_directive"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "identifier"
-        },
-        {
-          "type": "STRING",
-          "value": ";"
-        }
-      ]
-    },
     "poke_name_directive": {
       "type": "SEQ",
       "members": [
         {
           "type": "ALIAS",
           "content": {
-            "type": "STRING",
-            "value": "#poke_name"
+            "type": "SYMBOL",
+            "name": "_dir_poke_name"
           },
           "named": true,
           "value": "compiler_directive"
@@ -4757,8 +4677,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "STRING",
-            "value": "#place"
+            "type": "SYMBOL",
+            "name": "_dir_stmt_expr"
           },
           "named": true,
           "value": "compiler_directive"
@@ -4773,32 +4693,14 @@
         }
       ]
     },
-    "through_directive": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "#through"
-          },
-          "named": true,
-          "value": "compiler_directive"
-        },
-        {
-          "type": "STRING",
-          "value": ";"
-        }
-      ]
-    },
     "overlay_statement": {
       "type": "SEQ",
       "members": [
         {
           "type": "ALIAS",
           "content": {
-            "type": "STRING",
-            "value": "#overlay"
+            "type": "SYMBOL",
+            "name": "_dir_overlay"
           },
           "named": true,
           "value": "compiler_directive"
@@ -4836,8 +4738,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "STRING",
-            "value": "#asm"
+            "type": "SYMBOL",
+            "name": "_dir_asm"
           },
           "named": true,
           "value": "compiler_directive"
@@ -5174,8 +5076,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "STRING",
-            "value": "#run"
+            "type": "SYMBOL",
+            "name": "_dir_run"
           },
           "named": true,
           "value": "compiler_directive"
@@ -5931,8 +5833,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "STRING",
-              "value": "#type"
+              "type": "SYMBOL",
+              "name": "_dir_type"
             },
             "named": true,
             "value": "compiler_directive"
@@ -6332,27 +6234,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "char_directive"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "bake_expression"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "procedure_of_call_expression"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "library_directive"
+          "name": "directive_prefix_expression"
         },
         {
           "type": "SYMBOL",
           "name": "import"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "load"
         },
         {
           "type": "SYMBOL",
@@ -6485,8 +6371,8 @@
               {
                 "type": "ALIAS",
                 "content": {
-                  "type": "STRING",
-                  "value": "#ifx"
+                  "type": "SYMBOL",
+                  "name": "_dir_ifx"
                 },
                 "named": true,
                 "value": "compiler_directive"
@@ -6565,8 +6451,8 @@
               {
                 "type": "ALIAS",
                 "content": {
-                  "type": "STRING",
-                  "value": "#ifx"
+                  "type": "SYMBOL",
+                  "name": "_dir_ifx"
                 },
                 "named": true,
                 "value": "compiler_directive"
@@ -8454,8 +8340,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "STRING",
-              "value": "#code"
+              "type": "SYMBOL",
+              "name": "_dir_code"
             },
             "named": true,
             "value": "compiler_directive"
@@ -8546,8 +8432,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "STRING",
-            "value": "#run"
+            "type": "SYMBOL",
+            "name": "_dir_run"
           },
           "named": true,
           "value": "compiler_directive"
@@ -8608,8 +8494,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "STRING",
-              "value": "#run"
+              "type": "SYMBOL",
+              "name": "_dir_run"
             },
             "named": true,
             "value": "compiler_directive"
@@ -8660,8 +8546,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "STRING",
-              "value": "#insert"
+              "type": "SYMBOL",
+              "name": "_dir_insert"
             },
             "named": true,
             "value": "compiler_directive"
@@ -8694,25 +8580,7 @@
         ]
       }
     },
-    "char_directive": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "#char"
-          },
-          "named": true,
-          "value": "compiler_directive"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "string"
-        }
-      ]
-    },
-    "bake_expression": {
+    "directive_prefix_expression": {
       "type": "PREC_RIGHT",
       "value": 14,
       "content": {
@@ -8721,17 +8589,8 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "#bake_arguments"
-                },
-                {
-                  "type": "STRING",
-                  "value": "#bake_constants"
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "_dir_prefix_expr"
             },
             "named": true,
             "value": "compiler_directive"
@@ -8742,71 +8601,6 @@
           }
         ]
       }
-    },
-    "procedure_of_call_expression": {
-      "type": "PREC_RIGHT",
-      "value": 14,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "ALIAS",
-            "content": {
-              "type": "STRING",
-              "value": "#procedure_of_call"
-            },
-            "named": true,
-            "value": "compiler_directive"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_expression"
-          }
-        ]
-      }
-    },
-    "library_directive": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "#library"
-              },
-              {
-                "type": "STRING",
-                "value": "#system_library"
-              }
-            ]
-          },
-          "named": true,
-          "value": "compiler_directive"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": ","
-              },
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              }
-            ]
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "string"
-        }
-      ]
     },
     "import": {
       "type": "PREC_RIGHT",
@@ -8817,32 +8611,27 @@
           {
             "type": "ALIAS",
             "content": {
-              "type": "STRING",
-              "value": "#import"
+              "type": "SYMBOL",
+              "name": "_dir_string_dir"
             },
             "named": true,
             "value": "compiler_directive"
           },
           {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": ","
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "identifier"
-                  }
-                ]
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
+            "type": "REPEAT",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": ","
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "identifier"
+                }
+              ]
+            }
           },
           {
             "type": "CHOICE",
@@ -8888,28 +8677,6 @@
           }
         ]
       }
-    },
-    "load": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "#load"
-          },
-          "named": true,
-          "value": "compiler_directive"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "string"
-        }
-      ]
-    },
-    "compiler_directive": {
-      "type": "PATTERN",
-      "value": "#[_a-zA-Z][_a-zA-Z0-9]*"
     },
     "identifier": {
       "type": "PATTERN",
@@ -9170,7 +8937,12 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_dir_string"
+          },
+          "named": false,
           "value": "#string"
         },
         {
@@ -9300,6 +9072,94 @@
     {
       "type": "SYMBOL",
       "name": "_recovery"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_string"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_if"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_ifx"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_run"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_insert"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_code"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_type"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_asm"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_overlay"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_assert"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_modify"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_complete"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_program_export"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_decl_prefix"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_block_mod"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_mod_params"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_stmt_semi"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_stmt_expr"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_poke_name"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_prefix_expr"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_dir_string_dir"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "compiler_directive"
     }
   ],
   "inline": [],

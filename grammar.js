@@ -59,6 +59,28 @@ module.exports = grammar({
     $.heredoc_body,
     $._trailing_float,
     $._recovery,
+    $._dir_string,
+    $._dir_if,
+    $._dir_ifx,
+    $._dir_run,
+    $._dir_insert,
+    $._dir_code,
+    $._dir_type,
+    $._dir_asm,
+    $._dir_overlay,
+    $._dir_assert,
+    $._dir_modify,
+    $._dir_complete,
+    $._dir_program_export,
+    $._dir_decl_prefix,
+    $._dir_block_mod,
+    $._dir_mod_params,
+    $._dir_stmt_semi,
+    $._dir_stmt_expr,
+    $._dir_poke_name,
+    $._dir_prefix_expr,
+    $._dir_string_dir,
+    $.compiler_directive,
   ],
 
   conflicts: $ => [
@@ -74,7 +96,7 @@ module.exports = grammar({
     block: $ => prec(1, seq('{', repeat($._statement), '}')),
 
     _block_modifier_statement: $ => prec.right(seq(
-      alias(token(/#(?:no_abc|no_aoc)/), $.compiler_directive),
+      alias($._dir_block_mod, $.compiler_directive),
       $._statement,
     )),
 
@@ -108,13 +130,10 @@ module.exports = grammar({
       $.asm_statement,
       $.scope_directive,
       $.module_parameters_directive,
-      $.scope_bind_statement,
       $.insert_directive,
       $.assert_directive,
-      $.placeholder_directive,
-      $.poke_name_directive,
       $.place_directive,
-      $.through_directive,
+      $.poke_name_directive,
       $.overlay_statement,
       $.expression_statement,
     ),
@@ -124,8 +143,8 @@ module.exports = grammar({
     // -------------------------------------------------------------------------
 
     _decl_prefix: $ => choice(
-      seq(alias('#program_export', $.compiler_directive), optional($.string)),
-      alias(token(/#(?:add_context|no_reset|as|must)/), $.compiler_directive),
+      seq(alias($._dir_program_export, $.compiler_directive), optional($.string)),
+      alias($._dir_decl_prefix, $.compiler_directive),
     ),
 
     operator_name: _ => seq('operator', choice(...overloadOperators)),
@@ -206,7 +225,7 @@ module.exports = grammar({
       optional($.string),
     )),
 
-    modify_block: $ => seq(alias('#modify', $.compiler_directive), $.block),
+    modify_block: $ => seq(alias($._dir_modify, $.compiler_directive), $.block),
 
     struct_declaration: $ => prec(1, prec.dynamic(6, seq(
       repeat($._decl_prefix),
@@ -332,7 +351,7 @@ module.exports = grammar({
     expression_statement: $ => choice(
       seq($._expression, ';'),
       prec.right(1, seq($.run_block, optional(';'))),
-      prec.right(1, seq(alias('#run', $.compiler_directive), repeat(seq(',', $.identifier)), $.assignment_statement)),
+      prec.right(1, seq(alias($._dir_run, $.compiler_directive), repeat(seq(',', $.identifier)), $.assignment_statement)),
     ),
 
     // -------------------------------------------------------------------------
@@ -354,7 +373,7 @@ module.exports = grammar({
 
     if_case_statement: $ => prec(1, prec.dynamic(5, seq(
       'if',
-      optional(alias('#complete', $.compiler_directive)),
+      optional(alias($._dir_complete, $.compiler_directive)),
       field('condition', $._expression),
       '==',
       '{',
@@ -363,7 +382,7 @@ module.exports = grammar({
     ))),
 
     static_if_statement: $ => prec.right(seq(
-      alias('#if', $.compiler_directive),
+      alias($._dir_if, $.compiler_directive),
       field('condition', $._expression),
       optional('then'),
       field('consequence', $._statement),
@@ -371,8 +390,8 @@ module.exports = grammar({
     )),
 
     static_if_case_statement: $ => prec(1, prec.dynamic(5, seq(
-      alias('#if', $.compiler_directive),
-      optional(alias('#complete', $.compiler_directive)),
+      alias($._dir_if, $.compiler_directive),
+      optional(alias($._dir_complete, $.compiler_directive)),
       field('condition', $._expression),
       '==',
       '{',
@@ -486,28 +505,21 @@ module.exports = grammar({
     // -------------------------------------------------------------------------
 
     scope_directive: $ => prec.right(seq(
-      alias(token(/#scope_(?:file|module|export)/), $.compiler_directive),
+      alias($._dir_stmt_semi, $.compiler_directive),
       optional(';'),
     )),
 
     module_parameters_directive: $ => prec.right(seq(
-      alias(token(/#(?:module|program)_parameters/), $.compiler_directive),
+      alias($._dir_mod_params, $.compiler_directive),
       $.named_parameters,
       optional($.named_parameters),
       optional(';'),
     )),
 
-    scope_bind_statement: $ => seq(
-      alias('#scope_bind', $.compiler_directive),
-      $.assignment_parameters,
-      optional($.assignment_parameters),
-      ';',
-    ),
-
     _insert_override_val: $ => choice(
       $.block,
       seq(choice('break', 'continue', 'remove'), optional($.identifier)),
-      seq(alias('#assert', $.compiler_directive), choice(
+      seq(alias($._dir_assert, $.compiler_directive), choice(
         seq('(', $._expression, ',', $.string, ')'),
         seq($._expression, optional($.string)),
       )),
@@ -515,7 +527,7 @@ module.exports = grammar({
     ),
 
     insert_directive: $ => prec.right(seq(
-      alias('#insert', $.compiler_directive),
+      alias($._dir_insert, $.compiler_directive),
       optional(seq(',', $.scope_modifier)),
       optional(seq(
         '(',
@@ -529,7 +541,7 @@ module.exports = grammar({
     )),
 
     assert_directive: $ => seq(
-      alias('#assert', $.compiler_directive),
+      alias($._dir_assert, $.compiler_directive),
       optional(seq(',', $.identifier)),
       choice(
         seq('(', $._expression, ',', $.string, ')'),
@@ -538,38 +550,27 @@ module.exports = grammar({
       ';',
     ),
 
-    placeholder_directive: $ => seq(
-      alias('#placeholder', $.compiler_directive),
-      $.identifier,
-      ';',
-    ),
-
     poke_name_directive: $ => seq(
-      alias('#poke_name', $.compiler_directive),
+      alias($._dir_poke_name, $.compiler_directive),
       $.identifier,
       $.identifier,
       ';',
     ),
 
     place_directive: $ => seq(
-      alias('#place', $.compiler_directive),
+      alias($._dir_stmt_expr, $.compiler_directive),
       $._expression,
       ';',
     ),
 
-    through_directive: $ => seq(
-      alias('#through', $.compiler_directive),
-      ';',
-    ),
-
     overlay_statement: $ => seq(
-      alias('#overlay', $.compiler_directive),
+      alias($._dir_overlay, $.compiler_directive),
       '(', $._expression, ')',
       choice($.using_statement, $.variable_declaration),
     ),
 
     asm_statement: $ => seq(
-      alias('#asm', $.compiler_directive),
+      alias($._dir_asm, $.compiler_directive),
       optional(commaSep1($.identifier)),
       $.asm_body,
     ),
@@ -611,7 +612,7 @@ module.exports = grammar({
     )),
 
     _type_run: $ => seq(
-      alias('#run', $.compiler_directive),
+      alias($._dir_run, $.compiler_directive),
       repeat(seq(',', $.identifier)),
       $._postfix_expression,
     ),
@@ -681,7 +682,7 @@ module.exports = grammar({
     enum_type: $ => $._enum_body,
 
     directive_type: $ => prec.right(seq(
-      alias('#type', $.compiler_directive),
+      alias($._dir_type, $.compiler_directive),
       optional(seq(',', $.identifier)),
       $.types,
     )),
@@ -750,12 +751,8 @@ module.exports = grammar({
       $.cast_expression,
       $.run_expression,
       $.insert_expression,
-      $.char_directive,
-      $.bake_expression,
-      $.procedure_of_call_expression,
-      $.library_directive,
+      $.directive_prefix_expression,
       $.import,
-      $.load,
       $._postfix_expression,
     ),
 
@@ -785,7 +782,7 @@ module.exports = grammar({
     parenthesized_expression: $ => seq('(', val($), ')'),
 
     _block_ifx_expression: $ => prec.right(PREC.IFX, seq(
-      choice('ifx', alias('#ifx', $.compiler_directive)),
+      choice('ifx', alias($._dir_ifx, $.compiler_directive)),
       field('condition', $._expression),
       optional('then'),
       field('consequence', $.block),
@@ -793,7 +790,7 @@ module.exports = grammar({
     )),
 
     ifx_expression: $ => prec.right(PREC.IFX, seq(
-      choice('ifx', alias('#ifx', $.compiler_directive)),
+      choice('ifx', alias($._dir_ifx, $.compiler_directive)),
       field('condition', $._expression),
       optional(choice(
         seq('then', field('consequence', $._expression), optional(seq('else', field('alternative', val($))))),
@@ -950,7 +947,7 @@ module.exports = grammar({
     // -------------------------------------------------------------------------
 
     code_expression: $ => prec.right(PREC.UNARY, seq(
-      alias('#code', $.compiler_directive),
+      alias($._dir_code, $.compiler_directive),
       choice(
         seq(',', $.null),
         seq(optional(seq(',', $.identifier)), choice(
@@ -966,56 +963,40 @@ module.exports = grammar({
     )),
 
     run_block: $ => seq(
-      alias('#run', $.compiler_directive),
+      alias($._dir_run, $.compiler_directive),
       repeat(seq(',', $.identifier)),
       optional(seq('->', field('result', $.procedure_returns))),
       $.block,
     ),
 
     run_expression: $ => prec.right(PREC.UNARY, seq(
-      alias('#run', $.compiler_directive),
+      alias($._dir_run, $.compiler_directive),
       repeat(seq(',', $.identifier)),
       choice($._expression, alias($._proc_call, $.call_expression)),
     )),
 
     insert_expression: $ => prec(-1, seq(
-      alias('#insert', $.compiler_directive),
+      alias($._dir_insert, $.compiler_directive),
       optional(seq(',', $.scope_modifier)),
       $._unary_or_postfix,
     )),
 
-    char_directive: $ => seq(alias('#char', $.compiler_directive), $.string),
-
-    bake_expression: $ => prec.right(PREC.UNARY, seq(
-      alias(choice('#bake_arguments', '#bake_constants'), $.compiler_directive),
+    directive_prefix_expression: $ => prec.right(PREC.UNARY, seq(
+      alias($._dir_prefix_expr, $.compiler_directive),
       $._expression,
     )),
-
-    procedure_of_call_expression: $ => prec.right(PREC.UNARY, seq(
-      alias('#procedure_of_call', $.compiler_directive),
-      $._expression,
-    )),
-
-    library_directive: $ => seq(
-      alias(choice('#library', '#system_library'), $.compiler_directive),
-      repeat(seq(',', $.identifier)),
-      $.string,
-    ),
 
     import: $ => prec.right(seq(
-      alias('#import', $.compiler_directive),
-      optional(seq(',', $.identifier)),
+      alias($._dir_string_dir, $.compiler_directive),
+      repeat(seq(',', $.identifier)),
       choice($.string, $.string_directive),
       optional(seq($.assignment_parameters, optional($.assignment_parameters))),
     )),
-
-    load: $ => seq(alias('#load', $.compiler_directive), $.string),
 
     // -------------------------------------------------------------------------
     // Lexical Tokens
     // -------------------------------------------------------------------------
 
-    compiler_directive: _ => /#[_a-zA-Z][_a-zA-Z0-9]*/,
     identifier: _ => /[_\p{XID_Start}]([_\p{XID_Continue}]|\\\s*[_\p{XID_Continue}])*/u,
     boolean: _ => choice('true', 'false'),
     null: _ => 'null',
@@ -1032,7 +1013,7 @@ module.exports = grammar({
     ),
     string: _ => token(seq('"', repeat(choice(/[^"\\]/, /\\(.|\n)/)), '"')),
     string_directive: $ => seq(
-      '#string',
+      alias($._dir_string, '#string'),
       repeat(seq(',', choice($.identifier, '\\%'))),
       $.heredoc_body,
     ),

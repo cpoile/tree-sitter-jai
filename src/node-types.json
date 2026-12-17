@@ -20,10 +20,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -40,15 +36,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "code_expression",
           "named": true
         },
         {
           "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -92,14 +88,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -121,10 +109,6 @@
         },
         {
           "type": "procedure_literal",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -266,10 +250,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -286,15 +266,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "code_expression",
           "named": true
         },
         {
           "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -334,14 +314,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -375,10 +347,6 @@
         },
         {
           "type": "procedure_literal",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -453,10 +421,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -473,11 +437,11 @@
           "named": true
         },
         {
-          "type": "char_directive",
+          "type": "compiler_directive",
           "named": true
         },
         {
-          "type": "compiler_directive",
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -509,14 +473,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -534,10 +490,6 @@
         },
         {
           "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -650,10 +602,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -670,11 +618,11 @@
           "named": true
         },
         {
-          "type": "char_directive",
+          "type": "compiler_directive",
           "named": true
         },
         {
-          "type": "compiler_directive",
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -706,14 +654,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -731,10 +671,6 @@
         },
         {
           "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -793,10 +729,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -813,15 +745,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "code_expression",
           "named": true
         },
         {
           "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -865,14 +797,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -894,10 +818,6 @@
         },
         {
           "type": "procedure_literal",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -1031,10 +951,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -1051,15 +967,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "code_expression",
           "named": true
         },
         {
           "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -1099,14 +1015,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -1128,10 +1036,6 @@
         },
         {
           "type": "procedure_literal",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -1178,145 +1082,6 @@
     }
   },
   {
-    "type": "bake_expression",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "array_type",
-          "named": true
-        },
-        {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
-          "type": "binary_expression",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "call_expression",
-          "named": true
-        },
-        {
-          "type": "cast_expression",
-          "named": true
-        },
-        {
-          "type": "char_directive",
-          "named": true
-        },
-        {
-          "type": "compiler_directive",
-          "named": true
-        },
-        {
-          "type": "float",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "ifx_expression",
-          "named": true
-        },
-        {
-          "type": "import",
-          "named": true
-        },
-        {
-          "type": "index_expression",
-          "named": true
-        },
-        {
-          "type": "insert_expression",
-          "named": true
-        },
-        {
-          "type": "integer",
-          "named": true
-        },
-        {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
-          "type": "member_expression",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "pointer_type",
-          "named": true
-        },
-        {
-          "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
-          "named": true
-        },
-        {
-          "type": "quick_lambda",
-          "named": true
-        },
-        {
-          "type": "range_expression",
-          "named": true
-        },
-        {
-          "type": "run_expression",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "string_directive",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "unary_expression",
-          "named": true
-        },
-        {
-          "type": "uninitialized",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "binary_expression",
     "named": true,
     "fields": {
@@ -1337,10 +1102,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -1357,11 +1118,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -1393,14 +1154,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -1418,10 +1171,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -1573,10 +1322,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -1593,11 +1338,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -1629,14 +1374,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -1654,10 +1391,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -1785,10 +1518,6 @@
           "named": true
         },
         {
-          "type": "placeholder_directive",
-          "named": true
-        },
-        {
           "type": "poke_name_directive",
           "named": true
         },
@@ -1806,10 +1535,6 @@
         },
         {
           "type": "return_statement",
-          "named": true
-        },
-        {
-          "type": "scope_bind_statement",
           "named": true
         },
         {
@@ -1834,10 +1559,6 @@
         },
         {
           "type": "tagged_union_binding",
-          "named": true
-        },
-        {
-          "type": "through_directive",
           "named": true
         },
         {
@@ -1996,10 +1717,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -2016,11 +1733,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -2052,14 +1769,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -2077,10 +1786,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -2130,25 +1835,6 @@
     }
   },
   {
-    "type": "char_directive",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "compiler_directive",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "code_expression",
     "named": true,
     "fields": {},
@@ -2166,10 +1852,6 @@
         },
         {
           "type": "assignment_statement",
-          "named": true
-        },
-        {
-          "type": "bake_expression",
           "named": true
         },
         {
@@ -2193,15 +1875,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "compiler_directive",
           "named": true
         },
         {
           "type": "const_declaration",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -2233,14 +1915,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -2258,10 +1932,6 @@
         },
         {
           "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -2360,10 +2030,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -2380,15 +2046,15 @@
             "named": true
           },
           {
-            "type": "char_directive",
-            "named": true
-          },
-          {
             "type": "code_expression",
             "named": true
           },
           {
             "type": "compiler_directive",
+            "named": true
+          },
+          {
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -2428,14 +2094,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -2457,10 +2115,6 @@
           },
           {
             "type": "procedure_literal",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -2629,10 +2283,6 @@
             "named": true
           },
           {
-            "type": "placeholder_directive",
-            "named": true
-          },
-          {
             "type": "poke_name_directive",
             "named": true
           },
@@ -2650,10 +2300,6 @@
           },
           {
             "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "scope_bind_statement",
             "named": true
           },
           {
@@ -2681,10 +2327,6 @@
             "named": true
           },
           {
-            "type": "through_directive",
-            "named": true
-          },
-          {
             "type": "using_statement",
             "named": true
           },
@@ -2705,6 +2347,129 @@
       "types": [
         {
           "type": "scope_modifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "directive_prefix_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "array_type",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "cast_expression",
+          "named": true
+        },
+        {
+          "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
+          "named": true
+        },
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "ifx_expression",
+          "named": true
+        },
+        {
+          "type": "import",
+          "named": true
+        },
+        {
+          "type": "index_expression",
+          "named": true
+        },
+        {
+          "type": "insert_expression",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "null",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "pointer_type",
+          "named": true
+        },
+        {
+          "type": "polymorphic_type",
+          "named": true
+        },
+        {
+          "type": "quick_lambda",
+          "named": true
+        },
+        {
+          "type": "range_expression",
+          "named": true
+        },
+        {
+          "type": "run_expression",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "string_directive",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "uninitialized",
           "named": true
         }
       ]
@@ -2826,10 +2591,6 @@
             "named": true
           },
           {
-            "type": "placeholder_directive",
-            "named": true
-          },
-          {
             "type": "poke_name_directive",
             "named": true
           },
@@ -2847,10 +2608,6 @@
           },
           {
             "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "scope_bind_statement",
             "named": true
           },
           {
@@ -2875,10 +2632,6 @@
           },
           {
             "type": "tagged_union_binding",
-            "named": true
-          },
-          {
-            "type": "through_directive",
             "named": true
           },
           {
@@ -2992,10 +2745,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -3012,11 +2761,11 @@
           "named": true
         },
         {
-          "type": "char_directive",
+          "type": "compiler_directive",
           "named": true
         },
         {
-          "type": "compiler_directive",
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -3048,14 +2797,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -3073,10 +2814,6 @@
         },
         {
           "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -3161,10 +2898,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -3181,15 +2914,15 @@
             "named": true
           },
           {
-            "type": "char_directive",
-            "named": true
-          },
-          {
             "type": "code_expression",
             "named": true
           },
           {
             "type": "compiler_directive",
+            "named": true
+          },
+          {
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -3229,14 +2962,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -3258,10 +2983,6 @@
           },
           {
             "type": "procedure_literal",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -3341,10 +3062,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "boolean",
           "named": true
         },
@@ -3357,11 +3074,11 @@
           "named": true
         },
         {
-          "type": "char_directive",
+          "type": "compiler_directive",
           "named": true
         },
         {
-          "type": "compiler_directive",
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -3389,14 +3106,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -3406,10 +3115,6 @@
         },
         {
           "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -3532,10 +3237,6 @@
             "named": true
           },
           {
-            "type": "placeholder_directive",
-            "named": true
-          },
-          {
             "type": "poke_name_directive",
             "named": true
           },
@@ -3553,10 +3254,6 @@
           },
           {
             "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "scope_bind_statement",
             "named": true
           },
           {
@@ -3581,10 +3278,6 @@
           },
           {
             "type": "tagged_union_binding",
-            "named": true
-          },
-          {
-            "type": "through_directive",
             "named": true
           },
           {
@@ -3624,10 +3317,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -3644,11 +3333,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -3680,14 +3369,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -3705,10 +3386,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -3782,10 +3459,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -3802,11 +3475,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -3838,14 +3511,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -3863,10 +3528,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -3944,10 +3605,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -3964,11 +3621,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -4000,14 +3657,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -4025,10 +3674,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -4154,10 +3799,6 @@
             "named": true
           },
           {
-            "type": "placeholder_directive",
-            "named": true
-          },
-          {
             "type": "poke_name_directive",
             "named": true
           },
@@ -4175,10 +3816,6 @@
           },
           {
             "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "scope_bind_statement",
             "named": true
           },
           {
@@ -4203,10 +3840,6 @@
           },
           {
             "type": "tagged_union_binding",
-            "named": true
-          },
-          {
-            "type": "through_directive",
             "named": true
           },
           {
@@ -4256,10 +3889,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -4280,15 +3909,15 @@
             "named": true
           },
           {
-            "type": "char_directive",
-            "named": true
-          },
-          {
             "type": "code_expression",
             "named": true
           },
           {
             "type": "compiler_directive",
+            "named": true
+          },
+          {
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -4328,14 +3957,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -4357,10 +3978,6 @@
           },
           {
             "type": "procedure_literal",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -4418,10 +4035,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -4438,11 +4051,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -4474,14 +4087,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -4499,10 +4104,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -4552,10 +4153,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -4576,11 +4173,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -4612,14 +4209,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -4637,10 +4226,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -4737,10 +4322,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -4757,11 +4338,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -4793,14 +4374,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -4818,10 +4391,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -4958,10 +4527,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -4982,11 +4547,11 @@
           "named": true
         },
         {
-          "type": "char_directive",
+          "type": "compiler_directive",
           "named": true
         },
         {
-          "type": "compiler_directive",
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -5018,14 +4583,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -5043,10 +4600,6 @@
         },
         {
           "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -5101,10 +4654,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "boolean",
           "named": true
         },
@@ -5117,11 +4666,11 @@
           "named": true
         },
         {
-          "type": "char_directive",
+          "type": "compiler_directive",
           "named": true
         },
         {
-          "type": "compiler_directive",
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -5149,14 +4698,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -5166,10 +4707,6 @@
         },
         {
           "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -5213,48 +4750,6 @@
       "types": [
         {
           "type": "identifier",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "library_directive",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "compiler_directive",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "load",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "compiler_directive",
-          "named": true
-        },
-        {
-          "type": "string",
           "named": true
         }
       ]
@@ -5425,10 +4920,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -5445,15 +4936,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "code_expression",
           "named": true
         },
         {
           "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -5493,14 +4984,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -5522,10 +5005,6 @@
         },
         {
           "type": "procedure_literal",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -5666,10 +5145,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -5686,15 +5161,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "code_expression",
           "named": true
         },
         {
           "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -5734,14 +5209,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -5763,10 +5230,6 @@
         },
         {
           "type": "procedure_literal",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -5834,10 +5297,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -5854,11 +5313,11 @@
           "named": true
         },
         {
-          "type": "char_directive",
+          "type": "compiler_directive",
           "named": true
         },
         {
-          "type": "compiler_directive",
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -5890,14 +5349,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -5915,10 +5366,6 @@
         },
         {
           "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -6006,10 +5453,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -6026,15 +5469,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "code_expression",
           "named": true
         },
         {
           "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -6074,14 +5517,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -6103,10 +5538,6 @@
         },
         {
           "type": "procedure_literal",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -6200,10 +5631,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -6220,15 +5647,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "code_expression",
           "named": true
         },
         {
           "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -6268,14 +5695,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -6297,10 +5716,6 @@
         },
         {
           "type": "procedure_literal",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -6378,10 +5793,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -6398,11 +5809,11 @@
           "named": true
         },
         {
-          "type": "char_directive",
+          "type": "compiler_directive",
           "named": true
         },
         {
-          "type": "compiler_directive",
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -6434,14 +5845,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -6459,10 +5862,6 @@
         },
         {
           "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -6495,25 +5894,6 @@
         },
         {
           "type": "uninitialized",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "placeholder_directive",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "compiler_directive",
-          "named": true
-        },
-        {
-          "type": "identifier",
           "named": true
         }
       ]
@@ -6736,145 +6116,6 @@
     }
   },
   {
-    "type": "procedure_of_call_expression",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "array_type",
-          "named": true
-        },
-        {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
-          "type": "binary_expression",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "call_expression",
-          "named": true
-        },
-        {
-          "type": "cast_expression",
-          "named": true
-        },
-        {
-          "type": "char_directive",
-          "named": true
-        },
-        {
-          "type": "compiler_directive",
-          "named": true
-        },
-        {
-          "type": "float",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "ifx_expression",
-          "named": true
-        },
-        {
-          "type": "import",
-          "named": true
-        },
-        {
-          "type": "index_expression",
-          "named": true
-        },
-        {
-          "type": "insert_expression",
-          "named": true
-        },
-        {
-          "type": "integer",
-          "named": true
-        },
-        {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
-          "type": "member_expression",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "pointer_type",
-          "named": true
-        },
-        {
-          "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
-          "named": true
-        },
-        {
-          "type": "quick_lambda",
-          "named": true
-        },
-        {
-          "type": "range_expression",
-          "named": true
-        },
-        {
-          "type": "run_expression",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "string_directive",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "unary_expression",
-          "named": true
-        },
-        {
-          "type": "uninitialized",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "procedure_returns",
     "named": true,
     "fields": {},
@@ -7057,10 +6298,6 @@
             "named": true
           },
           {
-            "type": "placeholder_directive",
-            "named": true
-          },
-          {
             "type": "poke_name_directive",
             "named": true
           },
@@ -7078,10 +6315,6 @@
           },
           {
             "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "scope_bind_statement",
             "named": true
           },
           {
@@ -7106,10 +6339,6 @@
           },
           {
             "type": "tagged_union_binding",
-            "named": true
-          },
-          {
-            "type": "through_directive",
             "named": true
           },
           {
@@ -7139,10 +6368,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -7159,11 +6384,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -7195,14 +6420,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -7220,10 +6437,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -7274,10 +6487,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -7294,11 +6503,11 @@
           "named": true
         },
         {
-          "type": "char_directive",
+          "type": "compiler_directive",
           "named": true
         },
         {
-          "type": "compiler_directive",
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -7330,14 +6539,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -7355,10 +6556,6 @@
         },
         {
           "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -7413,10 +6610,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -7437,11 +6630,11 @@
           "named": true
         },
         {
-          "type": "char_directive",
+          "type": "compiler_directive",
           "named": true
         },
         {
-          "type": "compiler_directive",
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -7473,14 +6666,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -7498,10 +6683,6 @@
         },
         {
           "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -7556,10 +6737,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -7576,11 +6753,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -7612,14 +6789,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -7637,10 +6806,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -7690,10 +6855,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -7710,11 +6871,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -7746,14 +6907,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -7771,10 +6924,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -7849,10 +6998,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -7869,15 +7014,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "code_expression",
           "named": true
         },
         {
           "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -7921,14 +7066,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -7950,10 +7087,6 @@
         },
         {
           "type": "procedure_literal",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -8050,10 +7183,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -8070,11 +7199,11 @@
           "named": true
         },
         {
-          "type": "char_directive",
+          "type": "compiler_directive",
           "named": true
         },
         {
-          "type": "compiler_directive",
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -8106,14 +7235,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -8131,10 +7252,6 @@
         },
         {
           "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -8173,25 +7290,6 @@
     }
   },
   {
-    "type": "scope_bind_statement",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "assignment_parameters",
-          "named": true
-        },
-        {
-          "type": "compiler_directive",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "scope_directive",
     "named": true,
     "fields": {},
@@ -8223,10 +7321,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -8243,11 +7337,11 @@
           "named": true
         },
         {
-          "type": "char_directive",
+          "type": "compiler_directive",
           "named": true
         },
         {
-          "type": "compiler_directive",
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -8279,14 +7373,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -8304,10 +7390,6 @@
         },
         {
           "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -8435,10 +7517,6 @@
           "named": true
         },
         {
-          "type": "placeholder_directive",
-          "named": true
-        },
-        {
           "type": "poke_name_directive",
           "named": true
         },
@@ -8456,10 +7534,6 @@
         },
         {
           "type": "return_statement",
-          "named": true
-        },
-        {
-          "type": "scope_bind_statement",
           "named": true
         },
         {
@@ -8484,10 +7558,6 @@
         },
         {
           "type": "tagged_union_binding",
-          "named": true
-        },
-        {
-          "type": "through_directive",
           "named": true
         },
         {
@@ -8522,10 +7592,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -8542,11 +7608,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -8578,14 +7644,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -8603,10 +7661,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -8760,10 +7814,6 @@
             "named": true
           },
           {
-            "type": "placeholder_directive",
-            "named": true
-          },
-          {
             "type": "poke_name_directive",
             "named": true
           },
@@ -8781,10 +7831,6 @@
           },
           {
             "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "scope_bind_statement",
             "named": true
           },
           {
@@ -8809,10 +7855,6 @@
           },
           {
             "type": "tagged_union_binding",
-            "named": true
-          },
-          {
-            "type": "through_directive",
             "named": true
           },
           {
@@ -8842,10 +7884,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -8862,11 +7900,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -8898,14 +7936,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -8923,10 +7953,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -9052,10 +8078,6 @@
             "named": true
           },
           {
-            "type": "placeholder_directive",
-            "named": true
-          },
-          {
             "type": "poke_name_directive",
             "named": true
           },
@@ -9073,10 +8095,6 @@
           },
           {
             "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "scope_bind_statement",
             "named": true
           },
           {
@@ -9101,10 +8119,6 @@
           },
           {
             "type": "tagged_union_binding",
-            "named": true
-          },
-          {
-            "type": "through_directive",
             "named": true
           },
           {
@@ -9302,10 +8316,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -9322,15 +8332,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "code_expression",
           "named": true
         },
         {
           "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -9374,14 +8384,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -9403,10 +8405,6 @@
         },
         {
           "type": "procedure_literal",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -9520,10 +8518,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -9548,10 +8542,6 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "compiler_directive",
           "named": true
         },
@@ -9565,6 +8555,10 @@
         },
         {
           "type": "defer_statement",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -9624,14 +8618,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -9660,10 +8646,6 @@
           "named": true
         },
         {
-          "type": "placeholder_directive",
-          "named": true
-        },
-        {
           "type": "pointer_type",
           "named": true
         },
@@ -9677,10 +8659,6 @@
         },
         {
           "type": "procedure_declaration",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -9705,10 +8683,6 @@
         },
         {
           "type": "run_expression",
-          "named": true
-        },
-        {
-          "type": "scope_bind_statement",
           "named": true
         },
         {
@@ -9745,10 +8719,6 @@
         },
         {
           "type": "tagged_union_binding",
-          "named": true
-        },
-        {
-          "type": "through_directive",
           "named": true
         },
         {
@@ -9828,21 +8798,6 @@
           }
         ]
       }
-    }
-  },
-  {
-    "type": "through_directive",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "compiler_directive",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -9929,10 +8884,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "boolean",
             "named": true
           },
@@ -9945,11 +8896,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -9981,14 +8932,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -9998,10 +8941,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -10123,10 +9062,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -10143,15 +9078,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "code_expression",
           "named": true
         },
         {
           "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -10191,14 +9126,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -10220,10 +9147,6 @@
         },
         {
           "type": "procedure_literal",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -10286,10 +9209,6 @@
           "named": true
         },
         {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
           "type": "binary_expression",
           "named": true
         },
@@ -10306,15 +9225,15 @@
           "named": true
         },
         {
-          "type": "char_directive",
-          "named": true
-        },
-        {
           "type": "compiler_directive",
           "named": true
         },
         {
           "type": "const_declaration",
+          "named": true
+        },
+        {
+          "type": "directive_prefix_expression",
           "named": true
         },
         {
@@ -10354,14 +9273,6 @@
           "named": true
         },
         {
-          "type": "library_directive",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
           "type": "member_expression",
           "named": true
         },
@@ -10379,10 +9290,6 @@
         },
         {
           "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_of_call_expression",
           "named": true
         },
         {
@@ -10508,10 +9415,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -10528,15 +9431,15 @@
             "named": true
           },
           {
-            "type": "char_directive",
-            "named": true
-          },
-          {
             "type": "code_expression",
             "named": true
           },
           {
             "type": "compiler_directive",
+            "named": true
+          },
+          {
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -10576,14 +9479,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -10605,10 +9500,6 @@
           },
           {
             "type": "procedure_literal",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {
@@ -10774,10 +9665,6 @@
             "named": true
           },
           {
-            "type": "placeholder_directive",
-            "named": true
-          },
-          {
             "type": "poke_name_directive",
             "named": true
           },
@@ -10795,10 +9682,6 @@
           },
           {
             "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "scope_bind_statement",
             "named": true
           },
           {
@@ -10823,10 +9706,6 @@
           },
           {
             "type": "tagged_union_binding",
-            "named": true
-          },
-          {
-            "type": "through_directive",
             "named": true
           },
           {
@@ -10856,10 +9735,6 @@
             "named": true
           },
           {
-            "type": "bake_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
             "named": true
           },
@@ -10876,11 +9751,11 @@
             "named": true
           },
           {
-            "type": "char_directive",
+            "type": "compiler_directive",
             "named": true
           },
           {
-            "type": "compiler_directive",
+            "type": "directive_prefix_expression",
             "named": true
           },
           {
@@ -10912,14 +9787,6 @@
             "named": true
           },
           {
-            "type": "library_directive",
-            "named": true
-          },
-          {
-            "type": "load",
-            "named": true
-          },
-          {
             "type": "member_expression",
             "named": true
           },
@@ -10937,10 +9804,6 @@
           },
           {
             "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "procedure_of_call_expression",
             "named": true
           },
           {

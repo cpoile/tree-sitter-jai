@@ -58,18 +58,21 @@ main :: () {
           (compiler_directive)
           (assignment_parameters
             (identifier))))
-      (scope_bind_statement
-        (compiler_directive)
-        (assignment_parameters
-          (identifier)
-          (identifier)))
-      (scope_bind_statement
-        (compiler_directive)
-        (assignment_parameters
-          (identifier))
-        (assignment_parameters
-          (identifier)
-          (identifier)))
+      (expression_statement
+        (call_expression
+          (compiler_directive)
+          (assignment_parameters
+            (identifier)
+            (identifier))))
+      (expression_statement
+        (call_expression
+          (call_expression
+            (compiler_directive)
+            (assignment_parameters
+              (identifier)))
+          (assignment_parameters
+            (identifier)
+            (identifier))))
       (insert_directive
         (compiler_directive)
         (scope_modifier

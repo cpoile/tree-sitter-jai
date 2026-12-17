@@ -70,13 +70,15 @@ run :: (a: [$N] $T) {
           (identifier))
         (identifier)
         (block
-          (scope_bind_statement
-            (compiler_directive)
-            (assignment_parameters
-              (identifier))
-            (assignment_parameters
-              (identifier)
-              (identifier)))
+          (expression_statement
+            (call_expression
+              (call_expression
+                (compiler_directive)
+                (assignment_parameters
+                  (identifier)))
+              (assignment_parameters
+                (identifier)
+                (identifier))))
           (insert_directive
             (compiler_directive)
             (scope_modifier
@@ -149,14 +151,14 @@ lookup :: () -> value: *Item = null, status := SUCCESS {
     (block
       (const_declaration
         (identifier)
-        (procedure_of_call_expression
+        (directive_prefix_expression
           (compiler_directive)
           (call_expression
             (identifier)
             (assignment_parameters))))
       (const_declaration
         (identifier)
-        (bake_expression
+        (directive_prefix_expression
           (compiler_directive)
           (call_expression
             (identifier)

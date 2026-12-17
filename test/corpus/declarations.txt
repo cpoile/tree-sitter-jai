@@ -204,7 +204,7 @@ b := TestStruct2(69).{};
         (identifier)
         (types
           (identifier))
-        (char_directive
+        (import
           (compiler_directive)
           (string)))))
   (struct_declaration
