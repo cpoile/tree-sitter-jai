@@ -32,7 +32,27 @@ enum Token {
     COMPILER_DIRECTIVE,
 };
 
-static void next(TSLexer *lexer) { lexer->advance(lexer, false); }
+static inline void next(TSLexer *lexer) { lexer->advance(lexer, false); }
+
+static inline bool is_space(int32_t c) {
+    return c == ' ' || (c >= '\t' && c <= '\r') || (c >= 128 && iswspace(c));
+}
+
+static inline bool is_digit(int32_t c) {
+    return c >= '0' && c <= '9';
+}
+
+static inline bool is_ident_start_ascii(int32_t c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_';
+}
+
+static inline bool is_ident_cont_ascii(int32_t c) {
+    return is_ident_start_ascii(c) || is_digit(c);
+}
+
+static inline bool word(int32_t c) {
+    return is_ident_cont_ascii(c) || c >= 128;
+}
 
 // Keep comments opaque. Delimiters inside them have no other meaning.
 static bool comment(TSLexer *lexer) {
@@ -40,7 +60,7 @@ static bool comment(TSLexer *lexer) {
     if (lexer->lookahead != '*') return false;
     next(lexer);
     unsigned depth = 1;
-    while (!lexer->eof(lexer)) {
+    while (lexer->lookahead != 0 || !lexer->eof(lexer)) {
         int32_t c = lexer->lookahead;
         next(lexer);
         if (c == '/' && lexer->lookahead == '*') {
@@ -54,36 +74,35 @@ static bool comment(TSLexer *lexer) {
     return false;
 }
 
-static bool word(int32_t c) { return c == '_' || c >= 128 || iswalnum(c); }
-
-static bool is_ident_start_ascii(int32_t c) {
-    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_';
-}
-
-static bool is_ident_cont_ascii(int32_t c) {
-    return is_ident_start_ascii(c) || (c >= '0' && c <= '9');
-}
-
 // Read the delimiter and body together. No per-parser or serialized state.
 // Only a complete word at the start of a possibly indented line closes it.
 static bool here_string(TSLexer *lexer) {
     if (!word(lexer->lookahead)) return false;
-    size_t length = 0, capacity = 32;
-    int32_t *tag = ts_malloc(capacity * sizeof(*tag));
+    int32_t stack_tag[64];
+    int32_t *tag = stack_tag;
+    size_t length = 0, capacity = 64;
     while (word(lexer->lookahead)) {
         if (length == capacity) {
-            capacity *= 2;
-            tag = ts_realloc(tag, capacity * sizeof(*tag));
+            size_t new_cap = capacity * 2;
+            if (tag == stack_tag) {
+                tag = ts_malloc(new_cap * sizeof(*tag));
+                memcpy(tag, stack_tag, length * sizeof(*tag));
+            } else {
+                tag = ts_realloc(tag, new_cap * sizeof(*tag));
+            }
+            capacity = new_cap;
         }
         tag[length++] = lexer->lookahead;
         next(lexer);
     }
     bool found = false;
-    while (!lexer->eof(lexer)) {
+    int32_t first = tag[0];
+    while (lexer->lookahead != 0 || !lexer->eof(lexer)) {
         int32_t c = lexer->lookahead;
         next(lexer);
         if (c != '\n' && c != '\r') continue;
         while (lexer->lookahead == ' ' || lexer->lookahead == '\t') next(lexer);
+        if (lexer->lookahead != first) continue;
         size_t i = 0;
         while (i < length && lexer->lookahead == tag[i]) {
             next(lexer);
@@ -94,7 +113,7 @@ static bool here_string(TSLexer *lexer) {
             break;
         }
     }
-    ts_free(tag);
+    if (tag != stack_tag) ts_free(tag);
     return found;
 }
 
@@ -199,20 +218,20 @@ static bool scan_directive(TSLexer *lexer, const bool *valid) {
 bool tree_sitter_jai_external_scanner_scan(void *state, TSLexer *lexer, const bool *valid) {
     (void)state;
     if (valid[RECOVERY]) return false;
-    while (iswspace(lexer->lookahead)) lexer->advance(lexer, true);
+    while (is_space(lexer->lookahead)) lexer->advance(lexer, true);
     int32_t c = lexer->lookahead;
-    if (c == '#') return scan_directive(lexer, valid);
-    if (valid[BLOCK_COMMENT] && c == '/') {
-        lexer->result_symbol = BLOCK_COMMENT;
-        return comment(lexer);
-    }
     if (valid[HERE_STRING]) {
         lexer->result_symbol = HERE_STRING;
         return here_string(lexer);
     }
+    if (c == '#') return scan_directive(lexer, valid);
+    if (c == '/' && valid[BLOCK_COMMENT]) {
+        lexer->result_symbol = BLOCK_COMMENT;
+        return comment(lexer);
+    }
     // Distinguish 1. from 1..5 without consuming the next token.
-    if (valid[TRAILING_FLOAT] && iswdigit(c)) {
-        do next(lexer); while (iswdigit(lexer->lookahead) || lexer->lookahead == '_');
+    if (is_digit(c) && valid[TRAILING_FLOAT]) {
+        do next(lexer); while (is_digit(lexer->lookahead) || lexer->lookahead == '_');
         if (lexer->lookahead != '.') return false;
         next(lexer);
         lexer->result_symbol = TRAILING_FLOAT;
