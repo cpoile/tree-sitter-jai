@@ -21,14 +21,14 @@ S :: struct {
     (procedure
       (named_parameters))
     (block
-      (member_expression
-        (identifier)
-        (identifier))
-      (assignment
+      (assignment_statement
+        (member_expression
+          (identifier)
+          (identifier))
         (procedure_literal
           (procedure
             (named_parameters
-              (variable_declaration
+              (parameter
                 (identifier)
                 (types
                   (identifier))))
@@ -38,17 +38,18 @@ S :: struct {
           (block
             (return_statement
               (identifier)))))
-      (identifier)
-      (assignment
+      (assignment_statement
+        (identifier)
         (procedure_literal
           (procedure
             (named_parameters))
           (block
-            (call_expression
-              (identifier)
-              (assignment_parameters)))))
-      (identifier)
-      (assignment
+            (expression_statement
+              (call_expression
+                (identifier)
+                (assignment_parameters))))))
+      (assignment_statement
+        (identifier)
         (struct_literal
           (member_expression
             (identifier)
@@ -58,23 +59,27 @@ S :: struct {
             (call_expression
               (identifier)
               (assignment_parameters)))))
-      (call_expression
+      (expression_statement
         (call_expression
-          (identifier)
+          (call_expression
+            (identifier)
+            (assignment_parameters
+              (compiler_directive)))
           (assignment_parameters
-            (compiler_directive)))
-        (assignment_parameters
-          (identifier)))
+            (unary_expression
+              (identifier)))))
       (return_statement
-        (boolean))
-      (identifier)))
+        (boolean)
+        (identifier))))
   (struct_declaration
     (identifier)
     (block
-      (compiler_directive)
-      (call_expression
-        (identifier)
-        (assignment_parameters
-          (identifier)))
-      (integer)))
-  (compiler_directive))
+      (assert_directive
+        (compiler_directive)
+        (binary_expression
+          (call_expression
+            (identifier)
+            (assignment_parameters
+              (identifier)))
+          (integer))))
+    (compiler_directive)))

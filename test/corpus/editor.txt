@@ -22,30 +22,32 @@ after :: () {}
     (identifier)
     (procedure
       (named_parameters
-        (variable_declaration
+        (parameter
           (identifier)
           (types
             (identifier)))))
     (block
       (block_comment)
-      (call_expression
-        (identifier)
-        (assignment_parameters
-          (string)
-          (identifier)))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (assignment_parameters
+            (string)
+            (identifier))))
       (variable_declaration
         (identifier)
-        (assignment
-          (float)))
+        (float))
       (for_statement
         (iterator_binding
-          (identifier)
-          (integer)))
-      (integer)
-      (call_expression
-        (identifier)
-        (assignment_parameters
-          (identifier)))))
+          (identifier))
+        (range_expression
+          (integer)
+          (integer))
+        (expression_statement
+          (call_expression
+            (identifier)
+            (assignment_parameters
+              (identifier)))))))
   (const_declaration
     (identifier)
     (string_directive
@@ -81,53 +83,58 @@ iterate :: () {
     (block
       (for_statement
         (iterator_binding
+          (identifier))
+        (call_expression
           (identifier)
-          (call_expression
-            (identifier)
-            (assignment_parameters
-              (identifier)
-              (identifier)
-              (identifier)))))
-      (block
-        (if_statement
-          (call_expression
-            (member_expression
-              (identifier)
+          (assignment_parameters
+            (unary_expression
               (identifier))
-            (assignment_parameters))
-          (block
+            (identifier)
+            (identifier)))
+        (block
+          (if_statement
+            (call_expression
+              (member_expression
+                (identifier)
+                (identifier))
+              (assignment_parameters))
+            (block
+              (expression_statement
+                (call_expression
+                  (identifier)
+                  (assignment_parameters
+                    (identifier))))))))
+      (if_case_statement
+        (identifier)
+        (switch_case
+          (member_expression
+            (identifier))
+          (expression_statement
             (call_expression
               (identifier)
               (assignment_parameters
-                (identifier))))))
-      (keyword)
-      (identifier)
-      (if_case_statement
+                (integer)))))
         (switch_case
           (member_expression
             (identifier))
-          (call_expression
-            (identifier)
-            (assignment_parameters
-              (integer))))
-        (switch_case
-          (member_expression
-            (identifier))
-          (call_expression
-            (identifier)
-            (assignment_parameters
-              (integer)))))
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters
+                (integer))))))
       (static_if_statement
         (compiler_directive)
         (boolean)
         (block
-          (call_expression
-            (identifier)
-            (assignment_parameters)))
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters))))
         (block
-          (call_expression
-            (identifier)
-            (assignment_parameters)))))))
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters))))))))
 
 ================================================================================
 missing closing parenthesis

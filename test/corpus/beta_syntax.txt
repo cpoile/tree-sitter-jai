@@ -32,25 +32,25 @@ work :: (ctx: *#Context) -> #Context {
     (block
       (variable_declaration
         (identifier)
-        (assignment
-          (cast_expression
+        (cast_expression
+          (types
+            (identifier))
+          (identifier)))
+      (variable_declaration
+        (identifier)
+        (binary_expression
+          (identifier)
+          (binary_expression
             (identifier)
             (identifier))))
       (variable_declaration
         (identifier)
-        (assignment
-          (identifier)))
-      (identifier)
-      (identifier)
-      (variable_declaration
-        (identifier)
-        (assignment
-          (member_expression
-            (identifier)
-            (postfix_dereference))))))
+        (member_expression
+          (identifier)
+          (postfix_dereference)))))
   (asm_statement
     (compiler_directive)
-    (block
+    (asm_body
       (identifier)
       (float)
       (identifier)
@@ -63,7 +63,7 @@ work :: (ctx: *#Context) -> #Context {
     (identifier)
     (procedure
       (named_parameters
-        (variable_declaration
+        (parameter
           (identifier)
           (types
             (pointer_type
@@ -77,19 +77,21 @@ work :: (ctx: *#Context) -> #Context {
         (identifier)
         (types
           (compiler_directive)))
-      (push_context_statement)
-      (block
-        (call_expression
-          (identifier)
-          (assignment_parameters)))
-      (push_context_statement)
-      (struct_literal
-        (field_initializer
-          (identifier)
-          (identifier)))
-      (block
-        (call_expression
-          (identifier)
-          (assignment_parameters)))
+      (push_context_statement
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters)))))
+      (push_context_statement
+        (struct_literal
+          (field_initializer
+            (identifier)
+            (identifier)))
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters)))))
       (return_statement
         (identifier)))))

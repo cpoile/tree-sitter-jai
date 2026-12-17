@@ -20,6 +20,7 @@ f :: () {
   (const_declaration
     (identifier)
     (string_directive
+      (identifier)
       (heredoc_body)))
   (procedure_declaration
     (identifier)
@@ -28,30 +29,31 @@ f :: () {
     (block
       (variable_declaration
         (identifier)
-        (assignment
-          (keyword)))
-      (identifier)
-      (block
-        (integer))
-      (else_clause
-        (block
-          (integer)))
+        (ifx_expression
+          (identifier)
+          (block
+            (expression_statement
+              (integer)))
+          (block
+            (expression_statement
+              (integer)))))
       (insert_directive
-        (compiler_directive))
-      (identifier)
-      (block
-        (return_statement
-          (compiler_directive))
-        (identifier)
-        (assignment
-          (integer)))
+        (compiler_directive)
+        (types
+          (identifier))
+        (block
+          (return_statement
+            (code_expression
+              (compiler_directive)
+              (assignment_statement
+                (identifier)
+                (integer))))))
       (asm_statement
         (compiler_directive)
-        (block
+        (asm_body
           (identifier)
           (identifier)
-          (array_literal
-            (identifier))
+          (identifier)
           (identifier)
           (identifier)
           (identifier)

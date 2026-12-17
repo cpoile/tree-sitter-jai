@@ -23,92 +23,105 @@ result :: #run,host -> string { return "hi"; }
 --------------------------------------------------------------------------------
 
 (source_file
-  (import
-    (compiler_directive)
-    (identifier)
-    (string_directive
-      (heredoc_body)))
-  (import
-    (compiler_directive)
-    (string)
-    (assignment_parameters)
-    (assignment_parameters
+  (expression_statement
+    (import
+      (compiler_directive)
       (identifier)
-      (assignment
-        (boolean))))
+      (string_directive
+        (heredoc_body))))
+  (expression_statement
+    (import
+      (compiler_directive)
+      (string)
+      (assignment_parameters)
+      (assignment_parameters
+        (field_initializer
+          (identifier)
+          (boolean)))))
   (struct_declaration
     (identifier)
     (block
-      (using_statement)
-      (compiler_directive)
-      (variable_declaration
-        (identifier)
-        (types
-          (identifier)))
-      (using_statement)
-      (array_literal
-        (string)
-        (string))
-      (variable_declaration
-        (identifier)
-        (types
-          (identifier)))
-      (using_statement)
-      (parenthesized_expression
-        (identifier))
-      (variable_declaration
-        (identifier)
-        (types
-          (identifier)))
-      (using_statement)
-      (parenthesized_expression
-        (identifier))
-      (variable_declaration
-        (identifier)
-        (types
-          (identifier)))
-      (using_statement)
-      (run_directive
-        (compiler_directive))
-      (call_expression
-        (identifier)
-        (assignment_parameters
+      (using_statement
+        (using_prefix)
+        (variable_declaration
+          (compiler_directive)
           (identifier)
-          (identifier)))
-      (variable_declaration
-        (identifier)
-        (types
-          (identifier)))))
-  (procedure_declaration
-    (identifier)
-    (procedure
-      (named_parameters
-        (using_statement)
-        (parenthesized_expression
+          (types
+            (identifier))))
+      (using_statement
+        (using_prefix
+          (identifier)
+          (string)
+          (string))
+        (variable_declaration
+          (identifier)
+          (types
+            (identifier))))
+      (using_statement
+        (using_prefix
           (identifier)
           (identifier))
         (variable_declaration
           (identifier)
           (types
+            (identifier))))
+      (using_statement
+        (using_prefix
+          (identifier)
+          (identifier))
+        (variable_declaration
+          (identifier)
+          (types
+            (identifier))))
+      (using_statement
+        (using_prefix
+          (identifier)
+          (run_expression
+            (compiler_directive)
+            (call_expression
+              (identifier)
+              (assignment_parameters
+                (identifier)
+                (identifier)))))
+        (variable_declaration
+          (identifier)
+          (types
+            (identifier))))))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          (using_prefix
+            (identifier)
+            (identifier)
+            (identifier))
+          (identifier)
+          (types
             (identifier)))))
     (block
-      (using_statement)
-      (identifier)
-      (identifier)
+      (using_statement
+        (using_prefix
+          (identifier)
+          (identifier))
+        (identifier))
       (return_statement
-        (compiler_directive))
-      (const_declaration
-        (identifier)
-        (integer))))
+        (code_expression
+          (compiler_directive)
+          (const_declaration
+            (identifier)
+            (integer))))))
   (const_declaration
     (identifier)
-    (run_directive
+    (run_block
       (compiler_directive)
-      (identifier)))
-  (identifier)
-  (block
-    (return_statement
-      (string))))
+      (identifier)
+      (procedure_returns
+        (types
+          (identifier)))
+      (block
+        (return_statement
+          (string))))))
 
 ================================================================================
 member calls in conditions followed by using filters
@@ -136,13 +149,15 @@ f :: () {
             (identifier)
             (string)))
         (block
-          (call_expression
-            (identifier)
-            (assignment_parameters))))
-      (using_statement)
-      (parenthesized_expression
-        (identifier))
-      (variable_declaration
-        (identifier)
-        (types
-          (identifier))))))
+          (expression_statement
+            (call_expression
+              (identifier)
+              (assignment_parameters)))))
+      (using_statement
+        (using_prefix
+          (identifier)
+          (identifier))
+        (variable_declaration
+          (identifier)
+          (types
+            (identifier)))))))

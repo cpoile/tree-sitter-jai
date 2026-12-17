@@ -21,54 +21,52 @@ V :: struct #packed #no_padding {
 --------------------------------------------------------------------------------
 
 (source_file
-  (compiler_directive)
   (procedure_declaration
+    (compiler_directive)
     (identifier)
     (procedure
       (named_parameters
-        (variable_declaration
+        (parameter
           (identifier)
-          (assignment
-            (compiler_directive))))
+          (compiler_directive)))
       (procedure_modifier
         (compiler_directive)))
     (block
       (push_context_statement
-        (assignment_parameters
-          (identifier)))
-      (call_expression
         (identifier)
-        (assignment_parameters))
+        (identifier)
+        (call_expression
+          (identifier)
+          (assignment_parameters)))
       (mixed_assignment
         (identifier)
         (identifier)
-        (assignment
-          (call_expression
-            (identifier)
-            (assignment_parameters))))
+        (call_expression
+          (identifier)
+          (assignment_parameters)))
       (mixed_assignment
         (identifier)
         (identifier)
-        (assignment
-          (call_expression
-            (identifier)
-            (assignment_parameters))))
+        (call_expression
+          (identifier)
+          (assignment_parameters)))
       (variable_declaration
         (identifier)
-        (assignment
-          (float)))
+        (float))
       (for_statement
-        (integer))
-      (integer)
-      (call_expression
-        (identifier)
-        (assignment_parameters
-          (identifier)))))
+        (range_expression
+          (integer)
+          (integer))
+        (expression_statement
+          (call_expression
+            (identifier)
+            (assignment_parameters
+              (identifier)))))))
   (procedure_declaration
     (identifier)
     (procedure
       (named_parameters
-        (variable_declaration
+        (parameter
           (identifier)
           (types
             (pointer_type
@@ -86,18 +84,18 @@ V :: struct #packed #no_padding {
     (types
       (pointer_type
         (types
-          (identifier)))))
-  (compiler_directive)
-  (identifier)
+          (identifier))))
+    (compiler_directive)
+    (identifier))
   (variable_declaration
     (identifier)
     (types
       (array_type
         (integer)
         (types
-          (identifier)))))
-  (compiler_directive)
-  (integer)
+          (identifier))))
+    (compiler_directive)
+    (integer))
   (struct_declaration
     (identifier)
     (compiler_directive)
@@ -107,15 +105,14 @@ V :: struct #packed #no_padding {
         (identifier)
         (types
           (identifier)))
-      (overlay_directive
+      (overlay_statement
         (compiler_directive)
-        (assignment_parameters
-          (identifier)))
-      (compiler_directive)
-      (variable_declaration
         (identifier)
-        (types
-          (identifier))))))
+        (variable_declaration
+          (compiler_directive)
+          (identifier)
+          (types
+            (identifier)))))))
 
 ================================================================================
 member casts and code modifiers
@@ -135,48 +132,51 @@ f :: (body: Code = #code,null) {
     (identifier)
     (procedure
       (named_parameters
-        (variable_declaration
+        (parameter
           (identifier)
           (types
             (identifier))
-          (assignment
-            (compiler_directive)))
-        (null)))
+          (code_expression
+            (compiler_directive)
+            (null)))))
     (block
-      (compiler_directive)
-      (call_expression
+      (assert_directive
+        (compiler_directive)
         (identifier)
-        (assignment_parameters
-          (call_expression
-            (identifier)
-            (assignment_parameters
-              (identifier)))
-          (integer)))
+        (parenthesized_expression
+          (binary_expression
+            (call_expression
+              (identifier)
+              (assignment_parameters
+                (identifier)))
+            (integer))))
       (variable_declaration
         (identifier)
-        (assignment
+        (member_expression
           (member_expression
             (member_expression
-              (member_expression
-                (identifier)
-                (parenthesized_expression
-                  (identifier)))
-              (postfix_dereference))
-            (parenthesized_expression
-              (identifier)))))
+              (identifier)
+              (types
+                (pointer_type
+                  (types
+                    (identifier)))))
+            (postfix_dereference))
+          (types
+            (identifier))))
       (variable_declaration
         (identifier)
-        (assignment
-          (member_expression
-            (struct_literal
-              (identifier))
-            (identifier))))
-      (call_expression
-        (identifier)
-        (assignment_parameters
-          (compiler_directive)
+        (member_expression
+          (struct_literal
+            (identifier))
+          (identifier)))
+      (expression_statement
+        (call_expression
           (identifier)
-          (call_expression
-            (identifier)
-            (assignment_parameters
-              (integer))))))))
+          (assignment_parameters
+            (code_expression
+              (compiler_directive)
+              (identifier)
+              (call_expression
+                (identifier)
+                (assignment_parameters
+                  (integer))))))))))

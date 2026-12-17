@@ -15,55 +15,48 @@ typed_two := TestStruct2(69).{};
 (source_file
   (variable_declaration
     (identifier)
-    (assignment
-      (anonymous_struct_literal
-        (integer)
-        (integer))))
-  (variable_declaration
-    (identifier)
-    (assignment
-      (anonymous_struct_literal)))
-  (variable_declaration
-    (identifier)
-    (assignment
-      (anonymous_struct_literal
-        (integer)
-        (integer))))
-  (variable_declaration
-    (identifier)
-    (assignment
-      (call_expression
-        (identifier)
-        (assignment_parameters
-          (anonymous_struct_literal
-            (integer)
-            (integer))))))
-  (variable_declaration
-    (identifier)
-    (assignment
-      (array_type
-        (types
-          (identifier)))))
-  (array_literal
-    (anonymous_struct_literal
-      (integer)
-      (integer))
     (anonymous_struct_literal
       (integer)
       (integer)))
   (variable_declaration
     (identifier)
-    (assignment
-      (struct_literal
-        (identifier))))
+    (anonymous_struct_literal))
   (variable_declaration
     (identifier)
-    (assignment
-      (struct_literal
-        (call_expression
-          (identifier)
-          (assignment_parameters
-            (integer)))))))
+    (anonymous_struct_literal
+      (integer)
+      (integer)))
+  (variable_declaration
+    (identifier)
+    (call_expression
+      (identifier)
+      (assignment_parameters
+        (anonymous_struct_literal
+          (integer)
+          (integer)))))
+  (variable_declaration
+    (identifier)
+    (array_literal
+      (array_type
+        (types
+          (identifier)))
+      (anonymous_struct_literal
+        (integer)
+        (integer))
+      (anonymous_struct_literal
+        (integer)
+        (integer))))
+  (variable_declaration
+    (identifier)
+    (struct_literal
+      (identifier)))
+  (variable_declaration
+    (identifier)
+    (struct_literal
+      (call_expression
+        (identifier)
+        (assignment_parameters
+          (integer))))))
 
 ================================================================================
 named fields with calls in an anonymous struct assignment
@@ -85,24 +78,24 @@ setup :: () {
     (procedure
       (named_parameters))
     (block
-      (identifier)
-      (assignment
+      (assignment_statement
+        (identifier)
         (anonymous_struct_literal
           (field_initializer
             name: (identifier)
-            (call_expression
+            value: (call_expression
               function: (identifier)
               (assignment_parameters
                 (identifier))))
           (field_initializer
             name: (identifier)
-            (call_expression
+            value: (call_expression
               function: (identifier)
               (assignment_parameters
                 (identifier))))
           (field_initializer
             name: (identifier)
-            (call_expression
+            value: (call_expression
               function: (identifier)
               (assignment_parameters
                 (identifier)

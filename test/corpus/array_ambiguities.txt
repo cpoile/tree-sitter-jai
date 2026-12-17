@@ -23,7 +23,7 @@ check :: (t: Type) {
         (types
           (array_type
             (types
-              (member_expression
+              (member_type
                 (identifier)
                 (identifier)))))))
     (block
@@ -33,62 +33,83 @@ check :: (t: Type) {
     (identifier)
     (procedure
       (named_parameters
-        (variable_declaration
+        (parameter
           (identifier)
           (types
             (identifier)))))
     (block
-      (keyword)
-      (identifier)
       (if_case_statement
-        (switch_case
-          (array_literal
-            (integer))
-          (parenthesized_expression
-            (identifier)
-            (index_expression
-              (array_literal
-                (integer))
-              (integer))
-            (identifier))
-          (parenthesized_expression
-            (array_literal)
-            (compiler_directive))))
-      (call_expression
         (identifier)
-        (assignment_parameters
-          (string)
+        (switch_case
           (array_type
             (integer)
             (types
               (pointer_type
                 (types
-                  (compiler_directive)))))
+                  (procedure_type
+                    (procedure
+                      (named_parameters
+                        (parameter
+                          (types
+                            (pointer_type
+                              (types
+                                (pointer_type
+                                  (types
+                                    (identifier)))))))
+                        (parameter
+                          (types
+                            (array_type
+                              (integer)
+                              (types
+                                (array_type
+                                  (integer)
+                                  (types
+                                    (identifier))))))))
+                      (types
+                        (parenthesized_type
+                          (types
+                            (array_type
+                              (types
+                                (compiler_directive))))))))))))))
+      (expression_statement
+        (call_expression
           (identifier)
-          (identifier)))
-      (call_expression
-        (identifier)
-        (assignment_parameters
-          (array_literal
-            (integer))
-          (array_literal)
-          (index_expression
-            (array_literal
+          (assignment_parameters
+            (string)
+            (array_type
               (integer)
-              (integer))
-            (integer))))
-      (insert_directive
-        (compiler_directive))
-      (run_directive
-        (compiler_directive))
-      (call_expression
-        (procedure_literal
-          (procedure
-            (named_parameters)
-            (procedure_returns
               (types
-                (identifier))))
-          (block
-            (return_statement
-              (string))))
-        (assignment_parameters)))))
+                (pointer_type
+                  (types
+                    (directive_type
+                      (compiler_directive)
+                      (identifier)
+                      (types
+                        (identifier))))))))))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (assignment_parameters
+            (array_literal
+              (integer))
+            (array_literal)
+            (index_expression
+              (array_literal
+                (integer)
+                (integer))
+              (integer)))))
+      (insert_directive
+        (compiler_directive)
+        (run_expression
+          (compiler_directive)
+          (call_expression
+            (procedure_literal
+              (procedure
+                (named_parameters)
+                (procedure_returns
+                  (types
+                    (identifier))))
+              (block
+                (return_statement
+                  (string))))
+            (assignment_parameters)))))))

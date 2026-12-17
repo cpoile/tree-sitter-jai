@@ -16,32 +16,29 @@ fixed: [3]int = .[1, 2, 3];
       (array_type
         (types
           (identifier))))
-    (assignment
-      (array_literal
-        (integer)
-        (integer)
-        (integer))))
+    (array_literal
+      (integer)
+      (integer)
+      (integer)))
   (variable_declaration
     (identifier)
-    (assignment
-      (array_literal
-        (anonymous_struct_literal
-          (field_initializer
-            (identifier)
-            (array_literal
-              (integer)
-              (integer))))
-        (anonymous_struct_literal
-          (field_initializer
-            (identifier)
-            (array_literal))))))
-  (variable_declaration
-    (identifier)
-    (assignment
-      (array_literal
-        (index_expression
+    (array_literal
+      (anonymous_struct_literal
+        (field_initializer
           (identifier)
-          (integer)))))
+          (array_literal
+            (integer)
+            (integer))))
+      (anonymous_struct_literal
+        (field_initializer
+          (identifier)
+          (array_literal)))))
+  (variable_declaration
+    (identifier)
+    (array_literal
+      (index_expression
+        (identifier)
+        (integer))))
   (variable_declaration
     (identifier)
     (types
@@ -49,8 +46,7 @@ fixed: [3]int = .[1, 2, 3];
         (integer)
         (types
           (identifier))))
-    (assignment
-      (array_literal
-        (integer)
-        (integer)
-        (integer)))))
+    (array_literal
+      (integer)
+      (integer)
+      (integer))))

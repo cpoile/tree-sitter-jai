@@ -45,24 +45,22 @@ f2 :: (x: $T/.[string, u8]) {}
           (identifier))
         (variable_declaration
           (identifier)
-          (assignment
-            (string))))))
+          (string)))))
   (procedure_declaration
     (identifier)
     (procedure
       (named_parameters
-        (variable_declaration
+        (parameter
           (identifier)
           (types
             (identifier)))
-        (variable_declaration
+        (parameter
           (identifier)
           (types
             (identifier)))))
     (block
-      (keyword)
-      (identifier)
-      (block)
+      (if_case_statement
+        (identifier))
       (return_statement)))
   (struct_declaration
     (identifier)
@@ -71,41 +69,46 @@ f2 :: (x: $T/.[string, u8]) {}
         (identifier)
         (types
           (identifier)))
-      (overlay_directive
+      (overlay_statement
         (compiler_directive)
-        (assignment_parameters
-          (identifier)))
-      (variable_declaration
         (identifier)
-        (types
-          (array_type
-            (integer)
+        (variable_declaration
+          (identifier)
+          (types
+            (array_type
+              (integer)
+              (types
+                (identifier))))))
+      (overlay_statement
+        (compiler_directive)
+        (identifier)
+        (using_statement
+          (using_prefix)
+          (variable_declaration
+            (identifier)
             (types
-              (identifier)))))
-      (overlay_directive
-        (compiler_directive)
-        (assignment_parameters
-          (identifier)))
-      (variable_declaration
-        (identifier)
-        (types
-          (identifier)))))
+              (identifier)))))))
   (procedure_declaration
     (identifier)
     (procedure
       (named_parameters
-        (variable_declaration
+        (parameter
           (identifier)
           (types
             (polymorphic_type
               (identifier)
+              (array_literal)
               (array_literal
-                (identifier)
-                (identifier)))))))
+                (identifier))
+              (array_literal
+                (types
+                  (identifier)))
+              (array_literal))))))
     (block))
-  (run_directive
-    (compiler_directive)
-    (identifier))
-  (call_expression
-    (identifier)
-    (assignment_parameters)))
+  (expression_statement
+    (run_expression
+      (compiler_directive)
+      (identifier)
+      (call_expression
+        (identifier)
+        (assignment_parameters)))))
