@@ -1,9 +1,8 @@
 # tree-sitter-jai
 
-A Jai grammar for syntax highlighting, indentation, and navigation. It gives
-names to the structures editors use and keeps the rest of the source as
-tokens inside balanced groups. This lets an editor follow calls, fields and
-definitions while you're still writing a statement.
+A structural Tree-sitter grammar for modern Jai (beta 0.3.x) with full
+statement, declaration, type, directive, and operator-precedence ASTs, local
+syntax-error recovery, and fast full and incremental parsing.
 
 ## Reading the tree
 
@@ -15,7 +14,7 @@ system_storage = {
 
 The braces form an `anonymous_struct_literal`. Each named entry is a
 `field_initializer`. Its value can be a call, so the same query finds
-`register` here and in an ordinary statement.
+`register` here and in an ordinary statement:
 
 ```scheme
 (call_expression function: (identifier) @function.call)
@@ -23,57 +22,83 @@ The braces form an `anonymous_struct_literal`. Each named entry is a
 
 For member calls, match a `member_expression` in the same field. See
 `queries/highlights.scm` for examples. For navigation, start at a
-`procedure_declaration` and use its `name` field and `procedure` child
-for the signature. A callback can instead be a `procedure_literal`.
+`procedure_declaration` and use its `name` field (`identifier` or
+`operator_name`) and `procedure` child for the signature. A callback can
+instead be a `procedure_literal`.
 
-When migrating custom queries, remove dependencies on the old `statement`,
-`declarations_that_require_a_semicolon` and `struct_or_union_block` wrappers.
-Inspect the current tree with `tree-sitter parse file.jai`. The generated
-`src/node-types.json` lists the available fields and children.
+Expressions produce structured `binary_expression`, `unary_expression`,
+`cast_expression`, `range_expression`, `ifx_expression`, `quick_lambda`,
+`call_expression`, `member_expression`, and `index_expression` nodes with real
+operator precedence. Invalid syntax (such as `bad := + ;`) produces a local
+error while allowing following declarations to recover.
 
-## Design and limits
+## Design
 
-- `grammar.js` describes definitions, bindings, calls, literals and nested
-  groups. It handles split identifiers such as `this_is_split_for\   _alignment`
-  in the identifier rule so keyword recognition stays in the grammar.
-- `src/scanner.c` handles nested comments, delimited here strings and the
-  distinction between a trailing decimal point in `1.` and a range in `1..5`.
-  Each scan is self-contained. Edits inside a here string can change its
-  terminator without leaving delimiter state in the scanner.
-- The grammar recognizes constructs such as dotless arrays, scoped defer,
-  context pushes, overlays and filtered `using`. Some directives and modifiers
-  are represented by generic tokens. Expressions do not encode full operator
-  precedence. A successful parse can include incomplete or invalid Jai, and
-  ambiguous calls and types may need compiler knowledge to distinguish.
+- `grammar.js` covers modern Jai beta 0.3.x syntax: declarations, operator
+  overloads (`operator !`, `operator []=`, etc.), dotless struct and array
+  literals, tagged unions, `#overlay`, filtered `using,only`/`except`/`map`,
+  first-class `Scope` directives, `defer,scope(...)`, `push_context,defer_pop`,
+  `return,invoker` / `return,macro_constant`, `#if` / `#ifx` / `#insert` /
+  `#run` / `#code` / `#asm` / `#no_aoc` / `#no_abc`, and split identifiers
+  (`this_is_split_for\   _alignment`).
+- `src/scanner.c` is stateless and self-contained. It handles nested block
+  comments, delimited `#string` heredocs (using a stack tag buffer for common
+  delimiters), trailing-dot floats (`1.` vs `1..5`), and `#directive`
+  dispatch so `ts_lex` stays at 242 states (under Tree-sitter's 300-state
+  optimization cutoff, keeping `-O2` enabled).
+- `identifier` uses inline ASCII/UTF-8 ranges (`[_a-zA-Z\u00A0-\u{10FFFF}]`)
+  so `ts_lex` avoids per-byte Unicode binary searches (`set_contains`).
 
 ## Build and test
 
-The generated parser is checked in. After changing `grammar.js`, run
-`tree-sitter generate` and commit the updated files under `src/` with the
-grammar. The rewrite was tested with Tree-sitter CLI 0.26.3 (ABI 15).
+The generated parser is checked in (Tree-sitter CLI 0.26.3, ABI 15). After
+changing `grammar.js`, run `tree-sitter generate` and commit `src/` together
+with `grammar.js`.
 
 ```sh
 tree-sitter test
 JAI_HOME="$HOME/Jai" sh test/check-distribution.sh
 ```
 
-The script parses every Jai file in `how_to`, `examples` and `modules`.
-Pass additional absolute project directories as arguments. Use corpus tests
-to check the specific node shape a query depends on. The distribution check
-only reports parse errors. Run the companion jai-ts-mode tests after changing
-node names or fields.
+To build and install the shared library for Emacs on macOS:
 
-## Local benchmark
+```sh
+dest="$HOME/.emacs.d/tree-sitter"
+mkdir -p "$dest"
+cc -O2 -dynamiclib -Isrc src/parser.c src/scanner.c -o "$dest/jai-new.dylib" &&
+  mv "$dest/jai-new.dylib" "$dest/libtree-sitter-jai.dylib"
+```
 
-Both libraries were built with `cc -O2` on macOS. Each run parsed the same
-712 Jai distribution files and 10 project files with the Tree-sitter CLI.
-Times include startup and file reads and are medians of five runs after
-one warm-up.
+Run the companion `jai-ts-mode` ERT suite from `~/.emacs.d/vendor/jai-ts-mode`:
 
-| Revision | Library bytes | Files without parse errors | Elapsed |
-| --- | ---: | ---: | ---: |
-| Before rewrite (`39294a9`) | 14,718,504 | 693/722 | 1.89 s |
-| Editor grammar (`b5bd675`) | 332,552 | 722/722 | 1.51 s |
+```sh
+emacs -Q --batch -L . -l tests/jai-ts-mode-test.el -f ert-run-tests-batch-and-exit
+```
 
-These results measure batch parsing. Interactive latency also depends on
-the editor's queries and how much source an edit invalidates.
+## Benchmarks
+
+Reproducible C-API full-parse and single-character incremental-edit benchmarks
+live in `test/benchmark.c` and `test/compare.py`. `VERIFY=1` checks that every
+incremental reparse produces an AST identical (symbols, byte ranges, fields,
+and missing flags) to a fresh parse.
+
+```sh
+cc -O2 -I/opt/homebrew/include -Isrc test/benchmark.c src/parser.c src/scanner.c \
+  -L/opt/homebrew/lib -ltree-sitter -o /tmp/bench_jai
+VERIFY=1 /tmp/bench_jai < /tmp/jai_files > /tmp/run1
+```
+
+Interleaved 3-pass medians across 726 Jai files (712 Jai SDK distribution files
++ 14 ECS project files; 671 comparable across all three revisions, compiled
+with `cc -O2` on macOS arm64):
+
+| Revision | Library | Parse errors | Full p50 / p95 / total | Edit p50 / p95 / total |
+| --- | ---: | ---: | ---: | ---: |
+| Legacy (`39294a9`) | 14.7 MB | 29 / 726 | 0.658 / 8.159 / 1371.2 ms | 0.106 / 2.039 / 345.1 ms |
+| Editor rewrite (`b5bd675`) | 0.3 MB | 0 / 726* | 0.514 / 5.966 / 1110.3 ms | 0.340 / 4.943 / 882.3 ms |
+| Structural rewrite (`structural-rewrite`) | 4.1 MB | 0 / 726 | **0.223 / 2.020 / 389.9 ms** | **0.031 / 0.260 / 58.7 ms** |
+
+\*`b5bd675` flattened expressions into token soup and silently accepted invalid
+syntax. `structural-rewrite` parses all 726/726 real Jai files with 0 errors,
+passes `VERIFY=1` with 0 mismatches, passes 32/32 corpus tests, and flags
+invalid syntax as local errors.
