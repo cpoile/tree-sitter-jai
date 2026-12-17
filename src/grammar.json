@@ -1494,6 +1494,10 @@
                       "name": "tagged_union_binding"
                     },
                     {
+                      "type": "SYMBOL",
+                      "name": "overlay_directive"
+                    },
+                    {
                       "type": "STRING",
                       "value": ";"
                     },
@@ -1577,6 +1581,95 @@
         {
           "type": "SYMBOL",
           "name": "block"
+        }
+      ]
+    },
+    "overlay_directive": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "#overlay"
+          },
+          "named": true,
+          "value": "compiler_directive"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "FIELD",
+          "name": "target",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "member_expression"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "keyword",
+              "content": {
+                "type": "STRING",
+                "value": "using"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "no_semicolon_declaration"
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "variable_declaration"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "align_directive"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "STRING",
+                  "value": ";"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5653,6 +5746,18 @@
                         }
                       }
                     ]
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": ","
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
                   }
                 ]
               },
@@ -6240,8 +6345,17 @@
                   }
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "identifier"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "identifier"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "array_literal"
+                    }
+                  ]
                 }
               ]
             },
@@ -8318,6 +8432,16 @@
     ],
     [
       "polymorphic_type"
+    ],
+    [
+      "types",
+      "member_type",
+      "polymorphic_type",
+      "array_literal"
+    ],
+    [
+      "polymorphic_type",
+      "parameterized_struct_type"
     ],
     [
       "call_expression"

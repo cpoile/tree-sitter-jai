@@ -60,6 +60,8 @@ module.exports = grammar({
         [$.expressions, $.variable_declaration, $.const_declaration, $.assignment_statement, $.update_statement],
         [$.expressions, $.variable_declaration, $.const_declaration, $.assignment_statement],
         [$.polymorphic_type],
+        [$.types, $.member_type, $.polymorphic_type, $.array_literal],
+        [$.polymorphic_type, $.parameterized_struct_type],
         [$.call_expression],
 
         [$.member_expression, $.types, $.member_type, $.struct_literal, $.array_literal],
@@ -384,6 +386,7 @@ module.exports = grammar({
                 $.static_if_statement,
                 $.using_statement,
                 $.tagged_union_binding,
+                $.overlay_directive,
                 ';',
                 seq(
                     choice(
@@ -401,6 +404,16 @@ module.exports = grammar({
         )),
 
         modify_block: $ => seq(alias(field('directive', '#modify'), $.compiler_directive), $.block),
+
+        overlay_directive: $ => seq(
+            alias('#overlay', $.compiler_directive),
+            '(', field('target', choice($.identifier, $.member_expression)), ')',
+            optional(field('keyword', 'using')),
+            choice(
+                $.no_semicolon_declaration,
+                seq($.variable_declaration, optional($.align_directive), ';'),
+            ),
+        ),
 
         place_directive: $ => seq(alias(field('directive', "#place"), $.compiler_directive), $.identifier),
 
@@ -957,7 +970,7 @@ module.exports = grammar({
             '(',
             field('parameters', optional(seq(
                 comma_sep1(prec(1, choice($.parameter, $.types))),
-                // optional(','),
+                optional(','),
             ))),
             ')'
         ),
@@ -1059,7 +1072,7 @@ module.exports = grammar({
             optional(seq(
                 '/',
                 field('keyword', optional('interface')),
-                $.identifier
+                choice($.identifier, $.array_literal)
             ))),
 
         type_literal: $ => prec.right(seq(

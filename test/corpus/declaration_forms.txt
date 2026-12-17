@@ -1,0 +1,119 @@
+================================================================================
+overlays, tagged unions and restricted parameters
+================================================================================
+
+Thing :: union fruit: Fruit {
+    .APPLE  ,, x: int;
+    .BANANA ,, y: float;
+    .ORANGE ,, z := "You're ruining Hamlet!";
+}
+f :: (x: int, y: int,) { if x == {} return; }
+v :: struct {
+    x: float;
+    #overlay (x) component: [2] float;
+    #overlay (x) using xy: Vector2;
+}
+f2 :: (x: $T/.[string, u8]) {}
+#run,host foo();
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (struct_declaration
+      (identifier)
+      (struct_or_union
+        (tagged_union_kind
+          (identifier)
+          (types
+            (identifier)))
+        (struct_or_union_block
+          (tagged_union_binding
+            (identifier)
+            (variable_declaration
+              (identifier)
+              (types
+                (identifier))))
+          (tagged_union_binding
+            (identifier)
+            (variable_declaration
+              (identifier)
+              (types
+                (identifier))))
+          (tagged_union_binding
+            (identifier)
+            (variable_declaration
+              (identifier)
+              (string
+                (string_contents
+                  (string_content)))))))))
+  (statement
+    (procedure_declaration
+      (identifier)
+      (procedure
+        (named_parameters
+          (parameter
+            (identifier)
+            (types
+              (identifier)))
+          (parameter
+            (identifier)
+            (types
+              (identifier)))))
+      (block
+        (statement
+          (if_statement
+            (if_statement_condition_and_consequence
+              (if_condition
+                (binary_expression
+                  (identifier)
+                  (anonymous_struct_literal)))
+              (statement
+                (return_statement))))))))
+  (statement
+    (struct_declaration
+      (identifier)
+      (struct_or_union
+        (struct_or_union_block
+          (variable_declaration
+            (identifier)
+            (types
+              (identifier)))
+          (overlay_directive
+            (compiler_directive)
+            (identifier)
+            (variable_declaration
+              (identifier)
+              (types
+                (array_type
+                  (integer)
+                  (identifier)))))
+          (overlay_directive
+            (compiler_directive)
+            (identifier)
+            (variable_declaration
+              (identifier)
+              (types
+                (identifier))))))))
+  (statement
+    (procedure_declaration
+      (identifier)
+      (procedure
+        (named_parameters
+          (parameter
+            (identifier)
+            (types
+              (polymorphic_type
+                (types
+                  (identifier))
+                (array_literal
+                  (identifier)
+                  (identifier)))))))
+      (block)))
+  (statement
+    (run_or_insert_expression
+      (compiler_directive)
+      (identifier)
+      (call_expression
+        (identifier)
+        (assignment_parameters)))))
