@@ -1,5 +1,5 @@
 #!/bin/sh
-# Parse the local Jai distribution and any additional project directories.
+# Parse a Jai distribution directory (and any extra directories passed as args).
 set -eu
 cd "$(dirname "$0")/.."
 jai=${JAI_HOME:-"$HOME/Jai"}

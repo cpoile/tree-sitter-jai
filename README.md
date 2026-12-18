@@ -29,40 +29,40 @@ editing `grammar.js`, run `tree-sitter generate` and commit `src/` with it.
 
 ```sh
 tree-sitter test
-JAI_HOME="$HOME/Jai" sh test/check-distribution.sh
+JAI_HOME=/path/to/jai sh test/check-distribution.sh
 ```
 
-Install the shared library for Emacs on macOS (on Linux, use `-shared -fPIC`
-and `.so`):
+Build and install the shared library for Emacs on macOS (on Linux, use
+`-shared -fPIC` and `.so`):
 
 ```sh
 dest="$HOME/.emacs.d/tree-sitter"
 mkdir -p "$dest"
-cc -O2 -dynamiclib -Isrc src/parser.c src/scanner.c -o "$dest/jai-new.dylib" &&
-  mv "$dest/jai-new.dylib" "$dest/libtree-sitter-jai.dylib"
+cc -O2 -dynamiclib -Isrc src/parser.c src/scanner.c -o "$dest/libtree-sitter-jai.dylib"
 ```
 
 ## Benchmarks
 
-`test/benchmark.c` and `test/compare.py` time full parses and midpoint
-single-character incremental edits (`VERIFY=1` checks incremental/fresh AST
-equivalence):
+`test/benchmark.c` and `test/compare.py` time in-memory full parses and midpoint
+single-character incremental edits (`VERIFY=1` checks that every incremental
+reparse matches a fresh parse):
 
 ```sh
-cc -O2 -I/opt/homebrew/include -Isrc test/benchmark.c src/parser.c src/scanner.c \
-  -L/opt/homebrew/lib -ltree-sitter -o /tmp/bench_jai
-VERIFY=1 /tmp/bench_jai < /tmp/jai_files > /tmp/run1
+cc -O2 -Isrc test/benchmark.c src/parser.c src/scanner.c \
+  $(pkg-config --cflags --libs tree-sitter) -o bench_jai
+find "$JAI_HOME/how_to" "$JAI_HOME/examples" "$JAI_HOME/modules" -name '*.jai' \
+  | VERIFY=1 ./bench_jai > run1.txt
 ```
 
-Interleaved 3-pass medians across 726 Jai files (712 Jai SDK files + 14 ECS
-files; 671 comparable across all three revisions, `cc -O2` on macOS arm64):
+Interleaved 3-pass medians across the Jai beta 0.3 distribution (712 `.jai`
+files; 657 comparable across all three revisions, `cc -O2` on macOS arm64):
 
 | Revision | Library | Errors | Full p50 / p95 / total | Edit p50 / p95 / total |
 | --- | ---: | ---: | ---: | ---: |
-| Legacy (`39294a9`) | 14.7 MB | 29 / 726 | 0.658 / 8.159 / 1371.2 ms | 0.106 / 2.039 / 345.1 ms |
-| Editor rewrite (`b5bd675`) | 0.3 MB | 0 / 726* | 0.514 / 5.966 / 1110.3 ms | 0.340 / 4.943 / 882.3 ms |
-| Structural rewrite | 4.1 MB | 0 / 726 | **0.223 / 2.020 / 389.9 ms** | **0.031 / 0.260 / 58.7 ms** |
+| Legacy (`39294a9`) | 14.7 MB | 29 / 712 | 0.662 / 8.276 / 1336.6 ms | 0.105 / 2.038 / 334.6 ms |
+| Editor rewrite (`b5bd675`) | 0.3 MB | 0 / 712* | 0.516 / 5.818 / 1080.0 ms | 0.335 / 4.851 / 861.5 ms |
+| Current (`master`) | 4.1 MB | 0 / 712 | **0.231 / 2.003 / 384.9 ms** | **0.032 / 0.270 / 58.3 ms** |
 
 \*`b5bd675` flattened expressions and silently accepted invalid syntax.
-`master` passes 726/726 files with 0 errors, 0 `VERIFY=1`
+`master` parses all 712/712 Jai distribution files with 0 errors, 0 `VERIFY=1`
 mismatches, and 32/32 corpus tests.
