@@ -34,3 +34,47 @@ foo :: () {}
     (procedure
       (named_parameters))
     (block)))
+
+================================================================================
+block comment before a #string delimiter
+================================================================================
+
+x :: #string /* jai */ DONE
+body
+DONE;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    name: (identifier)
+    value: (string_directive
+      (block_comment)
+      (heredoc_body))))
+
+================================================================================
+nested comments in #string headers leave the body opaque
+================================================================================
+
+text :: #string /* outer /* nested */ end */,cr /* first */ /* second
+    /* DONE */
+*/ DONE
+/* unmatched in the body
+DONE_EXTRA
+DONE;
+after :: 42;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    name: (identifier)
+    value: (string_directive
+      (block_comment)
+      (identifier)
+      (block_comment)
+      (block_comment)
+      (heredoc_body)))
+  (const_declaration
+    name: (identifier)
+    value: (integer)))

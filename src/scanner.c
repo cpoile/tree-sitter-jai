@@ -220,15 +220,17 @@ bool tree_sitter_jai_external_scanner_scan(void *state, TSLexer *lexer, const bo
     if (valid[RECOVERY]) return false;
     while (is_space(lexer->lookahead)) lexer->advance(lexer, true);
     int32_t c = lexer->lookahead;
+    // Block comments are extras before a #string delimiter. Once the
+    // delimiter starts, here_string consumes the body as opaque text.
+    if (c == '/' && valid[BLOCK_COMMENT]) {
+        lexer->result_symbol = BLOCK_COMMENT;
+        return comment(lexer);
+    }
     if (valid[HERE_STRING]) {
         lexer->result_symbol = HERE_STRING;
         return here_string(lexer);
     }
     if (c == '#') return scan_directive(lexer, valid);
-    if (c == '/' && valid[BLOCK_COMMENT]) {
-        lexer->result_symbol = BLOCK_COMMENT;
-        return comment(lexer);
-    }
     // Distinguish 1. from 1..5 without consuming the next token.
     if (is_digit(c) && valid[TRAILING_FLOAT]) {
         do next(lexer); while (is_digit(lexer->lookahead) || lexer->lookahead == '_');

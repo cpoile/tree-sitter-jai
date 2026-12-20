@@ -19,6 +19,8 @@ Companion Emacs mode: [cpoile/jai-ts-mode](https://github.com/cpoile/jai-ts-mode
   while allowing following declarations to recover.
 - `src/scanner.c` is stateless and handles nested block comments, `#string`
   heredocs, trailing-dot floats (`1.` vs `1..5`), and `#directive` dispatch.
+  A `#string` header can contain nested block comments before the delimiter,
+  as in `#string /* jai */ DONE`. Comment markers in the body are literal text.
 - See `queries/highlights.scm`, `queries/indents.scm`, and `queries/context.scm`
   for query examples.
 
@@ -65,4 +67,4 @@ files; 657 comparable across all three revisions, `cc -O2` on macOS arm64):
 
 \*`b5bd675` flattened expressions and silently accepted invalid syntax.
 `master` parses all 712/712 Jai distribution files with 0 errors, 0 `VERIFY=1`
-mismatches, and 32/32 corpus tests.
+mismatches, and 34/34 corpus tests.
