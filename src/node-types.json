@@ -4264,11 +4264,23 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
           "type": "compiler_directive",
+          "named": true
+        },
+        {
+          "type": "insert_directive",
+          "named": true
+        },
+        {
+          "type": "static_if_statement",
+          "named": true
+        },
+        {
+          "type": "switch_case",
           "named": true
         }
       ]

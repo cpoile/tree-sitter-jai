@@ -26,6 +26,17 @@ const commaSep = rule => optional(seq(commaSep1(rule), optional(',')));
 const commaSep1Trail = rule => seq(commaSep1(rule), optional(','));
 const val = $ => choice($._expression, $._special_value);
 
+// Prefer a case list over equality with an anonymous struct literal.
+const caseForm = ($, keyword) => prec(1, prec.dynamic(5, seq(
+  keyword,
+  optional(alias($._dir_complete, $.compiler_directive)),
+  field('condition', $._expression),
+  '==',
+  '{',
+  repeat(choice($.switch_case, $.static_if_statement, $.insert_directive)),
+  '}',
+)));
+
 const digits = /[0-9][0-9_]*/;
 const hex = /[0-9a-fA-F_]+/;
 const exponent = seq(/[eE]/, optional(/[+-]/), digits);
@@ -277,6 +288,7 @@ module.exports = grammar({
 
     _const_value: $ => choice(
       $._expression,
+      alias($._block_ifx_expression, $.ifx_expression),
       $.anonymous_struct_literal,
       $.directive_type,
       $.code_expression,
@@ -356,6 +368,7 @@ module.exports = grammar({
 
     expression_statement: $ => choice(
       seq($._expression, ';'),
+      prec.right(seq(alias($._block_ifx_expression, $.ifx_expression), optional(';'))),
       prec.right(1, seq($.run_block, optional(';'))),
       prec.right(1, seq(alias($._dir_run, $.compiler_directive), repeat(seq(',', $.identifier)), $.assignment_statement)),
     ),
@@ -377,15 +390,7 @@ module.exports = grammar({
       field('alternative', $._statement),
     )),
 
-    if_case_statement: $ => prec(1, prec.dynamic(5, seq(
-      'if',
-      optional(alias($._dir_complete, $.compiler_directive)),
-      field('condition', $._expression),
-      '==',
-      '{',
-      repeat(choice($.switch_case, $.static_if_statement, $.insert_directive)),
-      '}',
-    ))),
+    if_case_statement: $ => caseForm($, 'if'),
 
     static_if_statement: $ => prec.right(seq(
       alias($._dir_if, $.compiler_directive),
@@ -395,15 +400,7 @@ module.exports = grammar({
       optional(seq('else', field('alternative', $._statement))),
     )),
 
-    static_if_case_statement: $ => prec(1, prec.dynamic(5, seq(
-      alias($._dir_if, $.compiler_directive),
-      optional(alias($._dir_complete, $.compiler_directive)),
-      field('condition', $._expression),
-      '==',
-      '{',
-      repeat(choice($.switch_case, $.static_if_statement, $.insert_directive)),
-      '}',
-    ))),
+    static_if_case_statement: $ => caseForm($, alias($._dir_if, $.compiler_directive)),
 
     switch_case: $ => prec.right(seq(
       'case',
@@ -783,13 +780,16 @@ module.exports = grammar({
 
     parenthesized_expression: $ => seq('(', val($), ')'),
 
-    _block_ifx_expression: $ => prec.right(PREC.IFX, seq(
-      choice('ifx', alias($._dir_ifx, $.compiler_directive)),
-      field('condition', $._expression),
-      optional('then'),
-      field('consequence', $.block),
-      optional(seq('else', field('alternative', $.block))),
-    )),
+    _block_ifx_expression: $ => choice(
+      caseForm($, choice('ifx', alias($._dir_ifx, $.compiler_directive))),
+      prec.right(PREC.IFX, seq(
+        choice('ifx', alias($._dir_ifx, $.compiler_directive)),
+        field('condition', $._expression),
+        optional('then'),
+        field('consequence', $.block),
+        optional(seq('else', field('alternative', $.block))),
+      )),
+    ),
 
     ifx_expression: $ => prec.right(PREC.IFX, seq(
       choice('ifx', alias($._dir_ifx, $.compiler_directive)),

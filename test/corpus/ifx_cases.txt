@@ -1,0 +1,208 @@
+================================================================================
+Nested complete ifx returns to the outer switch
+================================================================================
+
+to_string :: (test: Test, language: Language) -> string {
+    if #complete test == {
+    case .A;
+        ifx #complete language == {
+        case .EN; return "A";
+        case .JA; return "あ";
+        };
+    case .B; return "B";
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    name: (identifier)
+    (procedure
+      (named_parameters
+        (parameter
+          name: (identifier)
+          type: (types
+            (identifier)))
+        (parameter
+          name: (identifier)
+          type: (types
+            (identifier))))
+      result: (procedure_returns
+        (types
+          (identifier))))
+    (block
+      (if_case_statement
+        (compiler_directive)
+        condition: (identifier)
+        (switch_case
+          (member_expression
+            member: (identifier))
+          (expression_statement
+            (ifx_expression
+              (compiler_directive)
+              condition: (identifier)
+              (switch_case
+                (member_expression
+                  member: (identifier))
+                (return_statement
+                  (string)))
+              (switch_case
+                (member_expression
+                  member: (identifier))
+                (return_statement
+                  (string))))))
+        (switch_case
+          (member_expression
+            member: (identifier))
+          (return_statement
+            (string)))))))
+
+================================================================================
+Runtime and static ifx case values alongside ordinary equality
+================================================================================
+
+name := ifx language == { case .EN; "A"; case; "B"; };
+alt := #ifx Language.EN == { case .EN; "A"; case; "B"; };
+same := ifx a == .{} then 1 else 0;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    name: (identifier)
+    value: (ifx_expression
+      condition: (identifier)
+      (switch_case
+        (member_expression
+          member: (identifier))
+        (expression_statement
+          (string)))
+      (switch_case
+        (expression_statement
+          (string)))))
+  (variable_declaration
+    name: (identifier)
+    value: (ifx_expression
+      (compiler_directive)
+      condition: (member_expression
+        object: (identifier)
+        member: (identifier))
+      (switch_case
+        (member_expression
+          member: (identifier))
+        (expression_statement
+          (string)))
+      (switch_case
+        (expression_statement
+          (string)))))
+  (variable_declaration
+    name: (identifier)
+    value: (ifx_expression
+      condition: (binary_expression
+        left: (identifier)
+        right: (struct_literal))
+      consequence: (integer)
+      alternative: (integer))))
+
+================================================================================
+Static complete case lists without a trailing semicolon
+================================================================================
+
+#if #complete L == {
+    case .EN; #ifx #complete L == { case .EN; return; case .JA; return; }
+    case .JA; return;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (static_if_case_statement
+    (compiler_directive)
+    (compiler_directive)
+    condition: (identifier)
+    (switch_case
+      (member_expression
+        member: (identifier))
+      (expression_statement
+        (ifx_expression
+          (compiler_directive)
+          (compiler_directive)
+          condition: (identifier)
+          (switch_case
+            (member_expression
+              member: (identifier))
+            (return_statement))
+          (switch_case
+            (member_expression
+              member: (identifier))
+            (return_statement)))))
+    (switch_case
+      (member_expression
+        member: (identifier))
+      (return_statement))))
+
+================================================================================
+Block ifx in constants, statements and declarations ends at the closing brace
+================================================================================
+
+N :: #ifx true { 1; } else { 2; }
+ifx x == { case 1; x = 2; case; x = 3; }
+value := ifx x == { case 1; 2; case; 3; }
+next := N;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    name: (identifier)
+    value: (ifx_expression
+      (compiler_directive)
+      condition: (boolean)
+      consequence: (block
+        (expression_statement
+          (integer)))
+      alternative: (block
+        (expression_statement
+          (integer)))))
+  (expression_statement
+    (ifx_expression
+      condition: (identifier)
+      (switch_case
+        (integer)
+        (assignment_statement
+          (identifier)
+          (integer)))
+      (switch_case
+        (assignment_statement
+          (identifier)
+          (integer)))))
+  (variable_declaration
+    name: (identifier)
+    value: (ifx_expression
+      condition: (identifier)
+      (switch_case
+        (integer)
+        (expression_statement
+          (integer)))
+      (switch_case
+        (expression_statement
+          (integer)))))
+  (variable_declaration
+    name: (identifier)
+    value: (identifier)))
+
+================================================================================
+An unbraced ifx statement still requires a semicolon
+:error
+================================================================================
+
+main :: () {
+    x := 1;
+    ifx x == 1 then 2 else 3
+    x += 1;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file)
