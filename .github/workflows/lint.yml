@@ -5,9 +5,11 @@ on:
     branches: [master]
     paths:
       - grammar.js
+      - test/check-conditionals.py
   pull_request:
     paths:
       - grammar.js
+      - test/check-conditionals.py
 
 jobs:
   lint:
@@ -15,12 +17,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
-      - name: Set up Node.js
-        uses: actions/setup-node@v5
-        with:
-          cache: npm
-          node-version: ${{vars.NODE_VERSION}}
-      - name: Install modules
-        run: npm ci --legacy-peer-deps
-      - name: Run ESLint
-        run: npm run lint
+      - name: Check grammar syntax
+        run: node --check grammar.js
+      - name: Set up Tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+      - name: Check conditional trees
+        run: python3 test/check-conditionals.py
