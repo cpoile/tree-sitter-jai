@@ -26,13 +26,19 @@ Companion Emacs mode: [cpoile/jai-ts-mode](https://github.com/cpoile/jai-ts-mode
 
 ## Build and test
 
-Generated sources are checked in (Tree-sitter CLI 0.26.3, ABI 15). After
+Generated sources are checked in (Tree-sitter CLI 0.26.13, ABI 15). After
 editing `grammar.js`, run `tree-sitter generate` and commit `src/` with it.
 
 ```sh
-tree-sitter test
+tree-sitter test --rebuild
+python3 test/check-conditionals.py
 JAI_HOME=/path/to/jai sh test/check-distribution.sh
 ```
+
+The conditional check uses Python 3 and the Tree-sitter CLI to verify branch
+and case ownership in 154 generated trees. Pass additional source directories
+to `check-distribution.sh` to check projects alongside the SDK. Both checks
+parse source without invoking the Jai compiler.
 
 Build and install the shared library for Emacs on macOS (on Linux, use
 `-shared -fPIC` and `.so`):
@@ -63,8 +69,8 @@ files; 657 comparable across all three revisions, `cc -O2` on macOS arm64):
 | --- | ---: | ---: | ---: | ---: |
 | Legacy (`39294a9`) | 14.7 MB | 29 / 712 | 0.662 / 8.276 / 1336.6 ms | 0.105 / 2.038 / 334.6 ms |
 | Editor rewrite (`b5bd675`) | 0.3 MB | 0 / 712* | 0.516 / 5.818 / 1080.0 ms | 0.335 / 4.851 / 861.5 ms |
-| Current (`master`) | 4.1 MB | 0 / 712 | **0.231 / 2.003 / 384.9 ms** | **0.032 / 0.270 / 58.3 ms** |
+| Structural rewrite (`e316db1`) | 4.1 MB | 0 / 712 | **0.231 / 2.003 / 384.9 ms** | **0.032 / 0.270 / 58.3 ms** |
 
 \*`b5bd675` flattened expressions and silently accepted invalid syntax.
-`master` parses all 712/712 Jai distribution files with 0 errors, 0 `VERIFY=1`
-mismatches, and 34/34 corpus tests.
+The structural rewrite parsed all 712 distribution files with 0 errors
+and 0 `VERIFY=1` mismatches.

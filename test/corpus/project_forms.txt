@@ -1,0 +1,344 @@
+================================================================================
+Unbraced ifx keeps arithmetic in the consequence with and without else
+================================================================================
+
+z = xx ifx z == base  base + 1 else base;
+x := ifx ok  a + b * c;
+y := ifx a + b > c else d;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (identifier)
+    (unary_expression
+      operand: (ifx_expression
+        condition: (binary_expression
+          left: (identifier)
+          right: (identifier))
+        consequence: (binary_expression
+          left: (identifier)
+          right: (integer))
+        alternative: (identifier))))
+  (variable_declaration
+    name: (identifier)
+    value: (ifx_expression
+      condition: (identifier)
+      consequence: (binary_expression
+        left: (identifier)
+        right: (binary_expression
+          left: (identifier)
+          right: (identifier)))))
+  (variable_declaration
+    name: (identifier)
+    value: (ifx_expression
+      condition: (binary_expression
+        left: (binary_expression
+          left: (identifier)
+          right: (identifier))
+        right: (identifier))
+      alternative: (identifier))))
+
+================================================================================
+Cast dereference assignments and expression reads
+================================================================================
+
+<<cast(*u32)pixel = color;
+x := <<cast(*u32)pixel;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (cast_expression
+      type: (types
+        (pointer_type
+          (types
+            (identifier))))
+      value: (identifier))
+    (identifier))
+  (variable_declaration
+    name: (identifier)
+    value: (unary_expression
+      operand: (cast_expression
+        type: (types
+          (pointer_type
+            (types
+              (identifier))))
+        value: (identifier)))))
+
+================================================================================
+Procedure types group multiple named results under one return list
+================================================================================
+
+Read :: #type (file: string) -> data: []u8, ok: bool;
+callback: () -> int, int;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    name: (identifier)
+    value: (directive_type
+      (compiler_directive)
+      (procedure
+        (named_parameters
+          (parameter
+            name: (identifier)
+            type: (types
+              (identifier))))
+        result: (procedure_returns
+          (named_return
+            name: (identifier)
+            type: (types
+              (array_type
+                (types
+                  (identifier)))))
+          (named_return
+            name: (identifier)
+            type: (types
+              (identifier)))))))
+  (variable_declaration
+    name: (identifier)
+    type: (procedure
+      (named_parameters)
+      result: (procedure_returns
+        (types
+          (identifier))
+        (types
+          (identifier))))))
+
+================================================================================
+Anonymous aggregates as literal types and opaque pointers
+================================================================================
+
+rows := struct { name: string; }.[.{"a"}, .{"b"}];
+Handle :: *struct {};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    name: (identifier)
+    value: (array_literal
+      type: (struct_type
+        (block
+          (variable_declaration
+            name: (identifier)
+            type: (types
+              (identifier)))))
+      (struct_literal
+        (string))
+      (struct_literal
+        (string))))
+  (const_declaration
+    name: (identifier)
+    value: (pointer_type
+      (struct_type
+        (block)))))
+
+================================================================================
+Type computed by a run block before another declaration
+================================================================================
+
+value: #run -> Type { return int; }
+next := value;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    name: (identifier)
+    type: (run_block
+      (compiler_directive)
+      result: (procedure_returns
+        (types
+          (identifier)))
+      (block
+        (return_statement
+          (identifier)))))
+  (variable_declaration
+    name: (identifier)
+    value: (identifier)))
+
+================================================================================
+Code argument boundaries keep assignments and declarations inside the quote
+================================================================================
+
+nodes(#code item := view(src, 0), extra);
+nodes(#code ptr += 1);
+nodes(#code x + 1);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      (assignment_parameters
+        (code_expression
+          (compiler_directive)
+          (variable_declaration
+            name: (identifier)
+            value: (call_expression
+              function: (identifier)
+              (assignment_parameters
+                (identifier)
+                (integer)))))
+        (identifier))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      (assignment_parameters
+        (code_expression
+          (compiler_directive)
+          (assignment_statement
+            (identifier)
+            (integer))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      (assignment_parameters
+        (code_expression
+          (compiler_directive)
+          (binary_expression
+            left: (identifier)
+            right: (integer)))))))
+
+================================================================================
+Quoted loop in a call with an iterator and named arguments
+================================================================================
+
+zip_for(#code for < *p, i: zip(dst=x, v=y) {
+    p.dst += p.v;
+});
+next();
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      (assignment_parameters
+        (code_expression
+          (compiler_directive)
+          (for_statement
+            (iterator_binding
+              (identifier)
+              (identifier))
+            iterator: (call_expression
+              function: (identifier)
+              (assignment_parameters
+                (field_initializer
+                  name: (identifier)
+                  value: (identifier))
+                (field_initializer
+                  name: (identifier)
+                  value: (identifier))))
+            body: (block
+              (assignment_statement
+                (member_expression
+                  object: (identifier)
+                  member: (identifier))
+                (member_expression
+                  object: (identifier)
+                  member: (identifier)))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      (assignment_parameters))))
+
+================================================================================
+Casts and auto-casts own the entire ifx block or case list
+================================================================================
+
+v := cast(int) ifx ready { 1; } else { 2; };
+w := xx #ifx #complete tag == { case .A; 1; case .B; 2; };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    name: (identifier)
+    value: (cast_expression
+      type: (types
+        (identifier))
+      value: (ifx_expression
+        condition: (identifier)
+        consequence: (block
+          (expression_statement
+            (integer)))
+        alternative: (block
+          (expression_statement
+            (integer))))))
+  (variable_declaration
+    name: (identifier)
+    value: (unary_expression
+      operand: (ifx_expression
+        (compiler_directive)
+        (compiler_directive)
+        condition: (identifier)
+        (switch_case
+          (member_expression
+            member: (identifier))
+          (expression_statement
+            (integer)))
+        (switch_case
+          (member_expression
+            member: (identifier))
+          (expression_statement
+            (integer)))))))
+
+================================================================================
+Anonymous struct literal type and inserted member
+================================================================================
+
+item := struct { name: string; }.{"x"};
+v := item.#insert member;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    name: (identifier)
+    value: (struct_literal
+      type: (struct_type
+        (block
+          (variable_declaration
+            name: (identifier)
+            type: (types
+              (identifier)))))
+      (string)))
+  (variable_declaration
+    name: (identifier)
+    value: (member_expression
+      object: (identifier)
+      member: (insert_expression
+        (compiler_directive)
+        (identifier)))))
+
+================================================================================
+An ordinary call argument cannot declare a variable
+:error
+================================================================================
+
+nodes(item := view(src, 0));
+
+--------------------------------------------------------------------------------
+
+(source_file)
+
+================================================================================
+An ordinary struct literal initializer still requires a semicolon
+:error
+================================================================================
+
+f :: () {
+    item := T.{}
+    next := item;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file)

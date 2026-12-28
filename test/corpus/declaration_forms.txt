@@ -97,13 +97,11 @@ f2 :: (x: $T/.[string, u8]) {}
           (types
             (polymorphic_type
               (identifier)
-              (array_literal)
-              (array_literal
-                (identifier))
               (array_literal
                 (types
-                  (identifier)))
-              (array_literal))))))
+                  (identifier))
+                (types
+                  (identifier))))))))
     (block))
   (expression_statement
     (run_expression

@@ -227,6 +227,10 @@
             "named": true
           },
           {
+            "type": "struct_type",
+            "named": true
+          },
+          {
             "type": "uninitialized",
             "named": true
           }
@@ -318,23 +322,11 @@
           "named": true
         },
         {
-          "type": "member_type",
-          "named": true
-        },
-        {
           "type": "null",
           "named": true
         },
         {
-          "type": "parameterized_type",
-          "named": true
-        },
-        {
           "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "parenthesized_type",
           "named": true
         },
         {
@@ -347,10 +339,6 @@
         },
         {
           "type": "procedure_literal",
-          "named": true
-        },
-        {
-          "type": "procedure_type",
           "named": true
         },
         {
@@ -395,10 +383,6 @@
         },
         {
           "type": "uninitialized",
-          "named": true
-        },
-        {
-          "type": "varargs_type",
           "named": true
         }
       ]
@@ -1891,6 +1875,10 @@
           "named": true
         },
         {
+          "type": "for_statement",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -2489,6 +2477,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "procedure",
           "named": true
         },
         {
@@ -4780,6 +4772,10 @@
             "named": true
           },
           {
+            "type": "insert_expression",
+            "named": true
+          },
+          {
             "type": "operator_name",
             "named": true
           }
@@ -5924,6 +5920,14 @@
           "named": true
         },
         {
+          "type": "enum_type",
+          "named": true
+        },
+        {
+          "type": "struct_type",
+          "named": true
+        },
+        {
           "type": "types",
           "named": true
         }
@@ -6136,67 +6140,11 @@
       "required": false,
       "types": [
         {
-          "type": "array_type",
-          "named": true
-        },
-        {
-          "type": "compiler_directive",
-          "named": true
-        },
-        {
-          "type": "directive_type",
-          "named": true
-        },
-        {
-          "type": "enum_type",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "member_type",
-          "named": true
-        },
-        {
           "type": "named_return",
           "named": true
         },
         {
-          "type": "parameterized_type",
-          "named": true
-        },
-        {
-          "type": "parenthesized_type",
-          "named": true
-        },
-        {
-          "type": "pointer_type",
-          "named": true
-        },
-        {
-          "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "procedure_type",
-          "named": true
-        },
-        {
-          "type": "run_expression",
-          "named": true
-        },
-        {
-          "type": "struct_type",
-          "named": true
-        },
-        {
           "type": "types",
-          "named": true
-        },
-        {
-          "type": "varargs_type",
           "named": true
         }
       ]
@@ -8305,6 +8253,10 @@
             "named": true
           },
           {
+            "type": "struct_type",
+            "named": true
+          },
+          {
             "type": "uninitialized",
             "named": true
           }
@@ -9394,6 +9346,10 @@
           },
           {
             "type": "procedure",
+            "named": true
+          },
+          {
+            "type": "run_block",
             "named": true
           },
           {

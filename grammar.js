@@ -25,6 +25,15 @@ const commaSep1 = rule => seq(rule, repeat(seq(',', rule)));
 const commaSep = rule => optional(seq(commaSep1(rule), optional(',')));
 const commaSep1Trail = rule => seq(commaSep1(rule), optional(','));
 const val = $ => choice($._expression, $._special_value);
+const ifxValue = $ => choice($.ifx_expression, alias($._block_ifx_expression, $.ifx_expression));
+
+const forForm = ($, body) => seq(
+  'for',
+  repeat($._for_prefix),
+  optional($.iterator_binding),
+  field('iterator', $._expression),
+  field('body', body),
+);
 
 // Prefer a case list over equality with an anonymous struct literal.
 const caseForm = ($, keyword) => prec(1, prec.dynamic(5, seq(
@@ -287,6 +296,7 @@ module.exports = grammar({
     ),
 
     _const_value: $ => choice(
+      alias($._multi_ret_directive_type, $.directive_type),
       $._expression,
       alias($._block_ifx_expression, $.ifx_expression),
       $.anonymous_struct_literal,
@@ -314,7 +324,7 @@ module.exports = grammar({
       commaSep1(seq(optional('`'), field('name', $.identifier))),
       ':',
       choice(
-        prec(-1, field('type', choice($.struct_type, $.enum_type))),
+        prec(-1, field('type', choice($.struct_type, $.enum_type, $.run_block))),
         seq(
           choice(
             seq(field('type', choice($.types, alias($._multi_ret_proc_type, $.procedure))), optional(seq('=', field('value', commaSep1(val($)))))),
@@ -357,7 +367,7 @@ module.exports = grammar({
     assignment_statement: $ => prec(1, prec.dynamic(2, prec.right(seq(
       choice(
         commaSep1($._lvalue),
-        seq('(', '.', '*', ')', $.cast_expression),
+        seq(choice('<<', seq('(', '.', '*', ')')), $.cast_expression),
       ),
       field('operator', $._assign_op),
       choice(
@@ -424,13 +434,7 @@ module.exports = grammar({
       prec(PREC.UNARY + 1, '*'),
     ),
 
-    for_statement: $ => prec.right(seq(
-      'for',
-      repeat($._for_prefix),
-      optional($.iterator_binding),
-      field('iterator', $._expression),
-      field('body', $._statement),
-    )),
+    for_statement: $ => prec.right(forForm($, $._statement)),
 
     for_modifier: $ => prec.right(seq(
       field('operator', choice('*=', '<=')),
@@ -640,8 +644,11 @@ module.exports = grammar({
     polymorphic_type: $ => prec.right(PREC.UNARY, seq(
       choice('$', '$$'),
       $.identifier,
-      optional(seq('/', optional('interface'), choice($.types, alias(seq('.[', commaSep($.types), ']'), $.array_literal)))),
+      optional(seq('/', optional('interface'), choice($.types, alias($._type_list, $.array_literal)))),
     )),
+
+    // Alias the entire rule. Aliasing a sequence labels each token separately.
+    _type_list: $ => seq('.[', commaSep($.types), ']'),
 
     parameterized_type: $ => prec.left(PREC.CALL, seq(
       choice($.identifier, $.member_type),
@@ -671,12 +678,14 @@ module.exports = grammar({
     _multi_ret_proc_type: $ => prec.right(seq(
       $.named_parameters,
       '->',
-      field('result', alias(seq(
-        choice(alias($._type_named_return, $.named_return), $.types),
-        ',',
-        commaSep1(choice(alias($._type_named_return, $.named_return), $.types)),
-      ), $.procedure_returns)),
+      field('result', alias($._multi_ret_types, $.procedure_returns)),
       repeat($.procedure_modifier),
+    )),
+
+    _multi_ret_types: $ => prec.right(seq(
+      choice(alias($._type_named_return, $.named_return), $.types),
+      ',',
+      commaSep1(choice(alias($._type_named_return, $.named_return), $.types)),
     )),
 
     procedure_type: $ => prec.right(alias($._type_procedure, $.procedure)),
@@ -688,6 +697,12 @@ module.exports = grammar({
       alias($._dir_type, $.compiler_directive),
       optional(seq(',', $.identifier)),
       $.types,
+    )),
+
+    _multi_ret_directive_type: $ => prec.right(seq(
+      alias($._dir_type, $.compiler_directive),
+      optional(seq(',', $.identifier)),
+      alias($._multi_ret_proc_type, $.procedure),
     )),
 
     parenthesized_type: $ => seq('(', $.types, ')'),
@@ -728,12 +743,12 @@ module.exports = grammar({
       alias($._cast_ifx, $.cast_expression),
       alias($._xx_ifx, $.unary_expression),
       $.array_type,
-      alias($._ptr_array_type, $.pointer_type),
+      alias($._ptr_compound_type, $.pointer_type),
       $._unary_or_postfix,
       $.polymorphic_type,
     ),
 
-    _ptr_array_type: $ => prec(-1, seq('*', $.array_type)),
+    _ptr_compound_type: $ => prec(-1, seq('*', choice($.array_type, $.struct_type, $.enum_type))),
 
     _cast_ifx: $ => prec.right(PREC.IFX, seq(
       'cast',
@@ -741,12 +756,12 @@ module.exports = grammar({
       '(',
       field('type', $.types),
       ')',
-      field('value', $.ifx_expression),
+      field('value', ifxValue($)),
     )),
 
     _xx_ifx: $ => prec.right(PREC.IFX, seq(
       field('operator', seq('xx', optional(seq(',', $.identifier)))),
-      field('operand', $.ifx_expression),
+      field('operand', ifxValue($)),
     )),
 
     _unary_or_postfix: $ => choice(
@@ -795,9 +810,8 @@ module.exports = grammar({
       choice('ifx', alias($._dir_ifx, $.compiler_directive)),
       field('condition', $._expression),
       optional(choice(
-        seq('then', field('consequence', $._expression), optional(seq('else', field('alternative', val($))))),
+        seq(optional('then'), field('consequence', $._expression), optional(seq('else', field('alternative', val($))))),
         seq(optional('then'), field('consequence', $.block), 'else', field('alternative', $._expression)),
-        seq(field('consequence', $._unary_or_postfix), optional(seq('else', field('alternative', val($))))),
         seq('else', field('alternative', val($))),
       )),
     )),
@@ -885,6 +899,7 @@ module.exports = grammar({
     ),
 
     _call_arg: $ => choice(
+      alias($._code_argument, $.code_expression),
       $.field_initializer,
       val($),
     ),
@@ -894,13 +909,18 @@ module.exports = grammar({
         field('object', $._postfix_expression),
         '.',
         choice(
-          field('member', choice($.identifier, $.operator_name)),
+          field('member', choice($.identifier, $.operator_name, alias($._insert_member, $.insert_expression))),
           $.postfix_dereference,
           seq('(', field('type', $.types), ')'),
         ),
       ),
       seq('.', field('member', $.identifier)),
     )),
+
+    _insert_member: $ => seq(
+      alias($._dir_insert, $.compiler_directive),
+      choice($.identifier, $.string, $.parenthesized_expression),
+    ),
 
     postfix_dereference: _ => '*',
 
@@ -912,7 +932,7 @@ module.exports = grammar({
     )),
 
     struct_literal: $ => prec.left(PREC.MEMBER, seq(
-      optional(field('type', choice($._postfix_expression, $.array_type))),
+      optional(field('type', choice($._postfix_expression, $.array_type, $.struct_type))),
       '.{',
       commaSep($._struct_element),
       '}',
@@ -937,7 +957,7 @@ module.exports = grammar({
 
     array_literal: $ => prec.left(PREC.MEMBER, seq(
       choice(
-        seq(optional(field('type', choice($._postfix_expression, $.array_type))), '.['),
+        seq(optional(field('type', choice($._postfix_expression, $.array_type, $.struct_type))), '.['),
         '[',
       ),
       commaSep(val($)),
@@ -955,6 +975,32 @@ module.exports = grammar({
         seq(optional(seq(',', $.identifier)), choice($.block, $._expression)),
       ),
     )),
+
+    // A comma or ')' terminates these quotes. Keep them local to call
+    // arguments so ordinary statements still require their terminators.
+    _code_argument: $ => prec.right(seq(
+      alias($._dir_code, $.compiler_directive),
+      optional(seq(',', $.identifier)),
+      choice(
+        alias($._quoted_for, $.for_statement),
+        alias($._quoted_variable, $.variable_declaration),
+        alias($._quoted_assignment, $.assignment_statement),
+      ),
+    )),
+
+    _quoted_for: $ => forForm($, $.block),
+
+    _quoted_variable: $ => seq(
+      field('name', $.identifier), ':',
+      choice(
+        seq(field('type', $.types), optional(seq('=', field('value', val($))))),
+        seq('=', field('value', val($))),
+      ),
+    ),
+
+    _quoted_assignment: $ => seq(
+      $._lvalue, field('operator', $._assign_op), val($),
+    ),
 
     _code_statement: $ => prec.right(seq(
       alias($._dir_code, $.compiler_directive),
