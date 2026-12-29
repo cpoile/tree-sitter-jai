@@ -5,25 +5,33 @@
 ; ============================================================================
 ; Parameters & Call Arguments (@parameter.inner / @parameter.outer)
 ; ============================================================================
-; Procedure definitions: foo :: (a: int, b: float)
+; Include the following comma for the first parameter and the preceding
+; comma for subsequent ones. Keep both ends of each outer range in one match.
 (named_parameters
-  (parameter) @parameter.inner)
+  . [(comment) (block_comment) (note)]*
+  . (parameter) @parameter.inner @parameter.outer
+  . ","? @parameter.outer)
 
 (named_parameters
-  ((parameter) . ","? @parameter.outer) @parameter.outer)
+  "," @parameter.outer
+  . [(comment) (block_comment) (note)]*
+  . (parameter) @parameter.inner @parameter.outer)
 
-(named_parameters
-  ("," . (parameter)) @parameter.outer)
-
-; Function call arguments: foo(a, b, c = 1)
+; Comments and notes are named extras. Skip them between the delimiter
+; and the argument, and never offer them as arguments themselves.
 (assignment_parameters
-  (_) @parameter.inner)
+  "("
+  . [(comment) (block_comment) (note)]*
+  . (_) @parameter.inner @parameter.outer
+  . ","? @parameter.outer
+  (#match? @parameter.inner "^[^/@]"))
 
 (assignment_parameters
-  ((_) . ","? @parameter.outer) @parameter.outer)
-
-(assignment_parameters
-  ("," . (_)) @parameter.outer)
+  (_)
+  . ["," ",,"] @parameter.outer
+  . [(comment) (block_comment) (note)]*
+  . (_) @parameter.inner @parameter.outer
+  (#match? @parameter.inner "^[^/@]"))
 
 ; ============================================================================
 ; Calls (@call.inner / @call.outer)
@@ -127,22 +135,26 @@
 ; ============================================================================
 (return_statement) @return.outer
 
-; Single return value: return x;
-(return_statement
-  "return"
-  .
-  (_) @return.inner
-  .
-  ";")
+; The scope in return,scope is an ordinary identifier. Anchors skip
+; anonymous commas, so distinguish plain returns by their prefix.
+((return_statement
+   "return"
+   . [(comment) (block_comment) (note)]*
+   . (_) @return.inner
+   ("," . [(comment) (block_comment) (note)]* . (_) @return.inner)?
+   . [(comment) (block_comment) (note)]*
+   . ";") @_return
+ (#match? @return.inner "^[^/@]")
+ (#match? @_return "^[` \t]*return[ \t\r\n]*[^, \t\r\n;]"))
 
-; Multiple return values: return x, y, z = 1;
 (return_statement
-  "return"
-  .
-  (_) @return.inner
-  (_) @return.inner
-  .
-  ";")
+  "return" . "," . (identifier)
+  . [(comment) (block_comment) (note)]*
+  . (_) @return.inner
+  ("," . [(comment) (block_comment) (note)]* . (_) @return.inner)?
+  . [(comment) (block_comment) (note)]*
+  . ";"
+  (#match? @return.inner "^[^/@]"))
 
 ; ============================================================================
 ; Assignments & Declarations (@assignment.inner / @assignment.outer / .lhs / .rhs)
@@ -154,8 +166,14 @@
 ] @assignment.outer
 
 (assignment_statement
-  (identifier) @assignment.lhs
-  (_) @assignment.rhs @assignment.inner)
+  (_) @assignment.lhs
+  operator: _
+  (#match? @assignment.lhs "^[^/@]"))
+
+(assignment_statement
+  operator: _
+  (_) @assignment.rhs @assignment.inner
+  (#match? @assignment.rhs "^[^/@]"))
 
 (variable_declaration
   name: (_) @assignment.lhs
@@ -184,7 +202,7 @@
   (continue_statement)
 ] @statement.outer
 
-(comment) @comment.inner @comment.outer
+[(comment) (block_comment)] @comment.inner @comment.outer
 
 [
   (integer)
